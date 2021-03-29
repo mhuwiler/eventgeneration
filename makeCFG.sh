@@ -14,5 +14,5 @@ cmsDriver.py Configuration/GenProduction/python/BPH-RunIIFall18GS-BtoDstarTauNuS
 if [ ${DORUN} = true ] 
 then
 		cmsRun BPH-RunIIFall18GS-BtoDstarTauNuSig_cfg.py
-		python convertGENSIM.py BPH-RunIIFall18GS-BtoDstarTauNuSig_test.root -o converted.root -n 1 2>&1 | tee runConvert.log
+		python convertGENSIM.py BPH-RunIIFall18GS-BtoDstarTauNuSig_test.root -o converted.root 2>&1 | tee runConvert.log
 fi
