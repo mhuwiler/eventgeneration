@@ -66,10 +66,7 @@ Enddecay
 CDecay MyDStar-
 #
 Decay MyD0
-0.60  K_S0  pi+  pi-    PHSP;
-0.30  K_S0  K_S0        PHSP;
-0.05  pi+   pi-         PHSP;
-0.05  MyPhi  K_S0       SVS;
+1.000      K-  pi+                PHSP;
 Enddecay
 CDecay MyAntiD0
 #
@@ -87,7 +84,8 @@ End
     PythiaParameters = cms.PSet(
         pythia8CommonSettingsBlock,
         pythia8CP5SettingsBlock,
-        processParameters = cms.vstring('SoftQCD:nonDiffractive = on',
+        processParameters = cms.vstring('HardQCD:hardbbbar = on',
+                                        #'SoftQCD:nonDiffractive = on',
 					                    'PTFilter:filter = on', # this turn on the filter
                                         'PTFilter:quarkToFilter = 5', # PDG id of q quark
                                         'PTFilter:scaleToFilter = 1.0'
