@@ -132,6 +132,15 @@ decayfilter_test2 = cms.EDFilter(
     MinEta          = cms.untracked.vdouble(-9999, -9999, -9999), ## cuts based on data
     MaxEta          = cms.untracked.vdouble( 9999,  9999, 9999) ## cuts based on data
 )
+
+filter2 = cms.EDFilter("MCSingleParticleFilter",
+    MaxEta = cms.untracked.vdouble(2.5),
+    Status = cms.untracked.vint32(1),
+    MinEta = cms.untracked.vdouble(-2.5),
+    MinPt = cms.untracked.vdouble(5.),
+    ParticleID = cms.untracked.vint32(13),
+    ChargeConjugation  = cms.untracked.bool(True),
+)
     
 
-ProductionFilterSequence = cms.Sequence(generator*decayfilter_test1)
+ProductionFilterSequence = cms.Sequence(generator*decayfilter_test1*filter2)

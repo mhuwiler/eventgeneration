@@ -128,6 +128,16 @@ process.decayfilter = cms.EDFilter("PythiaDauVFilter",
 )
 
 
+process.filter2 = cms.EDFilter("MCSingleParticleFilter",
+    ChargeConjugation = cms.untracked.bool(True),
+    MaxEta = cms.untracked.vdouble(2.5),
+    MinEta = cms.untracked.vdouble(-2.5),
+    MinPt = cms.untracked.vdouble(5.0),
+    ParticleID = cms.untracked.vint32(13),
+    Status = cms.untracked.vint32(1)
+)
+
+
 process.generator = cms.EDFilter("Pythia8GeneratorFilter",
     ExternalDecays = cms.PSet(
         EvtGen130 = cms.untracked.PSet(
@@ -208,7 +218,7 @@ process.decayfilter_test1 = cms.EDFilter("PythiaDauVFilter",
 )
 
 
-process.ProductionFilterSequence = cms.Sequence(process.generator+process.decayfilter_test1)
+process.ProductionFilterSequence = cms.Sequence(process.generator+process.decayfilter_test1+process.filter2)
 
 # Path and EndPath definitions
 process.generation_step = cms.Path(process.pgen)
