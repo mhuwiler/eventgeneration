@@ -4,7 +4,7 @@ from CRABClient.UserUtilities import config
 config = config()
 
 #config.section_('General')
-config.General.requestName = 'SignalProd'
+config.General.requestName = 'SignalProdThird'
 config.General.transferOutputs = True
 config.General.workArea = 'crab_projects'
 
@@ -20,15 +20,16 @@ config.JobType.allowUndistributedCMSSW = True
 
 #config.section_('Data')
 config.Data.outputPrimaryDataset = 'testGenB0toDstarTauNu'
-config.Data.outputDatasetTag = 'FirstTest' #'FirstProduction'
-config.Data.outLFNDirBase = '/store/user/mhuwiler/production/Analysis/Signal/FirstTest' #'/store/user/mhuwiler/production/Analysis/Signal/FirstProd'
+config.Data.outputDatasetTag = 'ThirdTestGENSIM' #'FirstProduction'
+config.Data.outLFNDirBase = '/store/user/mhuwiler/production/Analysis/Signal/GENSIM/ThirdTest' #'/store/user/mhuwiler/production/Analysis/Signal/FirstProd'
 #config.Data.inputDataset = '/ggTauTau_TuneCUEP_5p02TeV_MG5_aMCatNLO_pythia8-pLHE/gkrintir-ggTauTau_TuneCUEP_5p02TeV_MG5_aMCatNLO_pythia8-DR-09004f09e31b60d3ff47e1198da54a30/USER'
 #config.Data.inputDataset = '/ggTauTau_TuneCUEP_5p02TeV_MG5_aMCatNLO_pythia8-pLHE/ajofrehe-ggTauTau_TuneCUEP_5p02TeV_MG5_aMCatNLO_pythia8-DR-09004f09e31b60d3ff47e1198da54a30/USER'
 config.Data.totalUnits = 10000
-config.Data.publication = False
+config.Data.publication = True
 config.Data.unitsPerJob = 100
 config.Data.splitting = 'EventBased' #'FileBased 'LumiBased' 'Automatic'
 config.Data.ignoreLocality = True
+config.Data.publishDBS = 'phys03'
 #config.Data.publishDBS = 'https://cmsweb.cern.ch/dbs/prod/phys03/DBSWriter/'
 ##config.Data.inputDBS = 'https://cmsweb.cern.ch/dbs/prod/phys03/DBSReader/'
 #config.Data.outputDatasetTag = 'ggTauTau_TuneCUEP_5p02TeV_MG5_aMCatNLO_pythia8-AODSIM-v2'

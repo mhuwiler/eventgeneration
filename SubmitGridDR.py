@@ -4,7 +4,7 @@ from CRABClient.UserUtilities import config
 config = config()
 
 #config.section_('General')
-config.General.requestName = 'SignalProd_DR'
+config.General.requestName = "SignalProdThird"
 config.General.transferOutputs = True
 config.General.workArea = 'crab_projects'
 
@@ -20,17 +20,19 @@ config.JobType.allowUndistributedCMSSW = True
 
 #config.section_('Data')
 #config.Data.outputPrimaryDataset = 'testGenB0toDstarTauNu'
-config.Data.outputDatasetTag = 'FirstTestDR' #'FirstProduction'
-config.Data.outLFNDirBase = '/store/user/mhuwiler/production/Analysis/Signal/DR/FirstTest' #'/store/user/mhuwiler/production/Analysis/Signal/FirstProd'
+config.Data.outputDatasetTag = 'ThirdTestDR' #'FirstProduction'
+config.Data.outLFNDirBase = '/store/user/mhuwiler/production/Analysis/Signal/DR/ThirdTest' #'/store/user/mhuwiler/production/Analysis/Signal/FirstProd'
 config.Data.inputDataset = '/testGenB0toDstarTauNu/FirstTest/GENSIM' 
+#config.Data.inputDBS = 'phys03'
 #config.Data.inputDataset = '/ggTauTau_TuneCUEP_5p02TeV_MG5_aMCatNLO_pythia8-pLHE/ajofrehe-ggTauTau_TuneCUEP_5p02TeV_MG5_aMCatNLO_pythia8-DR-09004f09e31b60d3ff47e1198da54a30/USER'
 #config.Data.totalUnits = 10000
 config.Data.publication = False
 config.Data.unitsPerJob = 10
 config.Data.splitting = 'FileBased' #'EventBased' 'FileBased 'LumiBased' 'Automatic'
 #config.Data.ignoreLocality = True
-#config.Data.publishDBS = 'https://cmsweb.cern.ch/dbs/prod/phys03/DBSWriter/'
-##config.Data.inputDBS = 'https://cmsweb.cern.ch/dbs/prod/phys03/DBSReader/'
+config.Data.publishDBS = 'https://cmsweb.cern.ch/dbs/prod/phys03/DBSWriter/'
+config.Data.inputDBS = 'https://cmsweb.cern.ch/dbs/prod/phys03/DBSReader/'
+config.Data.publishDBS = 'phys03'
 #config.Data.outputDatasetTag = 'ggTauTau_TuneCUEP_5p02TeV_MG5_aMCatNLO_pythia8-AODSIM-v2'
 #config.Data.allowNonValidInputDataset = True
 #config.section_('Site')
