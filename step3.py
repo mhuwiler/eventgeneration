@@ -31,7 +31,7 @@ process.maxEvents = cms.untracked.PSet(
 
 # Input source
 process.source = cms.Source("PoolSource",
-    fileNames = cms.untracked.vstring('file:BPH-RunIIFall18GS-BtoDstarTauNuSig_step2_test.root'),
+    fileNames = cms.untracked.vstring('file:DR.root'),
     secondaryFileNames = cms.untracked.vstring()
 )
 
@@ -56,7 +56,7 @@ process.AODSIMoutput = cms.OutputModule("PoolOutputModule",
         filterName = cms.untracked.string('')
     ),
     eventAutoFlushCompressedSize = cms.untracked.int32(31457280),
-    fileName = cms.untracked.string('file:BPH-RunIIFall18GS-BtoDstarTauNuSig_step3_test.root'),
+    fileName = cms.untracked.string('file:AOD.root'),
     outputCommands = process.AODSIMEventContent.outputCommands
 )
 
