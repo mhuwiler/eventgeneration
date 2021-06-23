@@ -8,7 +8,7 @@ ts = time.time()
 st = datetime.datetime.fromtimestamp(ts).strftime('%Y%m%d_%H%M%S')
 
 #config.section_('General')
-config.General.requestName = 'SignalProdSingleSecondThirdTest'
+config.General.requestName = 'SignalProdSingleFourthTest'
 config.General.transferOutputs = True
 config.General.workArea = 'crab_projects'
 
@@ -17,7 +17,7 @@ mempecore = 2000
 #config.section_('JobType')
 config.JobType.pluginName = 'PrivateMC'
 config.JobType.psetName = 'BPH-RunIIFall18GS-BtoDstarTauNuSig_cfg.py'
-config.JobType.inputFiles = ['BPH-RunIIFall18GS-BtoDstarTauNuSig_cfg.py', 'step2.py', 'step3.py', 'step4.py']
+config.JobType.inputFiles = ['BPH-RunIIFall18GS-BtoDstarTauNuSig_cfg.py', 'step2.py', 'step3.py', 'step4.py', 'mixdata.py']
 config.JobType.outputFiles = ['BPH-RunIIFall18GS-BtoDstarTauNuSig_test.root', 'DR.root', 'AOD.root', 'MINIAOD.root']
 config.JobType.scriptExe = 'production.sh'
 config.JobType.disableAutomaticOutputCollection = True
@@ -29,7 +29,7 @@ config.JobType.allowUndistributedCMSSW = True
 #config.section_('Data')
 config.Data.outputPrimaryDataset = 'testGenB0toDstarTauNu'
 config.Data.outputDatasetTag = 'ThirdTestGENSIM' #'FirstProduction'
-config.Data.outLFNDirBase = '/store/user/mhuwiler/production/Analysis/Signal/SignalProdFullThirdTest' #'/store/user/mhuwiler/production/Analysis/Signal/FirstProd'
+config.Data.outLFNDirBase = '/store/user/mhuwiler/production/Analysis/Signal/SignalProdFullFourthTest' #'/store/user/mhuwiler/production/Analysis/Signal/FirstProd'
 #config.Data.inputDataset = '/ggTauTau_TuneCUEP_5p02TeV_MG5_aMCatNLO_pythia8-pLHE/gkrintir-ggTauTau_TuneCUEP_5p02TeV_MG5_aMCatNLO_pythia8-DR-09004f09e31b60d3ff47e1198da54a30/USER'
 #config.Data.inputDataset = '/ggTauTau_TuneCUEP_5p02TeV_MG5_aMCatNLO_pythia8-pLHE/ajofrehe-ggTauTau_TuneCUEP_5p02TeV_MG5_aMCatNLO_pythia8-DR-09004f09e31b60d3ff47e1198da54a30/USER'
 config.Data.totalUnits = 100
