@@ -32,7 +32,7 @@ import mixdata
 # Input source
 process.source = cms.Source("PoolSource",
     dropDescendantsOfDroppedBranches = cms.untracked.bool(False),
-    fileNames = cms.untracked.vstring( 'file:BPH-RunIIFall18GS-BtoDstarTauNuSig_test.root' ),
+    fileNames = cms.untracked.vstring( 'file:GENSIM.root' ),
     inputCommands = cms.untracked.vstring(
         'keep *', 
         'drop *_genParticles_*_*', 
