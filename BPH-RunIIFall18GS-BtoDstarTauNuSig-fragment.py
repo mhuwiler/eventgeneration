@@ -75,7 +75,7 @@ Enddecay
 CDecay MyAntiD0
 #
 Decay MyTau-
-1.000  pi-  pi+  pi- nu_tau  VSS;
+1.000  pi-  pi+  pi- nu_tau  PHSP;
 Enddecay
 CDecay MyTau+
 #
