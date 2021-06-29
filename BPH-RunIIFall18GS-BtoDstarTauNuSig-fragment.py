@@ -55,8 +55,12 @@ ChargeConj MyAntiD0    MyD0
 Alias      MyPhi phi
 ChargeConj MyPhi MyPhi
 #
+Alias      MyTau-      tau-
+Alias      MyTau+      tau+
+ChargeConj MyTau+      MyTau-
+#
 Decay MyB0
-1.000   MyDStar-  tau+  nu_tau     ISGW2; #PHOTOS   PHSP
+1.000   MyDStar-  MyTau+  nu_tau     ISGW2; #PHOTOS   PHSP
 Enddecay
 CDecay MyAnti-B0
 #
@@ -69,6 +73,11 @@ Decay MyD0
 1.000      K-  pi+                PHSP;
 Enddecay
 CDecay MyAntiD0
+#
+Decay MyTau-
+1.000  pi-  pi+  pi- nu_tau  VSS;
+Enddecay
+CDecay MyTau+
 #
 Decay MyPhi
 1.000   K+   K-   VSS;
