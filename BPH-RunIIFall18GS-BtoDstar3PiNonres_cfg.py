@@ -69,29 +69,7 @@ process.genstepfilter.triggerConditions=cms.vstring("generation_step")
 from Configuration.AlCa.GlobalTag import GlobalTag
 process.GlobalTag = GlobalTag(process.GlobalTag, '102X_upgrade2018_realistic_v11', '')
 
-process.decayfilter_test2 = cms.EDFilter("PythiaDauVFilter",
-    DaughterIDs = cms.untracked.vint32(413, 15, -16),
-    MaxEta = cms.untracked.vdouble(9999, 9999, 9999),
-    MinEta = cms.untracked.vdouble(-9999, -9999, -9999),
-    MinPt = cms.untracked.vdouble(0.2, 0.2, 0.2),
-    NumberDaughters = cms.untracked.int32(3),
-    ParticleID = cms.untracked.int32(-511),
-    verbose = cms.untracked.int32(1)
-)
-
-
-process.decayfilter = cms.EDFilter("PythiaDauVFilter",
-    DaughterIDs = cms.untracked.vint32(421, 211),
-    MaxEta = cms.untracked.vdouble(2.8, 2.8),
-    MinEta = cms.untracked.vdouble(-2.8, -2.8),
-    MinPt = cms.untracked.vdouble(1.0, 0.05),
-    NumberDaughters = cms.untracked.int32(2),
-    ParticleID = cms.untracked.int32(413),
-    verbose = cms.untracked.int32(1)
-)
-
-
-process.filter2 = cms.EDFilter("MCSingleParticleFilter",
+process.triggerfilter = cms.EDFilter("MCSingleParticleFilter",
     ChargeConjugation = cms.untracked.bool(True),
     MaxEta = cms.untracked.vdouble(2.5),
     MinEta = cms.untracked.vdouble(-2.5),
@@ -169,19 +147,19 @@ process.generator = cms.EDFilter("Pythia8GeneratorFilter",
 )
 
 
-process.decayfilter_test1 = cms.EDFilter("PythiaDauVFilter",
+process.finalstatefilter = cms.EDFilter("PythiaDauVFilter",
     ChargeConjugation = cms.untracked.bool(True),
-    DaughterIDs = cms.untracked.vint32(-413, -15, 16),
-    MaxEta = cms.untracked.vdouble(9999, 9999, 9999),
-    MinEta = cms.untracked.vdouble(-9999, -9999, -9999),
-    MinPt = cms.untracked.vdouble(0.2, 0.2, 0.2),
+    DaughterIDs = cms.untracked.vint32(-413, 211, -211, 211, 16),
+    MaxEta = cms.untracked.vdouble(9999, 9999, 9999, 9999, 9999),
+    MinEta = cms.untracked.vdouble(-9999, -9999, -9999, -9999, -9999),
+    MinPt = cms.untracked.vdouble(0.2, 0.2, 0.2, 0.2, 0.2),
     NumberDaughters = cms.untracked.int32(3),
     ParticleID = cms.untracked.int32(511),
     verbose = cms.untracked.int32(1)
 )
 
 
-process.ProductionFilterSequence = cms.Sequence(process.generator+process.decayfilter_test1+process.filter2)
+process.ProductionFilterSequence = cms.Sequence(process.generator+process.finalstatefilter+process.triggerfilter)
 
 # Path and EndPath definitions
 process.generation_step = cms.Path(process.pgen)
