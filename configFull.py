@@ -7,7 +7,7 @@ import datetime, time
 ts = time.time()
 st = datetime.datetime.fromtimestamp(ts).strftime('%Y%m%d_%H%M%S')
 
-PRODNAME = 'tauh_final_state_1M'+'_'+st
+PRODNAME = 'tau_inclusive_final_state_1M'+'_'+st
 #config.section_('General')
 config.General.requestName = PRODNAME
 config.General.transferOutputs = True
@@ -22,6 +22,8 @@ config.JobType.inputFiles = ['BPH-RunIIFall18GS-BtoDstarTauNuSig_cfg.py', 'step2
 config.JobType.outputFiles = ['GENSIM.root', 'DR.root', 'AOD.root', 'MINIAOD.root']
 config.JobType.scriptExe = 'production.sh'
 config.JobType.disableAutomaticOutputCollection = True
+#config.JobType.maxJobRuntimeMin = 1200
+config.JobType.eventsPerLumi = 100000
 #config.JobType.numCores = ncores
 #config.JobType.maxMemoryMB  = ncores*mempecore # that's total, i.e., 2500MB per core                                                                                                                                  
 #config.JobType.maxJobRuntimeMin = 220 #int(float(EVTPERJOB)*2.5)
@@ -33,9 +35,9 @@ config.Data.outputDatasetTag = PRODNAME #'ThirdTestGENSIM' #'FirstProduction'
 config.Data.outLFNDirBase = '/store/user/mhuwiler/production/Analysis/' #'/store/user/mhuwiler/production/Analysis/Signal/FirstProd'
 #config.Data.inputDataset = '/ggTauTau_TuneCUEP_5p02TeV_MG5_aMCatNLO_pythia8-pLHE/gkrintir-ggTauTau_TuneCUEP_5p02TeV_MG5_aMCatNLO_pythia8-DR-09004f09e31b60d3ff47e1198da54a30/USER'
 #config.Data.inputDataset = '/ggTauTau_TuneCUEP_5p02TeV_MG5_aMCatNLO_pythia8-pLHE/ajofrehe-ggTauTau_TuneCUEP_5p02TeV_MG5_aMCatNLO_pythia8-DR-09004f09e31b60d3ff47e1198da54a30/USER'
-config.Data.totalUnits = 100
+config.Data.totalUnits = 10000000
 config.Data.publication = False
-config.Data.unitsPerJob = 10
+config.Data.unitsPerJob = 1000000
 config.Data.splitting = 'EventBased' #'FileBased 'LumiBased' 'Automatic'
 config.Data.ignoreLocality = False
 config.Data.publishDBS = 'phys03'
