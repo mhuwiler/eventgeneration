@@ -7,14 +7,16 @@ import datetime, time
 ts = time.time()
 st = datetime.datetime.fromtimestamp(ts).strftime('%Y%m%d_%H%M%S')
 
-PRODNAME = 'tauh_final_state_2B'+'_'+st
+PRODNAME = 'tauh_final_state_10B_fullprod'+'_'+st
+NUMEVENTS=1000000
+NUMJOBS=100000000
 #config.section_('General')
 config.General.requestName = PRODNAME
 config.General.transferOutputs = True
 config.General.workArea = 'crab_projects'
 
 ncores = 4
-mempecore = 2000
+mempecore = 2200
 #config.section_('JobType')
 config.JobType.pluginName = 'PrivateMC'
 config.JobType.psetName = 'BPH-RunIIFall18GS-BtoDstarTauNuSig_cfg.py'
@@ -23,9 +25,9 @@ config.JobType.outputFiles = ['GENSIM.root', 'DR.root', 'AOD.root', 'MINIAOD.roo
 config.JobType.scriptExe = 'production.sh'
 config.JobType.disableAutomaticOutputCollection = True
 #config.JobType.maxJobRuntimeMin = 1200
-config.JobType.eventsPerLumi = 500
-#config.JobType.numCores = ncores
-#config.JobType.maxMemoryMB  = ncores*mempecore # that's total, i.e., 2500MB per core                                                                                                                                  
+config.JobType.eventsPerLumi = NUMEVENTS # This is the number that determines the num of events per job
+config.JobType.numCores = ncores
+config.JobType.maxMemoryMB  = ncores*mempecore # that's total, i.e., 2500MB per core                                                                                                                                  
 #config.JobType.maxJobRuntimeMin = 220 #int(float(EVTPERJOB)*2.5)
 config.JobType.allowUndistributedCMSSW = True
 
@@ -35,9 +37,9 @@ config.Data.outputDatasetTag = PRODNAME #'ThirdTestGENSIM' #'FirstProduction'
 config.Data.outLFNDirBase = '/store/user/mhuwiler/production/Analysis/' #'/store/user/mhuwiler/production/Analysis/Signal/FirstProd'
 #config.Data.inputDataset = '/ggTauTau_TuneCUEP_5p02TeV_MG5_aMCatNLO_pythia8-pLHE/gkrintir-ggTauTau_TuneCUEP_5p02TeV_MG5_aMCatNLO_pythia8-DR-09004f09e31b60d3ff47e1198da54a30/USER'
 #config.Data.inputDataset = '/ggTauTau_TuneCUEP_5p02TeV_MG5_aMCatNLO_pythia8-pLHE/ajofrehe-ggTauTau_TuneCUEP_5p02TeV_MG5_aMCatNLO_pythia8-DR-09004f09e31b60d3ff47e1198da54a30/USER'
-config.Data.totalUnits = 2000000000
+config.Data.totalUnits = NUMEVENTS*NUMJOBS
 config.Data.publication = False
-config.Data.unitsPerJob = 400000
+config.Data.unitsPerJob = NUMEVENTS
 config.Data.splitting = 'EventBased' #'FileBased 'LumiBased' 'Automatic'
 config.Data.ignoreLocality = False
 config.Data.publishDBS = 'phys03'
