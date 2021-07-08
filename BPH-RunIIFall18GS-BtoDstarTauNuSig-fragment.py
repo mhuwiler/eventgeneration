@@ -62,7 +62,6 @@ ChargeConj MyTau+      MyTau-
 Decay MyB0
 1.000   MyDStar-  MyTau+  nu_tau     ISGW2; #PHOTOS   PHSP
 Enddecay
-CDecay MyAnti-B0
 #
 Decay MyDStar+
 1.000  MyD0  pi+    VSS;
@@ -75,7 +74,7 @@ Enddecay
 CDecay MyAntiD0
 #
 Decay MyTau-
-1.000  pi-  pi+  pi- nu_tau  PHSP;
+1.000  pi- pi+ pi- nu_tau  PHSP;
 Enddecay
 CDecay MyTau+
 #
