@@ -3,7 +3,7 @@ from Configuration.Generator.Pythia8CommonSettings_cfi import *
 from Configuration.Generator.MCTunes2017.PythiaCP5Settings_cfi import *
 from GeneratorInterface.EvtGenInterface.EvtGenSetting_cff import *
 
-generator = cms.EDFilter("Pythia8GeneratorFilter",
+mygenerator = cms.EDFilter("Pythia8GeneratorFilter",
     pythiaPylistVerbosity = cms.untracked.int32(0),
     crossSection = cms.untracked.double(54000000000),
     filterEfficiency = cms.untracked.double(3.0e-4),                     
@@ -105,6 +105,8 @@ End
     )
 )
 # gen, sim, digi-reco 
+from GeneratorInterface.Core.ExternalGeneratorFilter import ExternalGeneratorFilter
+generator = ExternalGeneratorFilter(mygenerator)
 
 ###### Filters ##########
 decayfilter = cms.EDFilter(
