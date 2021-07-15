@@ -4,11 +4,11 @@ from Configuration.Generator.MCTunes2017.PythiaCP5Settings_cfi import *
 from GeneratorInterface.EvtGenInterface.EvtGenSetting_cff import *
 
 generator = cms.EDFilter("Pythia8GeneratorFilter",
-    pythiaPylistVerbosity = cms.untracked.int32(0),
+    pythiaPylistVerbosity = cms.untracked.int32(1),
     crossSection = cms.untracked.double(54000000000),
     filterEfficiency = cms.untracked.double(3.0e-4),                     
     pythiaHepMCVerbosity = cms.untracked.bool(False),
-    maxEventsToPrint = cms.untracked.int32(0),
+    maxEventsToPrint = cms.untracked.int32(1),
     comEnergy = cms.double(13000.0),
     ExternalDecays = cms.PSet(
         EvtGen130 = cms.untracked.PSet(
@@ -52,9 +52,6 @@ Alias      MyD0        D0
 Alias      MyAntiD0    anti-D0
 ChargeConj MyAntiD0    MyD0
 #
-Alias      MyPhi phi
-ChargeConj MyPhi MyPhi
-#
 Decay MyB0
 1.000   MyDStar-  tau+  nu_tau     ISGW2; #PHOTOS   PHSP
 Enddecay
@@ -69,11 +66,6 @@ Decay MyD0
 1.000      K-  pi+                PHSP;
 Enddecay
 CDecay MyAntiD0
-#
-Decay MyPhi
-1.000   K+   K-   VSS;
-Enddecay
-CDecay MyPhi
 #
 End
 """
@@ -133,12 +125,12 @@ decayfilter_test2 = cms.EDFilter(
     MaxEta          = cms.untracked.vdouble( 9999,  9999, 9999) ## cuts based on data
 )
 
-filter2 = cms.EDFilter("MCSingleParticleFilter",
-    MaxEta = cms.untracked.vdouble(2.5),
-    Status = cms.untracked.vint32(1),
-    MinEta = cms.untracked.vdouble(-2.5),
-    MinPt = cms.untracked.vdouble(5.),
-    ParticleID = cms.untracked.vint32(13),
+filter2 = cms.EDFilter("PythiaFilter",
+    MaxEta = cms.untracked.double(2.5),
+    #Status = cms.untracked.vint32(1),
+    MinEta = cms.untracked.double(-2.5),
+    MinPt = cms.untracked.double(5.),
+    ParticleID = cms.untracked.int32(13),
     ChargeConjugation  = cms.untracked.bool(True),
 )
     

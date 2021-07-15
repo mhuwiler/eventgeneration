@@ -15,7 +15,7 @@ from IOMC.RandomEngine.RandomServiceHelper import RandomNumberServiceHelper
 
 gridpack    = ''
 outfilename = ''
-nevents     = -1
+nevents     = -99
 nThreads    = -1
 
 
@@ -33,7 +33,7 @@ outfilename = 'file:' + os.path.abspath(options.outfilename)
 outfile_LHE = outfilename.replace('.root', '_LHE.root')
 
 
-if gridpack is '' or outfilename is '' or nevents is -1 or nThreads is -1:
+if gridpack is '' or outfilename is '' or nevents is -99 or nThreads is -1:
     raise ValueError('At least one of the 4 mandatory options is not set, please give all 4 options.')
 
 
@@ -61,6 +61,8 @@ process.load('GeneratorInterface.Core.genFilterSummary_cff')
 process.load('Configuration.StandardSequences.SimIdeal_cff')
 process.load('Configuration.StandardSequences.EndOfProcess_cff')
 process.load('Configuration.StandardSequences.FrontierConditions_GlobalTag_cff')
+
+process.MessageLogger.cerr.FwkReport.reportEvery = cms.untracked.int32(1000)
 
 process.maxEvents = cms.untracked.PSet(
     input = cms.untracked.int32(nevents)
@@ -128,13 +130,13 @@ process.decayfilter = cms.EDFilter("PythiaDauVFilter",
 )
 
 
-process.filter2 = cms.EDFilter("MCSingleParticleFilter",
-    ChargeConjugation = cms.untracked.bool(True),
-    MaxEta = cms.untracked.vdouble(2.5),
-    MinEta = cms.untracked.vdouble(-2.5),
-    MinPt = cms.untracked.vdouble(5.0),
-    ParticleID = cms.untracked.vint32(13),
-    Status = cms.untracked.vint32(1)
+process.filter2 = cms.EDFilter("PythiaFilter",
+    MaxEta = cms.untracked.double(2.5),
+    #Status = cms.untracked.vint32(1),
+    MinEta = cms.untracked.double(-2.5),
+    MinPt = cms.untracked.double(5.),
+    ParticleID = cms.untracked.int32(13),
+    ChargeConjugation  = cms.untracked.bool(True),
 )
 
 
@@ -200,9 +202,9 @@ process.generator = cms.EDFilter("Pythia8GeneratorFilter",
     comEnergy = cms.double(13000.0),
     crossSection = cms.untracked.double(54000000000),
     filterEfficiency = cms.untracked.double(0.0003),
-    maxEventsToPrint = cms.untracked.int32(0),
+    maxEventsToPrint = cms.untracked.int32(1),
     pythiaHepMCVerbosity = cms.untracked.bool(False),
-    pythiaPylistVerbosity = cms.untracked.int32(0)
+    pythiaPylistVerbosity = cms.untracked.int32(1),
 )
 
 
@@ -254,7 +256,7 @@ process = addMonitoring(process)
 
 # Customisation from command line
 
-process.source.numberEventsInLuminosityBlock=cms.untracked.uint32(215)
+#process.source.numberEventsInLuminosityBlock=cms.untracked.uint32(215)
 # Add early deletion of temporary data products to reduce peak memory need
 from Configuration.StandardSequences.earlyDeleteSettings_cff import customiseEarlyDelete
 process = customiseEarlyDelete(process)
