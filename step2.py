@@ -6,6 +6,42 @@
 import FWCore.ParameterSet.Config as cms
 
 from Configuration.StandardSequences.Eras import eras
+from FWCore.ParameterSet.VarParsing import VarParsing
+import os
+
+
+nevents     = -99
+nThreads    = -1
+infilename  = ''
+outfilename = ''
+
+
+# USER OPTIONS
+options = VarParsing('analysis')
+options.register('nevents',     nevents,     mytype=VarParsing.varType.int)
+options.register('nThreads',    nThreads,    mytype=VarParsing.varType.int)
+options.register('infilename',  infilename,  mytype=VarParsing.varType.string)
+options.register('outfilename', outfilename, mytype=VarParsing.varType.string)
+options.parseArguments()
+nevents     = options.nevents
+nThreads    = options.nThreads
+
+infilename  = ''
+if 'lcg.cscs.ch' in options.infilename or 'pnfs/psi.ch' in options.infilename:
+    infilename += options.infilename
+else:
+    infilename += 'file:' + os.path.abspath(options.infilename)
+
+outfilename = 'file:' + os.path.abspath(options.outfilename)
+
+if nevents is -99 or nThreads is -1 or infilename is '' or outfilename is '':
+    raise ValueError('At least one of the 5 mandatory options is not set, please give all 5 options.')
+
+print ">>> nevents     = %s"%nevents
+print ">>> nThreads    = %s"%nThreads
+print ">>> infilename  = '%s'"%infilename
+print ">>> outfilename = '%s'"%outfilename
+
 
 process = cms.Process('HLT',eras.Run2_2018)
 
@@ -25,14 +61,13 @@ process.load('Configuration.StandardSequences.EndOfProcess_cff')
 process.load('Configuration.StandardSequences.FrontierConditions_GlobalTag_cff')
 
 process.maxEvents = cms.untracked.PSet(
-    input = cms.untracked.int32(-1)
+    input = cms.untracked.int32(nevents)
 )
 
-import mixdata
 # Input source
 process.source = cms.Source("PoolSource",
     dropDescendantsOfDroppedBranches = cms.untracked.bool(False),
-    fileNames = cms.untracked.vstring( 'file:GENSIM.root' ),
+    fileNames = cms.untracked.vstring( infilename ),
     inputCommands = cms.untracked.vstring(
         'keep *', 
         'drop *_genParticles_*_*', 
@@ -73,7 +108,7 @@ process.FEVTDEBUGHLToutput = cms.OutputModule("PoolOutputModule",
         dataTier = cms.untracked.string('GEN-SIM-DIGI-RAW'),
         filterName = cms.untracked.string('')
     ),
-    fileName = cms.untracked.string('file:DR.root'),
+    fileName = cms.untracked.string(outfilename),
     outputCommands = process.FEVTDEBUGHLTEventContent.outputCommands,
     splitLevel = cms.untracked.int32(0)
 )
@@ -98,6 +133,10 @@ process.FEVTDEBUGHLToutput_step = cms.EndPath(process.FEVTDEBUGHLToutput)
 
 # Schedule definition
 process.schedule = cms.Schedule(process.digitisation_step,process.L1simulation_step,process.digi2raw_step)
+
+process.options.numberOfThreads=cms.untracked.uint32(nThreads)
+process.options.numberOfStreams=cms.untracked.uint32(0)
+
 process.schedule.extend(process.HLTSchedule)
 process.schedule.extend([process.endjob_step,process.FEVTDEBUGHLToutput_step])
 from PhysicsTools.PatAlgos.tools.helpers import associatePatAlgosToolsTask
