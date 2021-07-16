@@ -7,20 +7,20 @@ import datetime, time
 ts = time.time()
 st = datetime.datetime.fromtimestamp(ts).strftime('%Y%m%d_%H%M%S')
 
-PRODNAME = 'tauh_final_state_10B_fullprod'+'_'+st
+PRODNAME = 'tauh_final_state_10B_testfullprod'+'_'+st
 NUMEVENTS=1000000
-NUMJOBS=100000000
+NUMJOBS=10
 #config.section_('General')
 config.General.requestName = PRODNAME
 config.General.transferOutputs = True
 config.General.workArea = 'crab_projects'
 
-ncores = 4
-mempecore = 2200
+ncores = 1
+mempecore = 3000
 #config.section_('JobType')
 config.JobType.pluginName = 'PrivateMC'
 config.JobType.psetName = 'BPH-RunIIFall18GS-BtoDstarTauNuSig_cfg.py'
-config.JobType.inputFiles = ['BPH-RunIIFall18GS-BtoDstarTauNuSig_cfg.py', 'step2.py', 'step3.py', 'step4.py', 'mixdata.py']
+config.JobType.inputFiles = ['BPH-RunIIFall18GS-BtoDstarTauNuSig_cfg.py', 'step2.py', 'step3.py', 'step4.py']
 config.JobType.outputFiles = ['GENSIM.root', 'DR.root', 'AOD.root', 'MINIAOD.root']
 config.JobType.scriptExe = 'production.sh'
 config.JobType.disableAutomaticOutputCollection = True

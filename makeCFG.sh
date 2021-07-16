@@ -8,10 +8,10 @@ do
 done
 
 # Things to change according to release 
-GLOBALTAG=106X_mcRun2_asymptotic_v13 #102X_upgrade2018_realistic_v15
-PILEUP=dbs:/MinBias_TuneCP5_13TeV-pythia8/RunIISummer20UL18SIM-106X_upgrade2018_realistic_v11_L1v1-v2/GEN-SIM #/MinBias_TuneCP5_13TeV-pythia8/RunIIFall18GS-102X_upgrade2018_realistic_v9-v1/GEN-SIM
-NEVENTS=10000
-NCORES=4
+GLOBALTAG=102X_upgrade2018_realistic_v15 #106X_mcRun2_asymptotic_v13
+PILEUP=dbs:/MinBias_TuneCP5_13TeV-pythia8/RunIIFall18GS-102X_upgrade2018_realistic_v9-v1/GEN-SIM #/MinBias_TuneCP5_13TeV-pythia8/RunIISummer20UL18SIM-106X_upgrade2018_realistic_v11_L1v1-v2/GEN-SIM
+NEVENTS=1000000
+NCORES=1
 
 echo $DORUN
 mkdir -p $CMSSW_BASE/src/Configuration/GenProduction/python/
