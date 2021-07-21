@@ -15,14 +15,22 @@ NCORES=1
 
 echo $DORUN
 mkdir -p $CMSSW_BASE/src/Configuration/GenProduction/python/
-cp BPH-RunIIFall18GS-BtoDstarTauNuSig-fragment.py $CMSSW_BASE/src/Configuration/GenProduction/python/
+cp BPH-RunIIFall18GS-BtoDstarTauNuSigB0-fragment.py $CMSSW_BASE/src/Configuration/GenProduction/python/
+cp BPH-RunIIFall18GS-BtoDstarTauNuSigB0bar-fragment.py $CMSSW_BASE/src/Configuration/GenProduction/python/
 CURRDIR=${PWD}
 cd $CMSSW_BASE/src 
 scram build -j4 #eval $(scram runtime -sh)
 cd $CURRDIR
 . ./cleanup.sh
-cmsDriver.py Configuration/GenProduction/python/BPH-RunIIFall18GS-BtoDstarTauNuSig-fragment.py \
-	--python_filename BPH-RunIIFall18GS-BtoDstarTauNuSig_cfg.py \
+cmsDriver.py Configuration/GenProduction/python/BPH-RunIIFall18GS-BtoDstarTauNuSigB0-fragment.py \
+	--python_filename BPH-RunIIFall18GS-BtoDstarTauNuSigB0_cfg.py \
+	--eventcontent RAWSIM --customise Configuration/DataProcessing/Utils.addMonitoring --datatier GEN-SIM \
+	--fileout file:GENSIM.root --conditions $GLOBALTAG --beamspot Realistic25ns13TeVEarly2018Collision \
+	--customise_commands "process.source.numberEventsInLuminosityBlock=cms.untracked.uint32(215); process.generator.maxEventsToPrint=cms.untracked.int32(1); process.generator.pythiaPylistVerbosity=cms.untracked.int32(1); process.MessageLogger.cerr.FwkReport.reportEvery = cms.untracked.int32(1000)" --step GEN,SIM --geometry DB:Extended --era Run2_2018 \
+	--no_exec --mc -n $NEVENTS --nThreads $NCORES 
+
+cmsDriver.py Configuration/GenProduction/python/BPH-RunIIFall18GS-BtoDstarTauNuSigB0bar-fragment.py \
+	--python_filename BPH-RunIIFall18GS-BtoDstarTauNuSigB0bar_cfg.py \
 	--eventcontent RAWSIM --customise Configuration/DataProcessing/Utils.addMonitoring --datatier GEN-SIM \
 	--fileout file:GENSIM.root --conditions $GLOBALTAG --beamspot Realistic25ns13TeVEarly2018Collision \
 	--customise_commands "process.source.numberEventsInLuminosityBlock=cms.untracked.uint32(215); process.generator.maxEventsToPrint=cms.untracked.int32(1); process.generator.pythiaPylistVerbosity=cms.untracked.int32(1); process.MessageLogger.cerr.FwkReport.reportEvery = cms.untracked.int32(1000)" --step GEN,SIM --geometry DB:Extended --era Run2_2018 \
