@@ -11,7 +11,7 @@ done
 GLOBALTAG=102X_upgrade2018_realistic_v15 #106X_mcRun2_asymptotic_v13
 PILEUP=dbs:/MinBias_TuneCP5_13TeV-pythia8/RunIIFall18GS-102X_upgrade2018_realistic_v9-v1/GEN-SIM #/MinBias_TuneCP5_13TeV-pythia8/RunIISummer20UL18SIM-106X_upgrade2018_realistic_v11_L1v1-v2/GEN-SIM
 NEVENTS=10000
-NCORES=4
+NCORES=1
 
 echo $DORUN
 mkdir -p $CMSSW_BASE/src/Configuration/GenProduction/python/
@@ -27,6 +27,9 @@ cmsDriver.py Configuration/GenProduction/python/BPH-RunIIFall18GS-BtoDstarTauNuS
 	--fileout file:GENSIM.root --conditions $GLOBALTAG --beamspot Realistic25ns13TeVEarly2018Collision \
 	--customise_commands "process.source.numberEventsInLuminosityBlock=cms.untracked.uint32(215); process.generator.maxEventsToPrint=cms.untracked.int32(1); process.generator.pythiaPylistVerbosity=cms.untracked.int32(1); process.MessageLogger.cerr.FwkReport.reportEvery = cms.untracked.int32(1000)" --step GEN,SIM --geometry DB:Extended --era Run2_2018 \
 	--no_exec --mc -n $NEVENTS --nThreads $NCORES 
+
+python customizeGenerationForLeaf.py
+
 
 #cmsDriver.py --python_filename step2.py --eventcontent FEVTDEBUGHLT --pileup "AVE_25_BX_25ns,{'N': 20}" \
 #	--customise Configuration/DataProcessing/Utils.addMonitoring --datatier GEN-SIM-DIGI-RAW \
