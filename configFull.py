@@ -16,7 +16,7 @@ config.General.transferOutputs = True
 config.General.workArea = 'crab_projects'
 
 ncores = 1
-mempecore = 3000
+mempecore = 2200
 #config.section_('JobType')
 config.JobType.pluginName = 'PrivateMC'
 config.JobType.psetName = 'BPH-RunIIFall18GS-BtoDstarTauNuSigB0_cfg.py'
