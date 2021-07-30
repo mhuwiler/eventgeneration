@@ -19,7 +19,7 @@ mkdir -p $FOLDER
 
 STARTTIME=$(date +%s.%N)
 #cmsRun config_MCfull.py 2>&1 | tee runtest.log
-cmsRun BPH-RunIIFall18GS-BtoDstarTauNuSigB0genonly_cfg.py nevents=1000000 outfilename=outfilename=${FOLDER}${FILENAME} &> $LOGFILE
+cmsRun BPH-RunIIFall18GS-BtoDstarTauNuSigB0genonly_cfg.py nevents=1000000 outfilename=${FOLDER}${FILENAME} &> $LOGFILE
 
 ENDTIME=$(date +%s.%N)
 echo "Execution time:" $(date -u -d "0 $ENDTIME sec - $STARTTIME sec" +"%H:%M:%S") >> $LOGFILE
