@@ -8,7 +8,7 @@ ts = time.time()
 st = datetime.datetime.fromtimestamp(ts).strftime('%Y%m%d_%H%M%S')
 
 PRODNAME = 'tauh_final_state_frag_testfullprod'+'_'+st
-NUMEVENTS=100000
+NUMEVENTS=300000
 NUMJOBS=10
 #config.section_('General')
 config.General.requestName = PRODNAME
