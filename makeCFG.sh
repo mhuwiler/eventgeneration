@@ -26,14 +26,16 @@ cmsDriver.py Configuration/GenProduction/python/BPH-RunIIFall18GS-BtoDstarTauNuS
 	--python_filename BPH-RunIIFall18GS-BtoDstarTauNuSigB0_cfg.py \
 	--eventcontent RAWSIM --customise Configuration/DataProcessing/Utils.addMonitoring --datatier GEN-SIM \
 	--fileout file:GENSIM.root --conditions $GLOBALTAG --beamspot Realistic25ns13TeVEarly2018Collision \
-	--customise_commands "process.source.numberEventsInLuminosityBlock=cms.untracked.uint32(215); process.generator.maxEventsToPrint=cms.untracked.int32(1); process.generator.pythiaPylistVerbosity=cms.untracked.int32(1); process.MessageLogger.cerr.FwkReport.reportEvery = cms.untracked.int32(1000)" --step GEN,SIM --geometry DB:Extended --era Run2_2018 \
+	--customise_commands "process.source.numberEventsInLuminosityBlock=cms.untracked.uint32(215); process.generator.maxEventsToPrint=cms.untracked.int32(1); process.generator.pythiaPylistVerbosity=cms.untracked.int32(1); process.MessageLogger.cerr.FwkReport.reportEvery = cms.untracked.int32(1000); from IOMC.RandomEngine.RandomServiceHelper import RandomNumberServiceHelper" \
+	--step GEN,SIM --geometry DB:Extended --era Run2_2018 \
 	--no_exec --mc -n $NEVENTS --nThreads $NCORES 
 
 cmsDriver.py Configuration/GenProduction/python/BPH-RunIIFall18GS-BtoDstarTauNuSigB0bar-fragment.py \
 	--python_filename BPH-RunIIFall18GS-BtoDstarTauNuSigB0bar_cfg.py \
 	--eventcontent RAWSIM --customise Configuration/DataProcessing/Utils.addMonitoring --datatier GEN-SIM \
 	--fileout file:GENSIM.root --conditions $GLOBALTAG --beamspot Realistic25ns13TeVEarly2018Collision \
-	--customise_commands "process.source.numberEventsInLuminosityBlock=cms.untracked.uint32(215); process.generator.maxEventsToPrint=cms.untracked.int32(1); process.generator.pythiaPylistVerbosity=cms.untracked.int32(1); process.MessageLogger.cerr.FwkReport.reportEvery = cms.untracked.int32(1000)" --step GEN,SIM --geometry DB:Extended --era Run2_2018 \
+	--customise_commands "process.source.numberEventsInLuminosityBlock=cms.untracked.uint32(215); process.generator.maxEventsToPrint=cms.untracked.int32(1); process.generator.pythiaPylistVerbosity=cms.untracked.int32(1); process.MessageLogger.cerr.FwkReport.reportEvery = cms.untracked.int32(1000); from IOMC.RandomEngine.RandomServiceHelper import RandomNumberServiceHelper" \
+	--step GEN,SIM --geometry DB:Extended --era Run2_2018 \
 	--no_exec --mc -n $NEVENTS --nThreads $NCORES 
 
 cmsDriver.py --python_filename step2.py --eventcontent FEVTDEBUGHLT --pileup "AVE_25_BX_25ns,{'N': 20}" \
@@ -42,6 +44,7 @@ cmsDriver.py --python_filename step2.py --eventcontent FEVTDEBUGHLT --pileup "AV
 	--conditions $GLOBALTAG --step DIGI,L1,DIGI2RAW,HLT:@relval2018 --geometry DB:Extended \
 	--filein file:GENSIM.root \
 	--era Run2_2018 --no_exec --mc -n -1 --nThreads $NCORES
+#--customise_commands "process.FEVTDEBUGHLToutput.eventAutoFlushCompressedSize=cms.untracked.int32(20971520);"
 
 cmsDriver.py --python_filename step3.py --eventcontent AODSIM --customise Configuration/DataProcessing/Utils.addMonitoring --datatier AODSIM \
 	--fileout file:AOD.root \
@@ -54,6 +57,8 @@ cmsDriver.py --python_filename step4.py --eventcontent MINIAODSIM --customise Co
 	--conditions $GLOBALTAG --step PAT --geometry DB:Extended \
 	--filein file:AOD.root \
 	--era Run2_2018,bParking --runUnscheduled --no_exec --mc -n -1 --nThreads $NCORES
+
+python customizeGenerationStep2.py
 
 
 if [ ${DORUN} = true ] 
