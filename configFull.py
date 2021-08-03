@@ -8,15 +8,16 @@ ts = time.time()
 st = datetime.datetime.fromtimestamp(ts).strftime('%Y%m%d_%H%M%S')
 
 PRODNAME = 'tauh_final_state_frag_testfullprod'+'_'+st
-NUMEVENTS=300000
+NUMEVENTS=100000
 NUMJOBS=10
 #config.section_('General')
 config.General.requestName = PRODNAME
 config.General.transferOutputs = True
+config.General.transferLogs = True 
 config.General.workArea = 'crab_projects'
 
 ncores = 1
-mempecore = 2200
+mempecore = 3000 #2200
 #config.section_('JobType')
 config.JobType.pluginName = 'PrivateMC'
 config.JobType.psetName = 'BPH-RunIIFall18GS-BtoDstarTauNuSigB0_cfg.py'
@@ -24,7 +25,7 @@ config.JobType.inputFiles = ['BPH-RunIIFall18GS-BtoDstarTauNuSigB0_cfg.py', 'ste
 config.JobType.outputFiles = ['GENSIM.root', 'DR.root', 'AOD.root', 'MINIAOD.root']
 config.JobType.scriptExe = 'production.sh'
 config.JobType.disableAutomaticOutputCollection = True
-config.JobType.maxJobRuntimeMin = 7200 # 5 days 
+config.JobType.maxJobRuntimeMin = 2700 # 45h 7200 5 days 
 config.JobType.eventsPerLumi = NUMEVENTS # This is the number that determines the num of events per job
 config.JobType.numCores = ncores
 config.JobType.maxMemoryMB  = ncores*mempecore # that's total, i.e., 2500MB per core                                                                                                                                  

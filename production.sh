@@ -30,14 +30,17 @@ echo "================= PB: CMSRUN starting Step 1 ====================" >> job.
 
 cmsRun -j ${JOB_NAME}_step1.log -p BPH-RunIIFall18GS-BtoDstarTauNuSigB0_cfg.py
 #cmsRun -j step1.log -p step1.py
+sleep 2
 
 echo "================= PB: CMSRUN starting Step 2 ====================" >> job.log
 
 cmsRun -j ${JOB_NAME}_step2.log -p step2.py
+sleep 2
 
 echo "================= PB: CMSRUN starting Step 2 ====================" >> job.log
 
 cmsRun -j ${JOB_NAME}_step3.log -p step3.py
+sleep 2
 
 echo "================= PB: CMSRUN starting MiniAODs  ====================" >> job.log
 
