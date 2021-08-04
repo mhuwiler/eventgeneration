@@ -24,10 +24,29 @@ parser.add_argument('-o', '--out',     dest='outfile', type=str, default=None, a
                     metavar='OUTFILE', help="output file" )
 parser.add_argument('-n', '--nmax',    dest='Nmax', type=int, default=-1, action='store',
                                        help="number of event to be generated in each job" )
-args      = parser.parse_args()
+parser.add_argument('-d','--dry', action = 'store_true', help = 'Run in dry mode (just displaying WP but not creating workspaces)')
+parser.add_argument('-v', '--verbose', dest="verbose", type=int, action='store', default=0, help="Print out more messages.")
+args = parser.parse_args()
 
 gStyle.SetOptStat(11111)
-decaydict = { 'ele': 0, 'muon': 1, 'tau': 2 }
+
+# Setting verbosity levels
+if args.verbose == 0:
+  verbose2 = False
+  verbose3 = False
+  verbose = False
+elif args.verbose == 1: 
+  verbose2 = True
+  verbose3 = False
+  verbose = False
+elif args.verbose == 2: 
+  verbose2 = True
+  verbose3 = True
+  verbose = False
+else: 
+  verbose2 = True
+  verbose3 = True
+  verbose = True
 
 
 
@@ -68,10 +87,6 @@ def convertGENSIM(infiles,outfilename,Nmax=-1):
   """Loop over GENSIM events and save custom trees."""
   start1 = time.time()
 
-  lqids = [9000008, 9000009]
-  xids  = [9000006, 9000007]
-  dmids = [9000005]
-
   B0 = [511]
   Dstar = [413]
   D0 = [421]
@@ -82,73 +97,314 @@ def convertGENSIM(infiles,outfilename,Nmax=-1):
 
   print ">>>   loading files..."
   events  = Events(infiles)
-  outfile = TFile(outfilename, 'RECREATE')
 
-  print ">>>   creating trees and branches..."
-  tree_event  = TTree('event',   'event')
+  if (not args.dry): 
+    outfile = TFile(outfilename, 'RECREATE')  
 
-  # EVENT
-  tree_event.addBranch('nbgen',          'i')
-  tree_event.addBranch('nbcut',          'i')
-  tree_event.addBranch('nbcut50',        'i')
-  tree_event.addBranch('njet',           'i')
-  tree_event.addBranch('ntau',           'i')
+    print ">>>   creating trees and branches..."
+    tree  = TTree('GenEvents',   'GenEvents') 
+
+    # EVENT
+    tree.addBranch('nBgen',          'i')
+    tree.addBranch("B0_pt", 'd')
+    tree.addBranch("B0_eta", 'd')
+    tree.addBranch("B0_phi", 'd')
+    tree.addBranch("B0_m", 'd')
+    tree.addBranch("B0_q", 'd')
+    tree.addBranch("Dstar_pt", 'd')
+    tree.addBranch("Dstar_eta", 'd')
+    tree.addBranch("Dstar_phi", 'd')
+    tree.addBranch("Dstar_m", 'd')
+    tree.addBranch("Dstar_q", 'd')
+    tree.addBranch("D0_pt", 'd')
+    tree.addBranch("D0_eta", 'd')
+    tree.addBranch("D0_phi", 'd')
+    tree.addBranch("D0_m", 'd')
+    tree.addBranch("D0_q", 'd')
+    tree.addBranch("K_pt", 'd')
+    tree.addBranch("K_eta", 'd')
+    tree.addBranch("K_phi", 'd')
+    tree.addBranch("K_m", 'd')
+    tree.addBranch("K_q", 'd')
+    tree.addBranch("pi_pt", 'd')
+    tree.addBranch("pi_eta", 'd')
+    tree.addBranch("pi_phi", 'd')
+    tree.addBranch("pi_m", 'd')
+    tree.addBranch("pi_q", 'd')
+    tree.addBranch("pis_pt", 'd')
+    tree.addBranch("pis_eta", 'd')
+    tree.addBranch("pis_phi", 'd')
+    tree.addBranch("pis_m", 'd')
+    tree.addBranch("pis_q", 'd')
+    tree.addBranch("tau_pt", 'd')
+    tree.addBranch("tau_eta", 'd')
+    tree.addBranch("tau_phi", 'd')
+    tree.addBranch("tau_m", 'd')
+    tree.addBranch("tau_q", 'd')
+    tree.addBranch("tauPi_pt", 'd')
+    tree.addBranch("tauPi_eta", 'd')
+    tree.addBranch("tauPi_phi", 'd')
+    tree.addBranch("tauPi_m", 'd')
+    tree.addBranch("tauPi_q", 'd')
+    tree.addBranch("tauPi0_pt", 'd')
+    tree.addBranch("tauPi0_eta", 'd')
+    tree.addBranch("tauPi0_phi", 'd')
+    tree.addBranch("tauPi0_m", 'd')
+    tree.addBranch("tauPi0_q", 'd')
+    tree.addBranch("nutau_pt", 'd')
+    tree.addBranch("nutau_eta", 'd')
+    tree.addBranch("nutau_phi", 'd')
+    tree.addBranch("nutau_m", 'd')
+    tree.addBranch("nutau_q", 'd')
+    tree.addBranch("nutaubar_pt", 'd')
+    tree.addBranch("nutaubar_eta", 'd')
+    tree.addBranch("nutaubar_phi", 'd')
+    tree.addBranch("nutaubar_m", 'd')
+    tree.addBranch("nutaubar_q", 'd')
   
 
   handle_gps,    label_gps    = Handle('std::vector<reco::GenParticle>'), 'genParticles'
-  handle_jets,   label_jets   = Handle('std::vector<reco::GenJet>'), 'ak4GenJets'
-  handle_met,    label_met    = Handle('vector<reco::GenMET>'), 'genMetTrue'
   handle_weight, label_weight = Handle('GenEventInfoProduct'), 'generator'
 
   evtid = 0
   sec_per_evt = 0.023 # seconds per event
-  Ntot = Nmax if Nmax>0 else events.size()
-  print ">>>   start processing %d events, ETA %s..."%(Ntot,formatTimeShort(sec_per_evt*Ntot))
-  step = stepsize(Ntot)
+  nevents = Nmax if Nmax>0 else events.size()
+
+  print ">>>   start processing %d events, ETA %s..."%(nevents,formatTimeShort(sec_per_evt*nevents))
+  step = stepsize(nevents)
   start_proc = time.time()
+
+  count = 0
 
   # LOOP OVER EVENTS
   for event in events:
       # print ' --- NEW EVENT'
       # print '='*30
       # print evtid
-      if Nmax>0 and evtid>=Nmax: break
-      if evtid>0 and evtid%step==0: print ">>>     processed %4s/%d events, ETA %s"%(evtid,Ntot,ETA(start_proc,evtid+1,Ntot))
+      if (evtid >= nevents): break
+      if ((evtid > 0) and (evtid%step == 0)): print ">>>     processed %4s/%d events, ETA %s"%(evtid,nevents,ETA(start_proc,evtid+1,nevents))
       evtid += 1
-      #tree_event.event_id[0] = evtid
 
       event.getByLabel(label_gps,handle_gps)
       gps = handle_gps.product()
-
-      event.getByLabel(label_met,handle_met)
-      met = handle_met.product()
 
       event.getByLabel(label_weight,handle_weight)
       gweight = handle_weight.product()
       weight = gweight.weight()
 
       # GEN PARTICLES
-      gps_final    = [p for p in gps if isFinal(p) and abs(p.pdgId()) in [5,6,15,16]+lqids + dmids + xids]
-      gps_mother   = [p for p in gps_final if abs(p.pdgId()) in lqids and p.status()>60]
-      gps_mother   .sort(key=lambda p: p.pt(), reverse=True)
-
-      
-      gps_tau      = [p for p in gps_final if abs(p.pdgId())==15 and p.status()==2]
-      gps_tau      .sort(key=lambda p: p.pt(), reverse=True)
-
       gps_B = [p for p in gps if isFinal(p) and abs(p.pdgId()) in particles]
 
       #printDecayChain(gps_B)
 
-      gps_b0gen     = [p for p in gps if (abs(p.pdgId())==513 or abs(p.pdgId()) == 511) and isFinal(p)]
+      gps_b0gen     = [p for p in gps if (abs(p.pdgId()) == 511) and isFinal(p)] #abs(p.pdgId())==513 or 
       gps_b0gen     .sort(key=lambda p: p.pt(), reverse=True)
-      printDecayChain(gps_b0gen)
+      if (verbose): printDecayChain(gps_b0gen)
+
+      if (not args.dry): tree.nBgen[0] = len(gps_b0gen)
+
+
+      nSignalPerEvent = 0
+
+      for i, B0 in enumerate(gps_b0gen): 
+        if (verbose3): print "Found B0 candidate with PDG ID: {}.".format(B0.pdgId())
+        # variables 
+        matched = False
+        nB0 = 1
+        nDstar = 0 
+        nD0 = 0
+        nTaus = 0
+        nPi = 0
+        nK = 0
+        nPis = 0
+        nTauPis = 0
+        nPi0 = 0
+        nNu = 0
+        nNubar = 0
+        nOther = 0
+        nOtherTau = 0
+        tauPi = []
+        tauPi0 = []
+        Dstar = None
+        D0 = None
+        Kaon = None
+        Pion = None
+        slowPion = None
+        daughters = [B0.daughter(i) for i in range(B0.numberOfDaughters())]
+
+        for j, dau in enumerate(daughters): 
+          pdgid = dau.pdgId()
+          gdaus = [dau.daughter(j) for j in range(dau.numberOfDaughters())]
+          if abs(pdgid) == 413: 
+            nDstar += 1
+            Dstar = dau
+            if (verbose3): print "Found Dstar candidate with PDG ID: {}, as daugter of a B0".format(pdgid)
+            if (not (dau.status() == 2) and verbose2): print "WARNING: particle not decayed. "
+            for k, gdau in enumerate(gdaus): 
+              pdgid = gdau.pdgId()
+              ggdaus = [gdau.daughter(idx) for idx in range(gdau.numberOfDaughters())]
+              if (abs(pdgid) == 421): 
+                nD0 += 1 
+                D0 = gdau
+                if (verbose3): print "Found D0 candidate with PDG ID: {}, as daughter of a Dstar.".format(pdgid)
+                if (not (gdau.status() == 2) and verbose2): print "WARNING: particle not decayed. "
+                for l, ggdau in enumerate(ggdaus): 
+                  pdgid = ggdau.pdgId()
+                  if (abs(pdgid) == 321): 
+                    nK += 1
+                    Kaon = ggdau
+                    if (verbose3): print "Found K candidate with PDG ID: {}, as daughter of a D0. ".format(pdgid)
+                    #if (not (gdau.status() == 2)): print "WARNING: particle not decayed. " #TODO: put here the status of final particles
+                    if (ggdau.numberOfDaughters() > 0 and verbose2): print "WARNING: has further daughters! "
+                  elif (abs(pdgid) == 211): 
+                    nPi += 1
+                    Pion = ggdau
+                    if (verbose3): print "Found Pi candidate with PDG ID: {}, as daughter of a D0. ".format(pdgid)
+                    #if (not (gdau.status() == 2)): print "WARNING: particle not decayed. " #TODO: put here the status of final particles
+                    if (ggdau.numberOfDaughters() > 0 and verbose2): print "WARNING: has further daughters! "
+                  else: 
+                    if (verbose2): print "WARNING: found additional daughter of D0, with PDG ID {} and {} daughters. ".format(pdgid, ggdau.numberOfDaughters())
+                    nOther += 1
+              elif (abs(pdgid) == 211): 
+                nPis += 1
+                slowPion = gdau
+                if (verbose3): print "Found Pi candidate with PDG ID: {}, as daughter of a Dstar. ".format(pdgid)
+                #if (not (gdau.status() == 2)): print "WARNING: particle not decayed. " #TODO: put here the status of final particles
+                if (gdau.numberOfDaughters() > 0 and verbose2): print "WARNING: has further daughters! "
+              else: 
+                if (verbose2): print "WARNING: found additional daughter of Dstar, with PDG ID {} and {} daughters. ".format(pdgid, gdau.numberOfDaughters())
+                nOther += 1
+
+          elif abs(pdgid) == 15: 
+            nTaus += 1 
+            tau = dau
+            if (verbose3): print "Found tau candidate with PDG ID: {} as daughter of a B0.".format(pdgid)
+            if (not (dau.status() == 2) and verbose2): print "WARNING: particle not decayed. "
+            for k, gdau in enumerate(gdaus): 
+              pdgid = gdau.pdgId()
+              ggdaus = [gdau.daughter(idx) for idx in range(gdau.numberOfDaughters())]
+              if (abs(pdgid) == 211): 
+                nTauPis += 1
+                tauPi.append(gdau)
+                if (verbose3): print "Found Pi candidate with PDG ID: {}, as daughter of a tau. ".format(pdgid)
+                #if (not (gdau.status() == 2)): print "WARNING: particle not decayed. " #TODO: put here the status of final particles
+                if (gdau.numberOfDaughters() > 0 and verbose2): print "WARNING: has further daughters! "
+              elif (abs(pdgid) == 111): 
+                nPi0 += 1
+                tauPi0.append(gdau)
+                if (verbose3): print "Found Pi0 candidate with PDG ID: {}, as daughter of a tau. ".format(pdgid)
+                #if (not (gdau.status() == 2)): print "WARNING: particle not decayed. " #TODO: put here the status of final particles
+                if (gdau.numberOfDaughters() > 0 and verbose2): print "INFO: has further daughters! "
+              elif (abs(pdgid) == 16): 
+                nNubar += 1
+                nuBar = gdau
+                if (verbose3): print "Found nutaubar candidate with PDG ID: {}, as daughter of a tau. ".format(pdgid)
+                #if (not (gdau.status() == 2)): print "WARNING: particle not decayed. " #TODO: put here the status of final particles
+                if (gdau.numberOfDaughters() > 0 and verbose2): print "ERROR: has further daughters! "
+              else: 
+                if (verbose3): print "INFO: found additional daughter of tau, with PDG ID {} and {} daughters. ".format(pdgid, gdau.numberOfDaughters())
+                nOtherTau += 1
+
+          elif (abs(pdgid) == 16): 
+            nNu += 1
+            nu = dau
+            if (verbose3): print "Found nutau candidate with PDG ID: {}".format(pdgid)
+            #if (not (dau.status() == 2)): print "WARNING: particle not decayed. "
+            if (dau.numberOfDaughters() > 0 and verbose2): print "ERROR: found additional daughter of nutau!"
+
+          else: 
+            if(verbose2): print "WARNING: found additional daughter of B0, with PDG ID {} and {} daughters. ".format(pdgid, dau.numberOfDaughters())
+            nOther += 1
+
+        DstarMatched = ((nB0 == 1) and (nDstar == 1) and (nD0 == 1) and (nK == 1) and (nPi == 1) and (nPis == 1) and (nTaus == 1) and (nNu == 1) and (nNubar== 1))
+        DstarMatchedStrict = DstarMatched  and (nOther == 0)
+        additional = (nOther >= 1)
+        tauMatched = ((nTauPis == 3))
+        matched =  DstarMatchedStrict and tauMatched
+
+        if (verbose2): print "Stats: Dstar {}, additional {}, DstarStrict {}, tauMatched {}, matched {}".format(DstarMatched, additional, DstarMatchedStrict, tauMatched, matched)
+
+        if (matched): 
+          count += 1
+          nSignalPerEvent += 1
+          if (not args.dry): 
+            tree.B0_pt[0] = B0.pt()
+            tree.B0_eta[0] = B0.eta()
+            tree.B0_phi[0] = B0.phi()
+            tree.B0_m[0] = B0.mass()
+            tree.B0_q[0] = B0.charge()
+            tree.Dstar_pt[0] = Dstar.pt()
+            tree.Dstar_eta[0] = Dstar.eta()
+            tree.Dstar_phi[0] = Dstar.phi()
+            tree.Dstar_m[0] = Dstar.mass()
+            tree.Dstar_q[0] = Dstar.charge()
+            tree.D0_pt[0] = D0.pt()
+            tree.D0_eta[0] = D0.eta()
+            tree.D0_phi[0] = D0.phi()
+            tree.D0_m[0] = D0.mass()
+            tree.D0_q[0] = D0.charge()
+            tree.K_pt[0] = Kaon.pt()
+            tree.K_eta[0] = Kaon.eta()
+            tree.K_phi[0] = Kaon.phi()
+            tree.K_m[0] = Kaon.mass()
+            tree.K_q[0] = Kaon.charge()
+            tree.pi_pt[0] = Pion.pt()
+            tree.pi_eta[0] = Pion.eta()
+            tree.pi_phi[0] = Pion.phi()
+            tree.pi_m[0] = Pion.mass()
+            tree.pi_q[0] = Pion.charge()
+            tree.pis_pt[0] = slowPion.pt()
+            tree.pis_eta[0] = slowPion.eta()
+            tree.pis_phi[0] = slowPion.phi()
+            tree.pis_m[0] = slowPion.mass()
+            tree.pis_q[0] = slowPion.charge()
+            tree.tau_pt[0] =tau.pt()
+            tree.tau_eta[0] =tau.eta()
+            tree.tau_phi[0] =tau.phi()
+            tree.tau_m[0] =tau.mass()
+            tree.tau_q[0] =tau.charge()
+            for particle in tauPi: 
+              tree.tauPi_pt[0] = particle.pt()
+              tree.tauPi_eta[0] = particle.eta()
+              tree.tauPi_phi[0] = particle.phi()
+              tree.tauPi_m[0] = particle.mass()
+              tree.tauPi_q[0] = particle.charge()
+            for particle in tauPi0: 
+              tree.tauPi0_pt[0] = particle.pt()
+              tree.tauPi0_eta[0] = particle.eta()
+              tree.tauPi0_phi[0] = particle.phi()
+              tree.tauPi0_m[0] = particle.mass()
+              tree.tauPi0_q[0] = particle.charge()
+            tree.nutau_pt[0] = nu.pt()
+            tree.nutau_eta[0] = nu.eta()
+            tree.nutau_phi[0] = nu.phi()
+            tree.nutau_m[0] = nu.mass()
+            tree.nutau_q[0] = nu.charge()
+            tree.nutaubar_pt[0] = nuBar.pt()
+            tree.nutaubar_eta[0] = nuBar.eta()
+            tree.nutaubar_phi[0] = nuBar.phi()
+            tree.nutaubar_m[0] = nuBar.mass()
+            tree.nutaubar_q[0] = nuBar.charge() 
+  
+
+            tree.Fill()
+      
+  eff = float(count)/float(nevents)
+  print "Genmatched efficiency: {} ({}/{})".format(eff, count, nevents)
+  print ">>>   processed %4s events in %s"%(nevents,formatTime(time.time()-start_proc))
+
+  if (not args.dry): 
+    print ">>>   writing to output file %s..."%(outfilename)
+    outfile.Write()
+    outfile.Close()
+
+  print ">>>   done in in %s"%(formatTime(time.time()-start1))
 
 
 
 root_dtype = {
   float: 'D',  int: 'I',  bool: 'O',
-  'f':   'D',  'i': 'I',  '?':  'O',  'b': 'b', }
+  'f':   'D',  'i': 'I',  '?':  'O',  'b': 'b', 'd':   'D'}
 
 def addBranch(self, name, dtype='f', default=None, standard=True):
    """Add branch with a given name, and create an array of the same name as address."""

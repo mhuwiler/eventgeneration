@@ -107,48 +107,27 @@ End
 # gen, sim, digi-reco 
 
 ###### Filters ##########
-decayfilter = cms.EDFilter(
-    "PythiaDauVFilter",
-    verbose         = cms.untracked.int32(1),
-    NumberDaughters = cms.untracked.int32(2),
-    ParticleID      = cms.untracked.int32(413),  ## DStar+
-    DaughterIDs     = cms.untracked.vint32(421,211), ## D0 and pi+
-    MinPt           = cms.untracked.vdouble( 1. ,  0.05), ## cuts based on data
-    MinEta          = cms.untracked.vdouble(-2.8, -2.8), ## cuts based on data
-    MaxEta          = cms.untracked.vdouble( 2.8,  2.8) ## cuts based on data
-)
 
-decayfilter_test1 = cms.EDFilter(
+decayfilter = cms.EDFilter(
     "PythiaDauVFilter",
     verbose         = cms.untracked.int32(1),
     NumberDaughters = cms.untracked.int32(3),
     ParticleID      = cms.untracked.int32(511),  
     ChargeConjugation  = cms.untracked.bool(True),
-    DaughterIDs     = cms.untracked.vint32(-413, -15, 16), ## D0 and pi+
-    MinPt           = cms.untracked.vdouble(0.2, 0.2, 0.2), ## cuts based on data
-    MinEta          = cms.untracked.vdouble(-9999, -9999, -9999), ## cuts based on data
-    MaxEta          = cms.untracked.vdouble( 9999,  9999,  9999) ## cuts based on data
+    DaughterIDs     = cms.untracked.vint32(-413, -15, 16), #Dstar tau and nu
+    MinPt           = cms.untracked.vdouble(0.5, 0.5, 0.1), 
+    MinEta          = cms.untracked.vdouble(-2.8, -2.8, -2.8), 
+    MaxEta          = cms.untracked.vdouble(2.8, 2.8, 2.8) 
 )
 
-decayfilter_test2 = cms.EDFilter(
-    "PythiaDauVFilter",
-    verbose         = cms.untracked.int32(1),
-    NumberDaughters = cms.untracked.int32(3),
-    ParticleID      = cms.untracked.int32(-511),  
-    DaughterIDs     = cms.untracked.vint32(413, 15, -16), ## D0 and pi+
-    MinPt           = cms.untracked.vdouble(0.2, 0.2, 0.2), ## cuts based on data
-    MinEta          = cms.untracked.vdouble(-9999, -9999, -9999), ## cuts based on data
-    MaxEta          = cms.untracked.vdouble( 9999,  9999, 9999) ## cuts based on data
-)
-
-filter2 = cms.EDFilter("MCSingleParticleFilter",
+triggerfilter = cms.EDFilter("MCSingleParticleFilter",
     MaxEta = cms.untracked.vdouble(2.5),
     Status = cms.untracked.vint32(1),
     MinEta = cms.untracked.vdouble(-2.5),
-    MinPt = cms.untracked.vdouble(5.),
+    MinPt = cms.untracked.vdouble(2.),
     ParticleID = cms.untracked.vint32(13),
     ChargeConjugation  = cms.untracked.bool(True),
 )
     
 
-ProductionFilterSequence = cms.Sequence(generator*decayfilter_test1*filter2)
+ProductionFilterSequence = cms.Sequence(generator*decayfilter*triggerfilter)
