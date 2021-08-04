@@ -14,7 +14,7 @@ generator = cms.EDFilter("Pythia8GeneratorFilter",
         EvtGen130 = cms.untracked.PSet(
             decay_table = cms.string('GeneratorInterface/EvtGenInterface/data/DECAY_2014_NOLONGLIFE.DEC'),
             particle_property_file = cms.FileInPath('GeneratorInterface/EvtGenInterface/data/evt_2014.pdl'),
-            list_forced_decays = cms.vstring('MyB0','MyAnti-B0'), # TODO: fix this? 
+            list_forced_decays = cms.vstring('MyB0'), # TODO: fix this? 
             operates_on_particles = cms.vint32(),    
             convertPythiaCodes = cms.untracked.bool(False),
             user_decay_embedded= cms.vstring(
@@ -76,12 +76,12 @@ CDecay MyAntiD0
 Decay MyTau-
 0.1082 TAUOLA 3;
 0.2519 TAUOLA 4; # 0.2549 - 0.003
-0.00038 TAUOLA 5; 
+0.179 TAUOLA 5; 
 0.00696 TAUOLA 6; 
 0.012 TAUOLA 7; 
 0.0449 TAUOLA 8; 
 0.0104 TAUOLA 9; 
-0.00495 TAUOLA 10; 
+0.001 TAUOLA 10; 
 0.000827 TAUOLA 11; 
 0.000163 TAUOLA 12; 
 0.000195 TAUOLA 13; 
@@ -92,6 +92,7 @@ Decay MyTau-
 0.00345 TAUOLA 18; 
 0.00382 TAUOLA 19; 
 0.00139 TAUOLA 20; 
+0.0013 TAUOLA 21; 
 0.001486 TAUOLA 22; 
 Enddecay
 CDecay MyTau+

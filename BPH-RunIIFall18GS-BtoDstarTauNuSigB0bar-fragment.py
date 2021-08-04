@@ -14,7 +14,7 @@ generator = cms.EDFilter("Pythia8GeneratorFilter",
         EvtGen130 = cms.untracked.PSet(
             decay_table = cms.string('GeneratorInterface/EvtGenInterface/data/DECAY_2014_NOLONGLIFE.DEC'),
             particle_property_file = cms.FileInPath('GeneratorInterface/EvtGenInterface/data/evt_2014.pdl'),
-            list_forced_decays = cms.vstring('MyB0','MyAnti-B0'),        
+            list_forced_decays = cms.vstring('MyAnti-B0'),        
             operates_on_particles = cms.vint32(),    
             convertPythiaCodes = cms.untracked.bool(False),
             user_decay_embedded= cms.vstring(
@@ -60,7 +60,7 @@ Alias      MyTau+      tau+
 ChargeConj MyTau+      MyTau-
 #
 Decay MyAnti-B0
-1.000   MyDStar+  MyTau-  anti-nu_tau     ISGW2 PHOTOS; #PHOTOS   PHSP
+1.000   MyDStar+  MyTau-  anti-nu_tau     PHOTOS ISGW2; #PHOTOS   PHSP
 Enddecay
 #
 Decay MyDStar+
@@ -76,22 +76,23 @@ CDecay MyAntiD0
 Decay MyTau-
 0.1082 TAUOLA 3;
 0.2519 TAUOLA 4; # 0.2549 - 0.003
-0.00038 TAUOLA 5; 
+0.179 TAUOLA 5; 
 0.00696 TAUOLA 6; 
 0.012 TAUOLA 7; 
 0.0449 TAUOLA 8; 
 0.0104 TAUOLA 9; 
-0.00495 TAUOLA 10; 
+0.001 TAUOLA 10; 
 0.000827 TAUOLA 11; 
 0.000163 TAUOLA 12; 
 0.000195 TAUOLA 13; 
 0.001435 TAUOLA 14; 
-0.00155 TAUOLA 15; 
+0.00155 TAUOLA 15;
 0.0015 TAUOLA 16; 
 0.00065 TAUOLA 17; 
 0.00345 TAUOLA 18; 
 0.00382 TAUOLA 19; 
 0.00139 TAUOLA 20; 
+0.0013 TAUOLA 21; 
 0.001486 TAUOLA 22; 
 Enddecay
 CDecay MyTau+
