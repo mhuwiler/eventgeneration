@@ -119,12 +119,11 @@ process.decayfilter = cms.EDFilter("PythiaDauVFilter",
 
 
 process.triggerfilter = cms.EDFilter("MCSingleParticleFilter",
-    ChargeConjugation = cms.untracked.bool(True),
-    MaxEta = cms.untracked.vdouble(2.5),
-    MinEta = cms.untracked.vdouble(-2.5),
-    MinPt = cms.untracked.vdouble(2.0),
-    ParticleID = cms.untracked.vint32(13),
-    Status = cms.untracked.vint32(1)
+    ParticleID = cms.untracked.vint32(13, -13),
+    MinPt = cms.untracked.vdouble(2., 2.),
+    MinEta = cms.untracked.vdouble(-2.5, -2.5),
+    MaxEta = cms.untracked.vdouble(2.5, 2.5),  
+    Status = cms.untracked.vint32(1, 1)
 )
 
 
