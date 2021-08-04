@@ -1,7 +1,9 @@
 #!/usr/bin/env python
 
+import os
 
-debug = True 
+
+debug = False 
 
 def customiseConfig(config): 
 	print "Applying customisations"
@@ -84,7 +86,12 @@ def copyFile(src, dest):
 
 if __name__ == "__main__":
 
-	inputFile = "BPH-RunIIFall18GS-BtoDstarTauNuSig_cfg.py"
-	outputFile = "BPH-RunIIFall18GS-BtoDstarTauNuSigLeaf_cfg.py"
+	configfiles = {
+		"BPH-RunIIFall18GS-BtoDstarTauNuSigB0_cfg.py": "BPH-RunIIFall18GS-BtoDstarTauNuSigB0_original_cfg.py", 
+		"BPH-RunIIFall18GS-BtoDstarTauNuSigB0bar_cfg.py": "BPH-RunIIFall18GS-BtoDstarTauNuSigB0bar_original_cfg.py"
+	}
 
-	copyFile(inputFile, outputFile)
+	for config, bkp in configfiles.items(): 
+		os.system("cp "+config+" "+bkp)
+
+		copyFile(bkp, config)
