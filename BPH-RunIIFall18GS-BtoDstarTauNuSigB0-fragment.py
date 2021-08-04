@@ -139,13 +139,12 @@ decayfilter = cms.EDFilter(
     MaxEta          = cms.untracked.vdouble(2.8, 2.8, 2.8) 
 )
 
-triggerfilter = cms.EDFilter("MCSingleParticleFilter",
-    MaxEta = cms.untracked.vdouble(2.5),
-    Status = cms.untracked.vint32(1),
-    MinEta = cms.untracked.vdouble(-2.5),
-    MinPt = cms.untracked.vdouble(2.),
-    ParticleID = cms.untracked.vint32(13),
-    ChargeConjugation  = cms.untracked.bool(True),
+process.triggerfilter = cms.EDFilter("MCSingleParticleFilter",
+    ParticleID = cms.untracked.vint32(13, -13),
+    MinPt = cms.untracked.vdouble(2., 2.),
+    MinEta = cms.untracked.vdouble(-2.5, -2.5),
+    MaxEta = cms.untracked.vdouble(2.5, 2.5),  
+    Status = cms.untracked.vint32(1, 1)
 )
     
 
