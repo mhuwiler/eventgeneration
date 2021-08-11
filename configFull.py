@@ -7,9 +7,9 @@ import datetime, time
 ts = time.time()
 st = datetime.datetime.fromtimestamp(ts).strftime('%Y%m%d_%H%M%S')
 
-PRODNAME = 'tauh_final_state_frag_testfullprod'+'_'+st
+PRODNAME = 'tauh_final_state_frag_fullprod'+'_'+st
 NUMEVENTS=100000
-NUMJOBS=10
+NUMJOBS=10000
 #config.section_('General')
 config.General.requestName = PRODNAME
 config.General.transferOutputs = True

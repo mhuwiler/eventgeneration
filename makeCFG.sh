@@ -26,7 +26,7 @@ cmsDriver.py Configuration/GenProduction/python/BPH-RunIIFall18GS-BtoDstarTauNuS
 	--python_filename BPH-RunIIFall18GS-BtoDstarTauNuSigB0_cfg.py \
 	--eventcontent RAWSIM --customise Configuration/DataProcessing/Utils.addMonitoring --datatier GEN-SIM \
 	--fileout file:GENSIM.root --conditions $GLOBALTAG --beamspot Realistic25ns13TeVEarly2018Collision \
-	--customise_commands "process.source.numberEventsInLuminosityBlock=cms.untracked.uint32(215); process.generator.maxEventsToPrint=cms.untracked.int32(1); process.generator.pythiaPylistVerbosity=cms.untracked.int32(1); process.MessageLogger.cerr.FwkReport.reportEvery = cms.untracked.int32(1000); from IOMC.RandomEngine.RandomServiceHelper import RandomNumberServiceHelper" \
+	--customise_commands "process.source.numberEventsInLuminosityBlock=cms.untracked.uint32(215); process.generator.maxEventsToPrint=cms.untracked.int32(1); process.generator.pythiaPylistVerbosity=cms.untracked.int32(1); process.MessageLogger.cerr.FwkReport.reportEvery = cms.untracked.int32(1000); from IOMC.RandomEngine.RandomServiceHelper import RandomNumberServiceHelper; randSvc = RandomNumberServiceHelper(process.RandomNumberGeneratorService); randSvc.populate() # set random number each cmsRun" \
 	--step GEN,SIM --geometry DB:Extended --era Run2_2018 \
 	--no_exec --mc -n $NEVENTS --nThreads $NCORES 
 
@@ -34,7 +34,7 @@ cmsDriver.py Configuration/GenProduction/python/BPH-RunIIFall18GS-BtoDstarTauNuS
 	--python_filename BPH-RunIIFall18GS-BtoDstarTauNuSigB0bar_cfg.py \
 	--eventcontent RAWSIM --customise Configuration/DataProcessing/Utils.addMonitoring --datatier GEN-SIM \
 	--fileout file:GENSIM.root --conditions $GLOBALTAG --beamspot Realistic25ns13TeVEarly2018Collision \
-	--customise_commands "process.source.numberEventsInLuminosityBlock=cms.untracked.uint32(215); process.generator.maxEventsToPrint=cms.untracked.int32(1); process.generator.pythiaPylistVerbosity=cms.untracked.int32(1); process.MessageLogger.cerr.FwkReport.reportEvery = cms.untracked.int32(1000); from IOMC.RandomEngine.RandomServiceHelper import RandomNumberServiceHelper" \
+	--customise_commands "process.source.numberEventsInLuminosityBlock=cms.untracked.uint32(215); process.generator.maxEventsToPrint=cms.untracked.int32(1); process.generator.pythiaPylistVerbosity=cms.untracked.int32(1); process.MessageLogger.cerr.FwkReport.reportEvery = cms.untracked.int32(1000); from IOMC.RandomEngine.RandomServiceHelper import RandomNumberServiceHelper; randSvc = RandomNumberServiceHelper(process.RandomNumberGeneratorService); randSvc.populate() # set random number each cmsRun" \
 	--step GEN,SIM --geometry DB:Extended --era Run2_2018 \
 	--no_exec --mc -n $NEVENTS --nThreads $NCORES 
 
