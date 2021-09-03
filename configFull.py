@@ -49,7 +49,7 @@ config.Data.publishDBS = 'phys03'
 #config.Data.outputDatasetTag = 'ggTauTau_TuneCUEP_5p02TeV_MG5_aMCatNLO_pythia8-AODSIM-v2'
 #config.Data.allowNonValidInputDataset = True
 #config.section_('Site')
-config.Site.storageSite = 'T3_CH_PSI'
+config.Site.storageSite = 'T2_CH_CSCS'
 #config.Site.whitelist = ['T2_CH_CERN', 'T3_CH_PSI']
 config.Site.blacklist = ["T2_BR_*","T2_IN_*","T2_CN_*"]
 #config.Site.blacklist = ['T2_DE_RWTH', 'T2_IT_Legnaro']
