@@ -10,6 +10,7 @@ st = datetime.datetime.fromtimestamp(ts).strftime('%Y%m%d_%H%M%S')
 PRODNAME = 'tauh_final_state_frag_fullprod'+'_'+st
 NUMEVENTS=100000
 NUMJOBS=10000
+FRAGMENT = 'BPH-RunIIFall18GS-BtoDstarTauNuSigB0_cfg.py' #'BPH-RunIIFall18GS-BtoDstarTauNuSigB0bar_cfg.py'
 #config.section_('General')
 config.General.requestName = PRODNAME
 config.General.transferOutputs = True
@@ -20,10 +21,11 @@ ncores = 1
 mempecore = 3000 #2200
 #config.section_('JobType')
 config.JobType.pluginName = 'PrivateMC'
-config.JobType.psetName = 'BPH-RunIIFall18GS-BtoDstarTauNuSigB0_cfg.py'
-config.JobType.inputFiles = ['BPH-RunIIFall18GS-BtoDstarTauNuSigB0_cfg.py', 'step2.py', 'step3.py', 'step4.py']
+config.JobType.psetName = FRAGMENT
+config.JobType.inputFiles = [FRAGMENT, 'step2.py', 'step3.py', 'step4.py']
 config.JobType.outputFiles = ['GENSIM.root', 'DR.root', 'AOD.root', 'MINIAOD.root']
 config.JobType.scriptExe = 'production.sh'
+#config.JobType.scriptArgs = [FRAGMENT]
 config.JobType.disableAutomaticOutputCollection = True
 config.JobType.maxJobRuntimeMin = 2700 # 45h 7200 5 days 
 config.JobType.eventsPerLumi = NUMEVENTS # This is the number that determines the num of events per job
