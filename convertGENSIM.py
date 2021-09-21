@@ -614,6 +614,7 @@ def ETA(start,iJob,nJobs):
   return formatTimeShort((time.time()-start)*(nJobs-iJob)/iJob)
 
 def stepsize(total):
+  if (total <= 0): return 0
   return min(max(10**(ceil(log(total,10))-1),20),100)
 
 def ensureDir(dir):
