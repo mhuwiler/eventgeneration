@@ -14,6 +14,7 @@ from DataFormats.FWLite import Events, Handle
 import numpy as num
 from utils import *
 from array import array
+from math import sqrt
 
 from argparse import ArgumentParser
 usage = """Converts GENSIM sample to a simplified format for generator-level analysis."""
@@ -161,6 +162,18 @@ def convertGENSIM(infiles,outfilename,Nmax=-1):
     tree.addBranch("nutaubar_phi", 'd')
     tree.addBranch("nutaubar_m", 'd')
     tree.addBranch("nutaubar_q", 'd')
+    tree.addBranch("D0_vz", 'd')
+    tree.addBranch("D0_vx", 'd')
+    tree.addBranch("D0_vy", 'd')
+    tree.addBranch("Dstar_vx", 'd')
+    tree.addBranch("Dstar_vy", 'd')
+    tree.addBranch("Dstar_vz", 'd')
+    tree.addBranch("mu_vz", 'd')
+    tree.addBranch("mu_vx", 'd')
+    tree.addBranch("mu_vy", 'd')
+    tree.addBranch("D0_fl", 'd')
+    tree.addBranch("Dstar_fl", 'd')
+    tree.addBranch("D0Dstar_fl", 'd')
   
 
   handle_gps,    label_gps    = Handle('std::vector<reco::GenParticle>'), 'genParticles'
@@ -199,6 +212,10 @@ def convertGENSIM(infiles,outfilename,Nmax=-1):
 
       gps_b0gen     = [p for p in gps if (abs(p.pdgId()) == 511) and isFinal(p)] #abs(p.pdgId())==513 or 
       gps_b0gen     .sort(key=lambda p: p.pt(), reverse=True)
+
+      muons = [p for p in gps if (abs(p.pdgId()) == 13) and isFinal(p) and (abs(p.eta()) < 1.5) and (p.pt() > 6.)]
+      muons.sort(key=lambda p: p.pt(), reverse=True)
+
       if (verbose): printDecayChain(gps_b0gen)
 
       if (not args.dry): tree.nBgen[0] = len(gps_b0gen)
@@ -328,11 +345,15 @@ def convertGENSIM(infiles,outfilename,Nmax=-1):
             if(verbose2): print "WARNING: found additional daughter of B0, with PDG ID {} and {} daughters. ".format(pdgid, dau.numberOfDaughters())
             nOther += 1
 
-        DstarMatched = ((nB0 == 1) and (nDstar == 1) and (nD0 == 1) and (nK == 1) and (nPi == 1) and (nPis == 1) and (nTaus == 1) and (nNu == 1) and (nNubar== 1))
-        DstarMatchedStrict = DstarMatched  and (nOther == 0)
+        DstarMatched = ((nB0 == 1) and (nDstar == 1) and (nD0 == 1) and (nK == 1) and (nPi == 1) and (nPis == 1))
+        DecayMatched = DstarMatched and (nTaus == 1) and (nNu == 1) and (nNubar== 1)
+        DstarMatchedStrict = DstarMatched and (nOther == 0)
+        DecayMatchedStrict = DecayMatched and (nOther == 0)
         additional = (nOther >= 1)
         tauMatched = ((nTauPis == 3))
-        matched =  DstarMatchedStrict and tauMatched
+        tau3prong = ((nTauPis >= 3))
+        trigmatched = (len(muons)>0)
+        matched =  DstarMatched and trigmatched # and tau3prong # and tauMatched
 
         if (verbose2): print "Stats: Dstar {}, additional {}, DstarStrict {}, tauMatched {}, matched {}".format(DstarMatched, additional, DstarMatchedStrict, tauMatched, matched)
 
@@ -397,6 +418,28 @@ def convertGENSIM(infiles,outfilename,Nmax=-1):
             tree.nutaubar_phi[0] = nuBar.phi()
             tree.nutaubar_m[0] = nuBar.mass()
             tree.nutaubar_q[0] = nuBar.charge() 
+            tree.D0_vz[0] = D0.vz()
+            tree.D0_vx[0] = D0.vx()
+            tree.D0_vy[0] = D0.vy()
+            tree.Dstar_vx[0] = Dstar.vx()
+            tree.Dstar_vy[0] = Dstar.vy()
+            tree.Dstar_vz[0] = Dstar.vz()
+
+
+            tree.mu_vz[0] = muons[0].vz()
+            tree.mu_vx[0] = muons[0].vx()
+            tree.mu_vy[0] = muons[0].vy()
+            mu = muons[0]
+            D0fl = sqrt((D0.vertex().x()-mu.vertex().x())**2 + (D0.vertex().y()-mu.vertex().y())**2 + (D0.vertex().z()-mu.vertex().z())**2)
+            Dstarfl = sqrt((Dstar.vertex().x()-mu.vertex().x())**2 + (Dstar.vertex().y()-mu.vertex().y())**2 + (Dstar.vertex().z()-mu.vertex().z())**2)
+            D0flDstar = sqrt((D0.vertex().x()-Dstar.vertex().x())**2 + (D0.vertex().y()-Dstar.vertex().y())**2 + (D0.vertex().z()-Dstar.vertex().z())**2)
+            tree.D0_fl[0] = D0fl
+            tree.Dstar_fl[0] = Dstarfl
+            tree.D0Dstar_fl[0] = D0flDstar
+
+
+            #print "vz diff: {} {} {} {} {} {} {}".format(D0.vertex().z(), Dstar.vertex().z(), mu.vertex().z(), D0fl, Dstarfl, B0.vertex().z(), B0.vertex().z()-Dstar.vertex().z())
+
   
 
             tree.Fill()
