@@ -21,7 +21,7 @@ echo "=================  Starting cmssw environment prepration =================
 #cd ../../
 
 # Parsing options
-CONFIGFILE="BPH-RunIIFall18GS-BtoDstarTauNuSigB0_cfg.py"
+CONFIGFILE="somefile" #"BPH-RunIIFall18GS-BtoDstarTauNuSigB0_cfg.py"
 
 while [ "$1" != "" ]; do # Looping over all arguments, see shift
 	if [[ $1 =~ "config=" ]]; then # If the argument contains 'config='
