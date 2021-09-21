@@ -289,6 +289,18 @@ def convertGENSIM(infiles,outfilename,Nmax=-1):
                 if (verbose3): print "Found Pi candidate with PDG ID: {}, as daughter of a tau. ".format(pdgid)
                 #if (not (gdau.status() == 2)): print "WARNING: particle not decayed. " #TODO: put here the status of final particles
                 if (gdau.numberOfDaughters() > 0 and verbose2): print "WARNING: has further daughters! "
+              elif (abs(pdgid) == 321): 
+                nTauPis += 1
+                tauPi.append(gdau)
+                if (verbose3): print "Found K candidate with PDG ID: {}, as daughter of a tau. ".format(pdgid)
+                #if (not (gdau.status() == 2)): print "WARNING: particle not decayed. " #TODO: put here the status of final particles
+                if (gdau.numberOfDaughters() > 0 and verbose2): print "WARNING: has further daughters! "
+              elif (abs(pdgid) == 30113): 
+                nTauPis += 2
+                tauPi.append(gdau)
+                if (verbose3): print "Found rho candidate with PDG ID: {}, as daughter of a tau. ".format(pdgid)
+                #if (not (gdau.status() == 2)): print "WARNING: particle not decayed. " #TODO: put here the status of final particles
+                if (gdau.numberOfDaughters() > 0 and verbose2): print "WARNING: has further daughters! "
               elif (abs(pdgid) == 111): 
                 nPi0 += 1
                 tauPi0.append(gdau)
