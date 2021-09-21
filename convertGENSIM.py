@@ -168,7 +168,7 @@ def convertGENSIM(infiles,outfilename,Nmax=-1):
 
   evtid = 0
   sec_per_evt = 0.023 # seconds per event
-  nevents = Nmax if Nmax>0 else events.size()
+  nevents = Nmax if (Nmax>0 and Nmax<events.size()) else events.size()
 
   print ">>>   start processing %d events, ETA %s..."%(nevents,formatTimeShort(sec_per_evt*nevents))
   step = stepsize(nevents)
