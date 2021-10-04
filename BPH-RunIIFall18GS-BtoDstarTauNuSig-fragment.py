@@ -15,7 +15,7 @@ generator = cms.EDFilter("Pythia8GeneratorFilter",
             decay_table = cms.string('GeneratorInterface/EvtGenInterface/data/DECAY_2014_NOLONGLIFE.DEC'),
             particle_property_file = cms.FileInPath('GeneratorInterface/EvtGenInterface/data/evt_2014.pdl'),
             list_forced_decays = cms.vstring('MyB0','MyAnti-B0'),        
-            operates_on_particles = cms.vint32(),    
+            operates_on_particles = cms.vint32(511, -511),
             convertPythiaCodes = cms.untracked.bool(False),
             user_decay_embedded= cms.vstring(
 """
@@ -108,7 +108,7 @@ End
                                         'SoftQCD:nonDiffractive = on',
 					                    'PTFilter:filter = on', # this turn on the filter
                                         'PTFilter:quarkToFilter = 5', # PDG id of q quark
-                                        'PTFilter:scaleToFilter = 2.0'
+                                        'PTFilter:scaleToFilter = 5.0'
             ),
         parameterSets = cms.vstring('pythia8CommonSettings',
                                     'pythia8CP5Settings',
