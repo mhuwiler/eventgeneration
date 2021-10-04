@@ -52,16 +52,14 @@ Alias      MyD0        D0
 Alias      MyAntiD0    anti-D0
 ChargeConj MyAntiD0    MyD0
 #
-Alias      MyPhi phi
-ChargeConj MyPhi MyPhi
-#
 Alias      MyTau-      tau-
 Alias      MyTau+      tau+
 ChargeConj MyTau+      MyTau-
 #
 Decay MyB0
-1.000   MyDStar-  MyTau+  nu_tau     ISGW2; #PHOTOS   PHSP
+1.000   MyDStar-  MyTau+  nu_tau     PHOTOS ISGW2; #PHOTOS   PHSP
 Enddecay
+CDecay MyAnti-B0
 #
 Decay MyDStar+
 1.000  MyD0  pi+    VSS;
@@ -74,14 +72,28 @@ Enddecay
 CDecay MyAntiD0
 #
 Decay MyTau-
-1.000  pi- pi+ pi- nu_tau  PHSP;
+0.1082 TAUOLA 3;
+0.2519 TAUOLA 4; # 0.2549 - 0.003
+0.179 TAUOLA 5; 
+0.00696 TAUOLA 6; 
+0.012 TAUOLA 7; 
+0.0449 TAUOLA 8; 
+0.0104 TAUOLA 9; 
+0.001 TAUOLA 10; 
+0.000827 TAUOLA 11; 
+0.000163 TAUOLA 12; 
+0.000195 TAUOLA 13; 
+0.001435 TAUOLA 14; 
+0.00155 TAUOLA 15;
+0.0015 TAUOLA 16; 
+0.00065 TAUOLA 17; 
+0.00345 TAUOLA 18; 
+0.00382 TAUOLA 19; 
+0.00139 TAUOLA 20; 
+0.0013 TAUOLA 21; 
+0.001486 TAUOLA 22; 
 Enddecay
 CDecay MyTau+
-#
-Decay MyPhi
-1.000   K+   K-   VSS;
-Enddecay
-CDecay MyPhi
 #
 End
 """
@@ -92,11 +104,11 @@ End
     PythiaParameters = cms.PSet(
         pythia8CommonSettingsBlock,
         pythia8CP5SettingsBlock,
-        processParameters = cms.vstring('HardQCD:hardbbbar = on',
-                                        #'SoftQCD:nonDiffractive = on',
+        processParameters = cms.vstring(#'HardQCD:hardbbbar = on',
+                                        'SoftQCD:nonDiffractive = on',
 					                    'PTFilter:filter = on', # this turn on the filter
                                         'PTFilter:quarkToFilter = 5', # PDG id of q quark
-                                        'PTFilter:scaleToFilter = 1.0'
+                                        'PTFilter:scaleToFilter = 2.0'
             ),
         parameterSets = cms.vstring('pythia8CommonSettings',
                                     'pythia8CP5Settings',
@@ -121,12 +133,11 @@ decayfilter = cms.EDFilter(
 )
 
 triggerfilter = cms.EDFilter("MCSingleParticleFilter",
-    MaxEta = cms.untracked.vdouble(2.5),
-    Status = cms.untracked.vint32(1),
-    MinEta = cms.untracked.vdouble(-2.5),
-    MinPt = cms.untracked.vdouble(2.),
-    ParticleID = cms.untracked.vint32(13),
-    ChargeConjugation  = cms.untracked.bool(True),
+    ParticleID = cms.untracked.vint32(13, -13),
+    MinPt = cms.untracked.vdouble(6., 6.),
+    MinEta = cms.untracked.vdouble(-1.5, -1.5), # put 1.5
+    MaxEta = cms.untracked.vdouble(1.5, 1.5),  
+    Status = cms.untracked.vint32(1, 1)
 )
     
 
