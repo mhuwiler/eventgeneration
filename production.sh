@@ -47,7 +47,7 @@ echo "================= PB: Input Paramateres ==================================
 
 echo "================= PB: CMSRUN starting Step 1 ====================" >> job.log
 
-cmsRun -j ${JOB_NAME}_step1.log -p $CONFIGFILE #BPH-RunIIFall18GS-BtoDstarTauNuSigB0_cfg.py
+cmsRun -j ${JOB_NAME}_step1.log -p $CONFIGFILE &> gensim.log #BPH-RunIIFall18GS-BtoDstarTauNuSigB0_cfg.py
 #cmsRun -j step1.log -p step1.py
 sleep 2
 

@@ -7,10 +7,10 @@ import datetime, time
 ts = time.time()
 st = datetime.datetime.fromtimestamp(ts).strftime('%Y%m%d_%H%M%S')
 
-PRODNAME = 'tauh_final_state_frag_fullprod'+'_'+st
+PRODNAME = 'tauh_final_state_frag_submitted_fullprod'+'_'+st
 NUMEVENTS=100000
 NUMJOBS=10000
-FRAGMENT = 'BPH-RunIIFall18GS-BtoDstarTauNuSigB0_cfg.py' #'BPH-RunIIFall18GS-BtoDstarTauNuSigB0bar_cfg.py'
+FRAGMENT = 'BPH-RunIIFall18GS-BtoDstarTauNuSig_cfg.py' #'BPH-RunIIFall18GS-BtoDstarTauNuSigB0bar_cfg.py'
 #config.section_('General')
 config.General.requestName = PRODNAME
 config.General.transferOutputs = True
@@ -23,7 +23,7 @@ mempecore = 3000 #2200
 config.JobType.pluginName = 'PrivateMC'
 config.JobType.psetName = FRAGMENT
 config.JobType.inputFiles = [FRAGMENT, 'step2.py', 'step3.py', 'step4.py']
-config.JobType.outputFiles = ['GENSIM.root', 'DR.root', 'AOD.root', 'MINIAOD.root']
+config.JobType.outputFiles = ['GENSIM.root', 'MINIAOD.root', 'gensim.log']
 config.JobType.scriptExe = 'production.sh'
 config.JobType.scriptArgs = ["config="+FRAGMENT]
 config.JobType.disableAutomaticOutputCollection = True
