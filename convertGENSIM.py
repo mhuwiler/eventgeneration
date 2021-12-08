@@ -353,7 +353,7 @@ def convertGENSIM(infiles,outfilename,Nmax=-1):
         tauMatched = ((nTauPis == 3))
         tau3prong = ((nTauPis >= 3))
         trigmatched = (len(muons)>0)
-        matched =  DstarMatched and trigmatched # and tau3prong # and tauMatched
+        matched =  DstarMatched and trigmatched and tau3prong and tauMatched
 
         if (verbose2): print "Stats: Dstar {}, additional {}, DstarStrict {}, tauMatched {}, matched {}".format(DstarMatched, additional, DstarMatchedStrict, tauMatched, matched)
 
@@ -426,16 +426,25 @@ def convertGENSIM(infiles,outfilename,Nmax=-1):
             tree.Dstar_vz[0] = Dstar.vz()
 
 
-            tree.mu_vz[0] = muons[0].vz()
-            tree.mu_vx[0] = muons[0].vx()
-            tree.mu_vy[0] = muons[0].vy()
-            mu = muons[0]
-            D0fl = sqrt((D0.vertex().x()-mu.vertex().x())**2 + (D0.vertex().y()-mu.vertex().y())**2 + (D0.vertex().z()-mu.vertex().z())**2)
-            Dstarfl = sqrt((Dstar.vertex().x()-mu.vertex().x())**2 + (Dstar.vertex().y()-mu.vertex().y())**2 + (Dstar.vertex().z()-mu.vertex().z())**2)
-            D0flDstar = sqrt((D0.vertex().x()-Dstar.vertex().x())**2 + (D0.vertex().y()-Dstar.vertex().y())**2 + (D0.vertex().z()-Dstar.vertex().z())**2)
-            tree.D0_fl[0] = D0fl
-            tree.Dstar_fl[0] = Dstarfl
-            tree.D0Dstar_fl[0] = D0flDstar
+            if trigmatched: 
+              print "Number of muons satisfying trigger: {}".format(len(muons))
+              tree.mu_vz[0] = muons[0].vz()
+              tree.mu_vx[0] = muons[0].vx()
+              tree.mu_vy[0] = muons[0].vy()
+              mu = muons[0]
+              D0fl = sqrt((D0.vertex().x()-mu.vertex().x())**2 + (D0.vertex().y()-mu.vertex().y())**2 + (D0.vertex().z()-mu.vertex().z())**2)
+              Dstarfl = sqrt((Dstar.vertex().x()-mu.vertex().x())**2 + (Dstar.vertex().y()-mu.vertex().y())**2 + (Dstar.vertex().z()-mu.vertex().z())**2)
+              D0flDstar = sqrt((D0.vertex().x()-Dstar.vertex().x())**2 + (D0.vertex().y()-Dstar.vertex().y())**2 + (D0.vertex().z()-Dstar.vertex().z())**2)
+              tree.D0_fl[0] = D0fl
+              tree.Dstar_fl[0] = Dstarfl
+              tree.D0Dstar_fl[0] = D0flDstar
+
+            #Bmothers = [B0.mother(i) for i in range(B0.numberOfMothers())]
+            #for m in Bmothers: print m.pdgId()
+            #otherB = [p for p in gps if (([p.mother(i) for i in range(p.numberOfMothers())] == Bmothers) and (abs(p.pdgId()) in [511, 521, 513, 523, 531, 515, 525, 533, 535, 531, 545]) and (p != B0))]
+            #if (len(otherB)==1): print "Other B: {}".format(otherB[0].pdgId())
+            #print len(otherB)
+
 
 
             #print "vz diff: {} {} {} {} {} {} {}".format(D0.vertex().z(), Dstar.vertex().z(), mu.vertex().z(), D0fl, Dstarfl, B0.vertex().z(), B0.vertex().z()-Dstar.vertex().z())
