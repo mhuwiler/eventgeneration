@@ -69,6 +69,8 @@ cmsDriver.py --python_filename step4.py --eventcontent MINIAODSIM --customise Co
 
 python customizeGenerationStep2.py
 
+python customizeGenerationStep1.py BPH-RunIIFall18GS-BtoDstarTauNuSig_cfg.py -N $NEVENTS
+
 
 if [ ${DORUN} = true ] 
 then

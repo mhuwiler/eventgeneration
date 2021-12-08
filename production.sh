@@ -22,6 +22,7 @@ echo "=================  Starting cmssw environment prepration =================
 
 # Parsing options
 CONFIGFILE="somefile" #"BPH-RunIIFall18GS-BtoDstarTauNuSigB0_cfg.py"
+NEVENTS="notanumber"
 
 while [ "$1" != "" ]; do # Looping over all arguments, see shift
 	if [[ $1 =~ "config=" ]]; then # If the argument contains 'config='
@@ -31,6 +32,13 @@ while [ "$1" != "" ]; do # Looping over all arguments, see shift
 			#exit 1
 		fi
 		CONFIGFILE="${tokens[1]}" # Setting CONFIGFILE as the second element of the array
+	elif [[ $1 =~ "nevents=" ]]; then # If the argument contains 'config='
+		IFS='=' tokens=( $1 ) # Separate the string according to '=' 
+		if [[ ${#tokens[@]} -ne 2 ]]; then # If the array does not contain 2 elements 
+			echo "ERROR: please specify the config file as follows 'nevents=XXXX'"
+			#exit 1
+		fi
+		NEVENTS="${tokens[1]}" # Setting CONFIGFILE as the second element of the array
 	else 
 		echo "WARNING: Unknown argument: $1"
 	fi
@@ -47,7 +55,7 @@ echo "================= PB: Input Paramateres ==================================
 
 echo "================= PB: CMSRUN starting Step 1 ====================" >> job.log
 
-cmsRun -j ${JOB_NAME}_step1.log -p $CONFIGFILE &> gensim.log #BPH-RunIIFall18GS-BtoDstarTauNuSigB0_cfg.py
+cmsRun -j ${JOB_NAME}_step1.log ${CONFIGFILE} numEvents=${NEVENTS} &> gensim.log #BPH-RunIIFall18GS-BtoDstarTauNuSigB0_cfg.py
 #cmsRun -j step1.log -p step1.py
 sleep 2
 

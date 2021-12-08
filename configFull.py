@@ -25,7 +25,7 @@ config.JobType.psetName = FRAGMENT
 config.JobType.inputFiles = [FRAGMENT, 'step2.py', 'step3.py', 'step4.py']
 config.JobType.outputFiles = ['GENSIM.root', 'MINIAOD.root', 'gensim.log']
 config.JobType.scriptExe = 'production.sh'
-config.JobType.scriptArgs = ["config="+FRAGMENT]
+config.JobType.scriptArgs = ["config="+FRAGMENT, "nevents={}".format(NUMEVENTS)]
 config.JobType.disableAutomaticOutputCollection = True
 config.JobType.maxJobRuntimeMin = 2700 # 45h 7200 5 days 
 config.JobType.eventsPerLumi = NUMEVENTS # This is the number that determines the num of events per job
