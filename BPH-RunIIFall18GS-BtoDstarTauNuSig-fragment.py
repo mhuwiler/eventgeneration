@@ -139,6 +139,17 @@ triggerfilter = cms.EDFilter("MCSingleParticleFilter",
     MaxEta = cms.untracked.vdouble(1.5, 1.5),  
     Status = cms.untracked.vint32(1, 1)
 )
+
+triggerMuFilter = cms.EDFilter("PythiaProbeFilter",
+    ParticleID = cms.untracked.int32(13),
+    GandMomID = cms.untracked.int32(511), 
+    MomID = cms.untracked.int32(15), 
+    NumberOfSisters = cms.untracked.int32(2), 
+    MinPt = cms.untracked.double(6.),
+    MinEta = cms.untracked.double(-1.5), # put 1.5
+    MaxEta = cms.untracked.double(1.5),  
+    Status = cms.untracked.int32(1)
+)
     
 
-ProductionFilterSequence = cms.Sequence(generator*decayfilter*triggerfilter)
+ProductionFilterSequence = cms.Sequence(generator*decayfilter*triggerMuFilter)
