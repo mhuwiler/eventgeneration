@@ -188,6 +188,7 @@ def convertGENSIM(infiles,outfilename,Nmax=-1):
   start_proc = time.time()
 
   count = 0
+  moreThanOneMuon = 0
 
   # LOOP OVER EVENTS
   for event in events:
@@ -426,8 +427,15 @@ def convertGENSIM(infiles,outfilename,Nmax=-1):
             tree.Dstar_vz[0] = Dstar.vz()
 
 
+            print "Next event in loop"
             if trigmatched: 
               print "Number of muons satisfying trigger: {}".format(len(muons))
+              if (len(muons)>1): moreThanOneMuon+=1
+              for muon in muons: 
+                print "Muon parent, grandparent: {}, {}".format(muon.mother().pdgId(), muon.mother().mother().pdgId())
+                content=""
+                content = printDecayLine(content, muon.mother().mother())
+                print content
               tree.mu_vz[0] = muons[0].vz()
               tree.mu_vx[0] = muons[0].vx()
               tree.mu_vy[0] = muons[0].vy()
@@ -446,7 +454,6 @@ def convertGENSIM(infiles,outfilename,Nmax=-1):
             #print len(otherB)
 
 
-
             #print "vz diff: {} {} {} {} {} {} {}".format(D0.vertex().z(), Dstar.vertex().z(), mu.vertex().z(), D0fl, Dstarfl, B0.vertex().z(), B0.vertex().z()-Dstar.vertex().z())
 
   
@@ -456,6 +463,7 @@ def convertGENSIM(infiles,outfilename,Nmax=-1):
   eff = float(count)/float(nevents)
   print "Genmatched efficiency: {} ({}/{})".format(eff, count, nevents)
   print ">>>   processed %4s events in %s"%(nevents,formatTime(time.time()-start_proc))
+  print "Number of events with more than one muon: {}".format(moreThanOneMuon)
 
   if (not args.dry): 
     print ">>>   writing to output file %s..."%(outfilename)
@@ -469,6 +477,14 @@ def convertGENSIM(infiles,outfilename,Nmax=-1):
 root_dtype = {
   float: 'D',  int: 'I',  bool: 'O',
   'f':   'D',  'i': 'I',  '?':  'O',  'b': 'b', 'd':   'D'}
+
+def printDecayLine(content, particle): 
+  nDaughters = particle.numberOfDaughters()
+  content+=bool(nDaughters)*"["+str(particle.pdgId())+bool(nDaughters)*"=>"
+  for i in range(0, nDaughters): 
+    content = printDecayLine(content, particle.daughter(i))
+  content+=bool(nDaughters)*"]"
+  return content
 
 def addBranch(self, name, dtype='f', default=None, standard=True):
    """Add branch with a given name, and create an array of the same name as address."""
