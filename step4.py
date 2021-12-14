@@ -2,46 +2,10 @@
 # using: 
 # Revision: 1.19 
 # Source: /local/reps/CMSSW/CMSSW/Configuration/Applications/python/ConfigBuilder.py,v 
-# with command line options: --python_filename BPH-RunIIAutumn18MiniAOD-00327_1_cfg.py --eventcontent MINIAODSIM --customise Configuration/DataProcessing/Utils.addMonitoring --datatier MINIAODSIM --fileout file:BPH-RunIIAutumn18MiniAOD-00327.root --conditions 102X_upgrade2018_realistic_v15 --step PAT --geometry DB:Extended --filein dbs:/BdToDStarMuNu_ToD0Pi_HardQCD_TuneCP5_13TeV-pythia8-evtgen/RunIIAutumn18RECOBParking-PUPoissonAve20_BParking_102X_upgrade2018_realistic_v15-v1/AODSIM --era Run2_2018,bParking --runUnscheduled --no_exec --mc -n -1
+# with command line options: --python_filename step4.py --eventcontent MINIAODSIM --customise Configuration/DataProcessing/Utils.addMonitoring --datatier MINIAODSIM --fileout file:MINIAOD.root --conditions 102X_upgrade2018_realistic_v15 --step PAT --geometry DB:Extended --filein file:AOD.root --era Run2_2018,bParking --runUnscheduled --no_exec --mc -n -1 --nThreads 1
 import FWCore.ParameterSet.Config as cms
 
 from Configuration.StandardSequences.Eras import eras
-from FWCore.ParameterSet.VarParsing import VarParsing
-import os
-
-
-nevents     = -99
-nThreads    = -1
-infilename  = ''
-outfilename = ''
-
-
-# USER OPTIONS
-options = VarParsing('analysis')
-options.register('nevents',     nevents,     mytype=VarParsing.varType.int)
-options.register('nThreads',    nThreads,    mytype=VarParsing.varType.int)
-options.register('infilename',  infilename,  mytype=VarParsing.varType.string)
-options.register('outfilename', outfilename, mytype=VarParsing.varType.string)
-options.parseArguments()
-nevents     = options.nevents
-nThreads    = options.nThreads
-
-infilename  = ''
-if 'lcg.cscs.ch' in options.infilename or 'pnfs/psi.ch' in options.infilename:
-    infilename += options.infilename
-else:
-    infilename += 'file:' + os.path.abspath(options.infilename)
-
-outfilename = 'file:' + os.path.abspath(options.outfilename)
-
-if nevents is -99 or nThreads is -1 or infilename is '' or outfilename is '':
-    raise ValueError('At least one of the 5 mandatory options is not set, please give all 5 options.')
-
-print ">>> nevents     = %s"%nevents
-print ">>> nThreads    = %s"%nThreads
-print ">>> infilename  = '%s'"%infilename
-print ">>> outfilename = '%s'"%outfilename
-
 
 process = cms.Process('PAT',eras.Run2_2018,eras.bParking)
 
@@ -59,12 +23,12 @@ process.load('Configuration.StandardSequences.EndOfProcess_cff')
 process.load('Configuration.StandardSequences.FrontierConditions_GlobalTag_cff')
 
 process.maxEvents = cms.untracked.PSet(
-    input = cms.untracked.int32(nevents)
+    input = cms.untracked.int32(-1)
 )
 
 # Input source
 process.source = cms.Source("PoolSource",
-    fileNames = cms.untracked.vstring( infilename ),
+    fileNames = cms.untracked.vstring('file:AOD.root'),
     secondaryFileNames = cms.untracked.vstring()
 )
 
@@ -91,7 +55,7 @@ process.MINIAODSIMoutput = cms.OutputModule("PoolOutputModule",
     dropMetaData = cms.untracked.string('ALL'),
     eventAutoFlushCompressedSize = cms.untracked.int32(-900),
     fastCloning = cms.untracked.bool(False),
-    fileName = cms.untracked.string(outfilename),
+    fileName = cms.untracked.string('file:MINIAOD.root'),
     outputCommands = process.MINIAODSIMEventContent.outputCommands,
     overrideBranchesSplitLevel = cms.untracked.VPSet(
         cms.untracked.PSet(
@@ -186,8 +150,6 @@ process.MINIAODSIMoutput_step = cms.EndPath(process.MINIAODSIMoutput)
 
 # Schedule definition
 process.schedule = cms.Schedule(process.Flag_HBHENoiseFilter,process.Flag_HBHENoiseIsoFilter,process.Flag_CSCTightHaloFilter,process.Flag_CSCTightHaloTrkMuUnvetoFilter,process.Flag_CSCTightHalo2015Filter,process.Flag_globalTightHalo2016Filter,process.Flag_globalSuperTightHalo2016Filter,process.Flag_HcalStripHaloFilter,process.Flag_hcalLaserEventFilter,process.Flag_EcalDeadCellTriggerPrimitiveFilter,process.Flag_EcalDeadCellBoundaryEnergyFilter,process.Flag_ecalBadCalibFilter,process.Flag_goodVertices,process.Flag_eeBadScFilter,process.Flag_ecalLaserCorrFilter,process.Flag_trkPOGFilters,process.Flag_chargedHadronTrackResolutionFilter,process.Flag_muonBadTrackFilter,process.Flag_BadChargedCandidateFilter,process.Flag_BadPFMuonFilter,process.Flag_BadChargedCandidateSummer16Filter,process.Flag_BadPFMuonSummer16Filter,process.Flag_trkPOG_manystripclus53X,process.Flag_trkPOG_toomanystripclus53X,process.Flag_trkPOG_logErrorTooManyClusters,process.Flag_METFilters,process.endjob_step,process.MINIAODSIMoutput_step)
-process.options.numberOfThreads=cms.untracked.uint32(nThreads)
-process.options.numberOfStreams=cms.untracked.uint32(0)
 process.schedule.associate(process.patTask)
 from PhysicsTools.PatAlgos.tools.helpers import associatePatAlgosToolsTask
 associatePatAlgosToolsTask(process)

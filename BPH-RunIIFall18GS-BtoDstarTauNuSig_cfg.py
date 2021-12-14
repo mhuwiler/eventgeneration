@@ -2,47 +2,10 @@
 # using: 
 # Revision: 1.19 
 # Source: /local/reps/CMSSW/CMSSW/Configuration/Applications/python/ConfigBuilder.py,v 
-# with command line options: Configuration/GenProduction/python/BPH-RunIIFall18GS-BtoDstarTauNuSig-fragment.py --python_filename BPH-RunIIFall18GS-BtoDstarTauNuSig_cfg.py --eventcontent RAWSIM --customise Configuration/DataProcessing/Utils.addMonitoring --datatier GEN-SIM --fileout file:BPH-RunIIFall18GS-BtoDstarTauNuSig_test.root --conditions 102X_upgrade2018_realistic_v11 --beamspot Realistic25ns13TeVEarly2018Collision --customise_commands process.source.numberEventsInLuminosityBlock=cms.untracked.uint32(215) --step GEN,SIM --geometry DB:Extended --era Run2_2018 --no_exec --mc -n 100
+# with command line options: Configuration/GenProduction/python/BPH-RunIIFall18GS-BtoDstarTauNuSig-fragment.py --python_filename BPH-RunIIFall18GS-BtoDstarTauNuSig_cfg.py --eventcontent RAWSIM --customise Configuration/DataProcessing/Utils.addMonitoring --datatier GEN-SIM --fileout file:GENSIM.root --conditions 102X_upgrade2018_realistic_v11 --beamspot Realistic25ns13TeVEarly2018Collision --customise_commands process.source.numberEventsInLuminosityBlock=cms.untracked.uint32(215) --step GEN,SIM --geometry DB:Extended --era Run2_2018 --no_exec --mc -n 100
 import FWCore.ParameterSet.Config as cms
 
 from Configuration.StandardSequences.Eras import eras
-from FWCore.ParameterSet.VarParsing import VarParsing
-import os
-from Configuration.Eras.Era_Run2_2017_cff import Run2_2017
-
-from IOMC.RandomEngine.RandomServiceHelper import RandomNumberServiceHelper
-
-
-gridpack    = ''
-outfilename = ''
-nevents     = -99
-nThreads    = -1
-
-
-# USER OPTIONS
-options = VarParsing('analysis')
-options.register('gridpack',    gridpack,    mytype=VarParsing.varType.string)
-options.register('outfilename', outfilename, mytype=VarParsing.varType.string)
-options.register('nevents',     nevents,     mytype=VarParsing.varType.int)
-options.register('nThreads',    nThreads,    mytype=VarParsing.varType.int)
-options.parseArguments()
-gridpack    = os.path.abspath(options.gridpack)
-nevents     = options.nevents
-nThreads    = options.nThreads
-outfilename = 'file:' + os.path.abspath(options.outfilename)
-outfile_LHE = outfilename.replace('.root', '_LHE.root')
-
-
-if gridpack is '' or outfilename is '' or nevents is -99 or nThreads is -1:
-    raise ValueError('At least one of the 4 mandatory options is not set, please give all 4 options.')
-
-
-print ">>> gridpack    = '%s'"%gridpack
-print ">>> nevents     = %s"%nevents
-print ">>> nThreads    = %s"%nThreads
-print ">>> outfilename = '%s'"%outfilename
-print ">>> outfile_LHE = '%s'"%outfile_LHE
-
 
 process = cms.Process('SIM',eras.Run2_2018)
 
@@ -62,10 +25,8 @@ process.load('Configuration.StandardSequences.SimIdeal_cff')
 process.load('Configuration.StandardSequences.EndOfProcess_cff')
 process.load('Configuration.StandardSequences.FrontierConditions_GlobalTag_cff')
 
-process.MessageLogger.cerr.FwkReport.reportEvery = cms.untracked.int32(1000)
-
 process.maxEvents = cms.untracked.PSet(
-    input = cms.untracked.int32(nevents)
+    input = cms.untracked.int32(100)
 )
 
 # Input source
@@ -95,7 +56,7 @@ process.RAWSIMoutput = cms.OutputModule("PoolOutputModule",
         filterName = cms.untracked.string('')
     ),
     eventAutoFlushCompressedSize = cms.untracked.int32(20971520),
-    fileName = cms.untracked.string(outfilename),
+    fileName = cms.untracked.string('file:GENSIM.root'),
     outputCommands = process.RAWSIMEventContent.outputCommands,
     splitLevel = cms.untracked.int32(0)
 )
@@ -130,13 +91,13 @@ process.decayfilter = cms.EDFilter("PythiaDauVFilter",
 )
 
 
-process.filter2 = cms.EDFilter("PythiaFilter",
-    MaxEta = cms.untracked.double(2.5),
-    #Status = cms.untracked.vint32(1),
-    MinEta = cms.untracked.double(-2.5),
-    MinPt = cms.untracked.double(5.),
-    ParticleID = cms.untracked.int32(13),
-    ChargeConjugation  = cms.untracked.bool(True),
+process.filter2 = cms.EDFilter("MCSingleParticleFilter",
+    ChargeConjugation = cms.untracked.bool(True),
+    MaxEta = cms.untracked.vdouble(2.5),
+    MinEta = cms.untracked.vdouble(-2.5),
+    MinPt = cms.untracked.vdouble(5.0),
+    ParticleID = cms.untracked.vint32(13),
+    Status = cms.untracked.vint32(1)
 )
 
 
@@ -151,7 +112,7 @@ process.generator = cms.EDFilter("Pythia8GeneratorFilter",
             ),
             operates_on_particles = cms.vint32(),
             particle_property_file = cms.FileInPath('GeneratorInterface/EvtGenInterface/data/evt_2014.pdl'),
-            user_decay_embedded = cms.vstring('\n#\n# Particles updated from PDG2018 https://journals.aps.org/prd/abstract/10.1103/PhysRevD.98.030001\nParticle   pi+         1.3957061e-01   0.0000000e+00\nParticle   pi-         1.3957061e-01   0.0000000e+00\nParticle   K_S0        4.9761100e-01   0.0000000e+00\nParticle   B-          5.2793200e+00   0.0000000e+00\nParticle   B+          5.2793200e+00   0.0000000e+00\nParticle   B0          5.2796300e+00   0.0000000e+00\nParticle   anti-B0     5.2796300e+00   0.0000000e+00\nParticle   B_s0        5.3668900e+00   0.0000000e+00\nParticle   anti-B_s0   5.3668900e+00   0.0000000e+00\nParticle   phi         1.0194610e+00   4.2490000e-03\nParticle   D+          1.8696500e+00   0.0000000e+00\nParticle   D-          1.8696500e+00   0.0000000e+00\nParticle   D0          1.8648300e+00   0.0000000e+00\nParticle   D*+         2.0102600e+00   0.0000834e-05\nParticle   D*-         2.0102600e+00   0.0000834e-05\nParticle   K+          4.9367700e-01   0.0000000e+00\nParticle   K-          4.9367700e-01   0.0000000e+00\n# D_s*+ no need to update\n#\nAlias      MyB0        B0\nAlias      MyAnti-B0   anti-B0\nChargeConj MyB0        MyAnti-B0 \n#\nAlias      MyDStar+    D*+\nAlias      MyDStar-    D*-\nChargeConj MyDStar-    MyDStar+\n#\nAlias      MyD0        D0\nAlias      MyAntiD0    anti-D0\nChargeConj MyAntiD0    MyD0\n#\nAlias      MyPhi phi\nChargeConj MyPhi MyPhi\n#\nDecay MyB0\n1.000   MyDStar-  tau+  nu_tau     ISGW2; #PHOTOS   PHSP\nEnddecay\nCDecay MyAnti-B0\n#\nDecay MyDStar+\n1.000  MyD0  pi+    VSS;\nEnddecay\nCDecay MyDStar-\n#\nDecay MyD0\n1.000      K-  pi+                PHSP;\nEnddecay\nCDecay MyAntiD0\n#\nDecay MyPhi\n1.000   K+   K-   VSS;\nEnddecay\nCDecay MyPhi\n#\nEnd\n')
+            user_decay_embedded = cms.vstring('\n#\n# Particles updated from PDG2018 https://journals.aps.org/prd/abstract/10.1103/PhysRevD.98.030001\nParticle   pi+         1.3957061e-01   0.0000000e+00\nParticle   pi-         1.3957061e-01   0.0000000e+00\nParticle   K_S0        4.9761100e-01   0.0000000e+00\nParticle   B-          5.2793200e+00   0.0000000e+00\nParticle   B+          5.2793200e+00   0.0000000e+00\nParticle   B0          5.2796300e+00   0.0000000e+00\nParticle   anti-B0     5.2796300e+00   0.0000000e+00\nParticle   B_s0        5.3668900e+00   0.0000000e+00\nParticle   anti-B_s0   5.3668900e+00   0.0000000e+00\nParticle   phi         1.0194610e+00   4.2490000e-03\nParticle   D+          1.8696500e+00   0.0000000e+00\nParticle   D-          1.8696500e+00   0.0000000e+00\nParticle   D0          1.8648300e+00   0.0000000e+00\nParticle   D*+         2.0102600e+00   0.0000834e-05\nParticle   D*-         2.0102600e+00   0.0000834e-05\nParticle   K+          4.9367700e-01   0.0000000e+00\nParticle   K-          4.9367700e-01   0.0000000e+00\n# D_s*+ no need to update\n#\nAlias      MyB0        B0\nAlias      MyAnti-B0   anti-B0\nChargeConj MyB0        MyAnti-B0 \n#\nAlias      MyDStar+    D*+\nAlias      MyDStar-    D*-\nChargeConj MyDStar-    MyDStar+\n#\nAlias      MyD0        D0\nAlias      MyAntiD0    anti-D0\nChargeConj MyAntiD0    MyD0\n#\nAlias      MyPhi phi\nChargeConj MyPhi MyPhi\n#\nAlias      MyTau-      tau-\nAlias      MyTau+      tau+\nChargeConj MyTau+      MyTau-\n#\nDecay MyB0\n1.000   MyDStar-  MyTau+  nu_tau     ISGW2; #PHOTOS   PHSP\nEnddecay\nCDecay MyAnti-B0\n#\nDecay MyDStar+\n1.000  MyD0  pi+    VSS;\nEnddecay\nCDecay MyDStar-\n#\nDecay MyD0\n1.000      K-  pi+                PHSP;\nEnddecay\nCDecay MyAntiD0\n#\nDecay MyTau-\n1.000  pi-  pi+  pi- nu_tau  PHSP;\nEnddecay\nCDecay MyTau+\n#\nDecay MyPhi\n1.000   K+   K-   VSS;\nEnddecay\nCDecay MyPhi\n#\nEnd\n')
         ),
         parameterSets = cms.vstring('EvtGen130')
     ),
@@ -202,9 +163,9 @@ process.generator = cms.EDFilter("Pythia8GeneratorFilter",
     comEnergy = cms.double(13000.0),
     crossSection = cms.untracked.double(54000000000),
     filterEfficiency = cms.untracked.double(0.0003),
-    maxEventsToPrint = cms.untracked.int32(1),
+    maxEventsToPrint = cms.untracked.int32(0),
     pythiaHepMCVerbosity = cms.untracked.bool(False),
-    pythiaPylistVerbosity = cms.untracked.int32(1),
+    pythiaPylistVerbosity = cms.untracked.int32(0)
 )
 
 
@@ -231,13 +192,6 @@ process.RAWSIMoutput_step = cms.EndPath(process.RAWSIMoutput)
 
 # Schedule definition
 process.schedule = cms.Schedule(process.generation_step,process.genfiltersummary_step,process.simulation_step,process.endjob_step,process.RAWSIMoutput_step)
-
-process.options.numberOfThreads=cms.untracked.uint32(nThreads)
-process.options.numberOfStreams=cms.untracked.uint32(0)
-
-randSvc = RandomNumberServiceHelper(process.RandomNumberGeneratorService)
-randSvc.populate() # set random number each cmsRun
-
 from PhysicsTools.PatAlgos.tools.helpers import associatePatAlgosToolsTask
 associatePatAlgosToolsTask(process)
 # filter all path with the production filter sequence
@@ -256,7 +210,7 @@ process = addMonitoring(process)
 
 # Customisation from command line
 
-#process.source.numberEventsInLuminosityBlock=cms.untracked.uint32(215)
+process.source.numberEventsInLuminosityBlock=cms.untracked.uint32(215)
 # Add early deletion of temporary data products to reduce peak memory need
 from Configuration.StandardSequences.earlyDeleteSettings_cff import customiseEarlyDelete
 process = customiseEarlyDelete(process)
