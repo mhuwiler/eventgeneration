@@ -1,0 +1,46 @@
+# Framework for MC generation 
+
+This is a framework developed for MC generation in CMSSW 10.2 releases. 
+
+## Installation
+
+Install the latest 10.2 CMSSW release: 
+
+	export SCRAM_ARCH=slc7_amd64_gcc700
+	cmsrel CMSSW_10_2_27
+	cd CMSSW_10_2_27/src
+	cmsenv
+	git cms-init
+
+Clone the repository from gitlab: 
+
+	git clone ssh://git@gitlab.cern.ch:7999/mhuwiler/eventgeneration.git
+
+Switch to the branch'fragTauh': 
+
+	cd eventgeneration
+	git checkout --track origin/fragTauh
+
+Go back to the src directory and compile: 
+
+	cd $CMSSW_BASE/src
+	scram b -j4
+
+## Running a MC production
+
+As next step we can go to the EventGeneration framework and extract the configuration (we need a valid grid proxy for that): 
+
+	cd eventgeneration
+	voms-proxy-init  --voms cms --valid 190:00:00
+	. makeCFG.sh
+
+Finally, we need to edit the submission configuration 'configFull.py' and make sure it contains your username and inforamtion: 
+
+	vim configFull.py
+
+And finally submit to the Grid: 
+
+	crab submit -c configFull.py
+
+This will submit, and print instructions on how to monitor the jobs. 
+
