@@ -428,8 +428,8 @@ def convertGENSIM(infiles,outfilename,Nmax=-1):
 
 
             print "Next event in loop"
+            print "Number of muons satisfying trigger: {}".format(len(muons))
             if trigmatched: 
-              print "Number of muons satisfying trigger: {}".format(len(muons))
               if (len(muons)>1): moreThanOneMuon+=1
               for muon in muons: 
                 print "Muon parent, grandparent: {}, {}".format(muon.mother().pdgId(), muon.mother().mother().pdgId())
@@ -480,7 +480,7 @@ root_dtype = {
 
 def printDecayLine(content, particle): 
   nDaughters = particle.numberOfDaughters()
-  content+=bool(nDaughters)*"["+str(particle.pdgId())+bool(nDaughters)*"=>"
+  content+=bool(nDaughters)*"["+str(particle.pdgId())+" "+bool(nDaughters)*"=>"
   for i in range(0, nDaughters): 
     content = printDecayLine(content, particle.daughter(i))
   content+=bool(nDaughters)*"]"
