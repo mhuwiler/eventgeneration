@@ -56,11 +56,8 @@ Alias      MyDs-        D_s-
 Alias      MyDs+        D_s+
 ChargeConj MyDs+        MyDs-
 #
-Alias      MyPhi phi
-ChargeConj MyPhi MyPhi
-#
 Decay MyB0
-1.000   MyDStar-  MyDs+     PHSP; #PHOTOS   PHSP
+1.000   MyDStar-  MyDs+     PHOTOS PHSP; #PHOTOS   PHSP
 Enddecay
 CDecay MyAnti-B0
 #
@@ -77,12 +74,7 @@ CDecay MyAntiD0
 Decay MyDs-
 1.000      pi- pi+ pi- pi+ pi-                PHSP;
 Enddecay
-CDecay MyAntiD0
-#
-Decay MyPhi
-1.000   K+   K-   VSS;
-Enddecay
-CDecay MyPhi
+CDecay MyDs+
 #
 End
 """
@@ -93,11 +85,11 @@ End
     PythiaParameters = cms.PSet(
         pythia8CommonSettingsBlock,
         pythia8CP5SettingsBlock,
-        processParameters = cms.vstring('HardQCD:hardbbbar = on',
-                                        #'SoftQCD:nonDiffractive = on',
-					                    'PTFilter:filter = on', # this turn on the filter
+        processParameters = cms.vstring(#'HardQCD:hardbbbar = on',
+                                        'SoftQCD:nonDiffractive = on',
+                                        'PTFilter:filter = on', # this turn on the filter
                                         'PTFilter:quarkToFilter = 5', # PDG id of q quark
-                                        'PTFilter:scaleToFilter = 1.0'
+                                        'PTFilter:scaleToFilter = 5.0'
             ),
         parameterSets = cms.vstring('pythia8CommonSettings',
                                     'pythia8CP5Settings',
@@ -108,26 +100,38 @@ End
 # gen, sim, digi-reco 
 
 ###### Filters ##########
-decayfilter_test1 = cms.EDFilter(
+decayfilter = cms.EDFilter(
     "PythiaDauVFilter",
     verbose         = cms.untracked.int32(1),
-    NumberDaughters = cms.untracked.int32(3),
+    NumberDaughters = cms.untracked.int32(2),
     ParticleID      = cms.untracked.int32(511),  
     ChargeConjugation  = cms.untracked.bool(True),
     DaughterIDs     = cms.untracked.vint32(-413, 431), ## D0 and pi+
-    MinPt           = cms.untracked.vdouble(0.2, 0.2), ## cuts based on data
-    MinEta          = cms.untracked.vdouble(-9999, -9999), ## cuts based on data
-    MaxEta          = cms.untracked.vdouble( 9999,  9999) ## cuts based on data
+    MinPt           = cms.untracked.vdouble(0.5, 0.5), ## cuts based on data
+    MinEta          = cms.untracked.vdouble(-2.8, -2.8), ## cuts based on data
+    MaxEta          = cms.untracked.vdouble(2.8, 2.8) ## cuts based on data
 )
 
-filter2 = cms.EDFilter("MCSingleParticleFilter",
-    MaxEta = cms.untracked.vdouble(2.5),
-    Status = cms.untracked.vint32(1),
-    MinEta = cms.untracked.vdouble(-2.5),
-    MinPt = cms.untracked.vdouble(5.),
-    ParticleID = cms.untracked.vint32(13),
-    ChargeConjugation  = cms.untracked.bool(True),
+triggerfilter = cms.EDFilter("MCSingleParticleFilter",
+
+    ParticleID = cms.untracked.vint32(13, -13),
+    MinPt = cms.untracked.vdouble(6., 6.),
+    MinEta = cms.untracked.vdouble(-1.5, -1.5), # put 1.5
+    MaxEta = cms.untracked.vdouble(1.5, 1.5),  
+    Status = cms.untracked.vint32(1, 1)
+)
+
+triggerMuFilter = cms.EDFilter("PythiaProbeFilter",
+    ParticleID = cms.untracked.int32(-13),
+    GandMomID = cms.untracked.int32(511), 
+    MomID = cms.untracked.int32(-431), 
+    NumberOfSisters = cms.untracked.int32(2), 
+    MinPt = cms.untracked.double(6.),
+    MinEta = cms.untracked.double(-1.5), # put 1.5
+    MaxEta = cms.untracked.double(1.5),  
+    Status = cms.untracked.int32(1), 
+    ChargeConjugation = cms.untracked.bool(True)
 )
     
 
-ProductionFilterSequence = cms.Sequence(generator*decayfilter_test1*filter2)
+ProductionFilterSequence = cms.Sequence(generator*decayfilter*triggerfilter)
