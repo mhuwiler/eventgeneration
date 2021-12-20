@@ -8,22 +8,29 @@ ts = time.time()
 st = datetime.datetime.fromtimestamp(ts).strftime('%Y%m%d_%H%M%S')
 
 PRODNAME = 'bkg_DstarDs_100k'+'_'+st
+NUMEVENTS=100000
+NUMJOBS=10000
+FRAGMENT = 'BPH-RunIIFall18GS-BtoDstarDs5Pi_cfg.py' #'BPH-RunIIFall18GS-BtoDstarTauNuSigB0bar_cfg.py'
 #config.section_('General')
 config.General.requestName = PRODNAME
 config.General.transferOutputs = True
+config.General.transferLogs = True 
 config.General.workArea = 'crab_projects'
 
-ncores = 4
-mempecore = 2000
+ncores = 1
+mempecore = 3000 #2200
 #config.section_('JobType')
 config.JobType.pluginName = 'PrivateMC'
-config.JobType.psetName = 'BPH-RunIIFall18GS-BtoDstarDs5Pi_cfg.py'
-config.JobType.inputFiles = ['BPH-RunIIFall18GS-BtoDstarDs5Pi_cfg.py', 'step2.py', 'step3.py', 'step4.py', 'mixdata.py']
-config.JobType.outputFiles = ['GENSIM.root', 'DR.root', 'AOD.root', 'MINIAOD.root']
+config.JobType.psetName = FRAGMENT
+config.JobType.inputFiles = [FRAGMENT, 'step2.py', 'step3.py', 'step4.py']
+config.JobType.outputFiles = ['GENSIM.root', 'MINIAOD.root', 'gensim.log']
 config.JobType.scriptExe = 'production.sh'
+config.JobType.scriptArgs = ["config="+FRAGMENT, "nevents={}".format(NUMEVENTS)]
 config.JobType.disableAutomaticOutputCollection = True
-#config.JobType.numCores = ncores
-#config.JobType.maxMemoryMB  = ncores*mempecore # that's total, i.e., 2500MB per core                                                                                                                                  
+config.JobType.maxJobRuntimeMin = 2700 # 45h 7200 5 days 
+config.JobType.eventsPerLumi = NUMEVENTS # This is the number that determines the num of events per job
+config.JobType.numCores = ncores
+config.JobType.maxMemoryMB  = ncores*mempecore # that's total, i.e., 2500MB per core                                                                                                                                  
 #config.JobType.maxJobRuntimeMin = 220 #int(float(EVTPERJOB)*2.5)
 config.JobType.allowUndistributedCMSSW = True
 
@@ -33,9 +40,9 @@ config.Data.outputDatasetTag = PRODNAME #'ThirdTestGENSIM' #'FirstProduction'
 config.Data.outLFNDirBase = '/store/user/mhuwiler/production/Analysis/' #'/store/user/mhuwiler/production/Analysis/Signal/FirstProd'
 #config.Data.inputDataset = '/ggTauTau_TuneCUEP_5p02TeV_MG5_aMCatNLO_pythia8-pLHE/gkrintir-ggTauTau_TuneCUEP_5p02TeV_MG5_aMCatNLO_pythia8-DR-09004f09e31b60d3ff47e1198da54a30/USER'
 #config.Data.inputDataset = '/ggTauTau_TuneCUEP_5p02TeV_MG5_aMCatNLO_pythia8-pLHE/ajofrehe-ggTauTau_TuneCUEP_5p02TeV_MG5_aMCatNLO_pythia8-DR-09004f09e31b60d3ff47e1198da54a30/USER'
-config.Data.totalUnits = 100000
+config.Data.totalUnits = NUMEVENTS*NUMJOBS
 config.Data.publication = False
-config.Data.unitsPerJob = 10000
+config.Data.unitsPerJob = NUMEVENTS
 config.Data.splitting = 'EventBased' #'FileBased 'LumiBased' 'Automatic'
 config.Data.ignoreLocality = False
 config.Data.publishDBS = 'phys03'
@@ -44,7 +51,7 @@ config.Data.publishDBS = 'phys03'
 #config.Data.outputDatasetTag = 'ggTauTau_TuneCUEP_5p02TeV_MG5_aMCatNLO_pythia8-AODSIM-v2'
 #config.Data.allowNonValidInputDataset = True
 #config.section_('Site')
-config.Site.storageSite = 'T3_CH_PSI'
+config.Site.storageSite = 'T2_CH_CSCS'
 #config.Site.whitelist = ['T2_CH_CERN', 'T3_CH_PSI']
 config.Site.blacklist = ["T2_BR_*","T2_IN_*","T2_CN_*"]
 #config.Site.blacklist = ['T2_DE_RWTH', 'T2_IT_Legnaro']
