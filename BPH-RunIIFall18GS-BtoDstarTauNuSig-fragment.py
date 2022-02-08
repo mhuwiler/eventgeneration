@@ -153,4 +153,4 @@ triggerMuFilter = cms.EDFilter("PythiaProbeFilter",
 )
     
 
-ProductionFilterSequence = cms.Sequence(generator*decayfilter*triggerMuFilter)
+ProductionFilterSequence = cms.Sequence(generator*decayfilter*triggerfilter)
