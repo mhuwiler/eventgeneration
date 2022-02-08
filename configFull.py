@@ -8,7 +8,7 @@ ts = time.time()
 st = datetime.datetime.fromtimestamp(ts).strftime('%Y%m%d_%H%M%S')
 
 PRODNAME = 'bkg_DstarDs_100k'+'_'+st
-NUMEVENTS=100000
+NUMEVENTS=80000
 NUMJOBS=10000
 FRAGMENT = 'BPH-RunIIFall18GS-BtoDstarDs5Pi_cfg.py' #'BPH-RunIIFall18GS-BtoDstarTauNuSigB0bar_cfg.py'
 #config.section_('General')
