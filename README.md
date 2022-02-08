@@ -16,14 +16,8 @@ Clone the repository from gitlab:
 
 	git clone ssh://git@gitlab.cern.ch:7999/mhuwiler/eventgeneration.git
 
-Switch to the branch'fragTauh': 
+Compile: 
 
-	cd eventgeneration
-	git checkout --track origin/fragTauh
-
-Go back to the src directory and compile: 
-
-	cd $CMSSW_BASE/src
 	scram b -j4
 
 ## Running a MC production
