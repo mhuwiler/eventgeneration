@@ -16,6 +16,10 @@ Clone the repository from gitlab:
 
 	git clone ssh://git@gitlab.cern.ch:7999/mhuwiler/eventgeneration.git
 
+If the above command gives an error 'Permission denied (publickey)', most likely you need to add the ssh key of the machine to your gitlab account. Alternatively, if you don't forsee to push modifications to the repository, you can clone using the https protocol (but will be prompted for authentication upon should you wish to push modifications): 
+
+	git clone https://gitlab.cern.ch/mhuwiler/eventgeneration.git
+
 Compile: 
 
 	scram b -j4
