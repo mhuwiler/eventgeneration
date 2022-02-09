@@ -42,3 +42,15 @@ And finally submit to the Grid:
 
 This will submit, and print instructions on how to monitor the jobs. 
 
+## Monitoring
+
+Upon submission, the framework prints information on how to monitor the jobs. In particular, it suggests a command of the form: 
+
+	crab status -d crab_projects/[production name]
+
+Which in turn will show more information about the status of the production. The most useful item is the link to the web monitoring tool under 'Dashboard monitoring URL:', starting with: 
+
+	Dashboard monitoring URL:	https://monit-grafana.cern.ch/d/cmsTMDetail/cms-task-monitoring-task-view?[some stuff]
+
+This will display the status of the jobs and inform about any misbehavours. The two above mentionned command form together the most useful way to monitor the jobs. 
+
