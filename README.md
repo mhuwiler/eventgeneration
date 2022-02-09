@@ -36,7 +36,7 @@ Finally, we need to edit the submission configuration 'configFull.py' and make s
 
 	vim configFull.py
 
-You can organise the path to your convenience, but the files will be stored at T2_CSCS, and therefore the path must begin with '/store/user/[username]' i.e. your area. Additional folders are created at stageout time automatically and do not need to exist beforehand. 
+In principle, only the 'outLFNDirBase' parameter needs to be modified. You can organise the path to your convenience, but the files will be stored at T2_CSCS, and therefore the path must begin with '/store/user/[username]' i.e. your area. Additional folders are created at stageout time automatically and do not need to exist beforehand. 
 
 And finally submit to the Grid: 
 
