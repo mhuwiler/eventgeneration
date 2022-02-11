@@ -10,6 +10,7 @@ debug = False
 parser = ArgumentParser(description="customizeGenerationStep1")
 parser.add_argument("file", action="store", type=str, help="The default filename (if none provided)")
 parser.add_argument("-N", "--numEvents", dest="N", action="store", type=int, default=100000, help="Default number of events to be generated")
+parser.add_argument("-g", "--genonly", dest="genonly", action="store_true", default=False, help="Launch generation only (no sim)")
 #parser.add_argument("--outfilename", dest="outfilename", action="store", type=str, default="GENSIM.root", help="The default filename (if none provided)")
 
 options = parser.parse_args()
@@ -47,6 +48,10 @@ process.maxEvents = cms.untracked.PSet(
 	config = re.sub(stringtoreplace, replacementstring, config)
 
 	config = config.replace("fileName = cms.untracked.string('file:GENSIM.root'),", "fileName = cms.untracked.string('file:'+options.outfilename),")
+
+	if (options.genonly): 
+		config = config.replace("process.simulation_step = cms.Path(process.psim)", "")
+		config = config.replace("process.simulation_step,", "")
 
 	return config
 
