@@ -165,31 +165,31 @@ taudaugtherfilter = cms.EDFilter("PythiaFilterMultiAncestor",
     DaughterMaxEtas = cms.untracked.vdouble([ 2.52, 2.52, 2.52]),
 )
 
-kaonfilter = cms.EDFilter("PythiaFilterMultiAncestor", 
-    ParticleID      = cms.untracked.int32(421), #413 421 # The D0 
+D0daughterfilter = cms.EDFilter("PythiaFilterMultiAncestor", 
+    ParticleID      = cms.untracked.int32(-421), #413 421 # The D0bar 
     MotherIDs       = cms.untracked.vint32([511]), 
-    DaughterIDs     = cms.untracked.vint32([321, -211]), # K pi pi 
+    DaughterIDs     = cms.untracked.vint32([321, -211]), # K+ pi pi- 
     MinPt           = cms.untracked.double(0.5),
     MinEta          = cms.untracked.double(-3.),
     MaxEta          = cms.untracked.double( 3.),
-    DaughterMinPts  = cms.untracked.vdouble([0.5, 0.5]), # TODO: check
-    DaughterMaxPts  = cms.untracked.vdouble([ 1.e6,  1.e6]),    # TODO: check
+    DaughterMinPts  = cms.untracked.vdouble([0.5, 0.5]), 
+    DaughterMaxPts  = cms.untracked.vdouble([ 1.e6,  1.e6]),    
     DaughterMinEtas = cms.untracked.vdouble([-2.52, -2.52]),
     DaughterMaxEtas = cms.untracked.vdouble([ 2.52, 2.52]),
 )
 
-pionfilter = cms.EDFilter("PythiaFilterMultiAncestor", 
-    ParticleID      = cms.untracked.int32(413), #413 421 # The D0 
+Dstardaughterfilter = cms.EDFilter("PythiaFilterMultiAncestor", 
+    ParticleID      = cms.untracked.int32(413), # Dstar 
     MotherIDs       = cms.untracked.vint32([511]), 
-    DaughterIDs     = cms.untracked.vint32([421, -211]), # D0 pi pi 
+    DaughterIDs     = cms.untracked.vint32([421, 211]), # D0 pi+  
     MinPt           = cms.untracked.double(0.5),
     MinEta          = cms.untracked.double(-3.),
     MaxEta          = cms.untracked.double( 3.),
-    DaughterMinPts  = cms.untracked.vdouble([0.5, 0.5]), # TODO: check
-    DaughterMaxPts  = cms.untracked.vdouble([ 1.e6,  1.e6]),    # TODO: check
+    DaughterMinPts  = cms.untracked.vdouble([0.5, 0.5]), 
+    DaughterMaxPts  = cms.untracked.vdouble([ 1.e6,  1.e6]),    
     DaughterMinEtas = cms.untracked.vdouble([-2.52, -2.52]),
     DaughterMaxEtas = cms.untracked.vdouble([ 2.52, 2.52]),
 )
     
 
-ProductionFilterSequence = cms.Sequence(generator*decayfilter*triggerfilter*kaonfilter*pionfilter) #generator*decayfilter*triggerfilter*taudaugtherfilter*kaonfilter*pionfilter
+ProductionFilterSequence = cms.Sequence(generator*decayfilter*triggerfilter*D0daughterfilter*Dstardaughterfilter) #generator*decayfilter*triggerfilter*taudaugtherfilter*kaonfilter*pionfilter
