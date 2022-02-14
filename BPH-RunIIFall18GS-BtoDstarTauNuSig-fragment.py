@@ -156,11 +156,11 @@ taudaugtherfilter = cms.EDFilter("PythiaFilterMultiAncestor",
     ParticleID      = cms.untracked.int32(-15), 
     MotherIDs       = cms.untracked.vint32([511]), 
     DaughterIDs     = cms.untracked.vint32([211, -211, 211]), 
-    MinPt           = cms.untracked.double( 1.),
+    MinPt           = cms.untracked.double(1.),
     MinEta          = cms.untracked.double(-3.),
     MaxEta          = cms.untracked.double( 3.),
     DaughterMinPts  = cms.untracked.vdouble([0.5, 0.5, 0.5]), # TODO: check
-    DaughterMaxPts  = cms.untracked.vdouble([ 1.e6,  1.e6]),    # TODO: check
+    DaughterMaxPts  = cms.untracked.vdouble([1.e6, 1.e6, 1.e6]),    # TODO: check
     DaughterMinEtas = cms.untracked.vdouble([-2.52, -2.52, -2.52]),
     DaughterMaxEtas = cms.untracked.vdouble([ 2.52, 2.52, 2.52]),
 )
@@ -192,4 +192,4 @@ Dstardaughterfilter = cms.EDFilter("PythiaFilterMultiAncestor",
 )
     
 
-ProductionFilterSequence = cms.Sequence(generator*decayfilter*triggerfilter*D0daughterfilter*Dstardaughterfilter) #generator*decayfilter*triggerfilter*taudaugtherfilter*kaonfilter*pionfilter
+ProductionFilterSequence = cms.Sequence(generator*decayfilter*triggerfilter*D0daughterfilter*Dstardaughterfilter*taudaugtherfilter) #generator*decayfilter*triggerfilter*taudaugtherfilter*kaonfilter*pionfilter
