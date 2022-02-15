@@ -168,7 +168,7 @@ taudaugtherfilter = cms.EDFilter("PythiaFilterMultiAncestor",
 D0daughterfilter = cms.EDFilter("PythiaFilterMultiAncestor", 
     ParticleID      = cms.untracked.int32(-421), #413 421 # The D0bar 
     MotherIDs       = cms.untracked.vint32([511]), 
-    DaughterIDs     = cms.untracked.vint32([321, -211]), # K+ pi pi- 
+    DaughterIDs     = cms.untracked.vint32([321, -211]), # K+ pi-
     MinPt           = cms.untracked.double(0.5),
     MinEta          = cms.untracked.double(-3.),
     MaxEta          = cms.untracked.double( 3.),
@@ -181,7 +181,7 @@ D0daughterfilter = cms.EDFilter("PythiaFilterMultiAncestor",
 Dstardaughterfilter = cms.EDFilter("PythiaFilterMultiAncestor", 
     ParticleID      = cms.untracked.int32(-413), # Dstar 
     MotherIDs       = cms.untracked.vint32([511]), 
-    DaughterIDs     = cms.untracked.vint32([-421, -211]), # D0 pi+  
+    DaughterIDs     = cms.untracked.vint32([-421, -211]), # D0bar pi+  
     MinPt           = cms.untracked.double(0.5),
     MinEta          = cms.untracked.double(-3.),
     MaxEta          = cms.untracked.double( 3.),
@@ -192,4 +192,4 @@ Dstardaughterfilter = cms.EDFilter("PythiaFilterMultiAncestor",
 )
     
 
-ProductionFilterSequence = cms.Sequence(generator*decayfilter*triggerfilter*D0daughterfilter*Dstardaughterfilter) #generator*decayfilter*triggerfilter*taudaugtherfilter*kaonfilter*pionfilter
+ProductionFilterSequence = cms.Sequence(generator*decayfilter*triggerfilter*D0daughterfilter*Dstardaughterfilter) 
