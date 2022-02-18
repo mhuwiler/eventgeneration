@@ -127,7 +127,7 @@ decayfilter = cms.EDFilter(
     ParticleID      = cms.untracked.int32(511),  
     ChargeConjugation  = cms.untracked.bool(True),
     DaughterIDs     = cms.untracked.vint32(-413, -15, 16), #Dstar tau and nu
-    MinPt           = cms.untracked.vdouble(0.5, 0.5, 0.1), 
+    MinPt           = cms.untracked.vdouble(0.5, 0.5, 0.0), 
     MinEta          = cms.untracked.vdouble(-2.8, -2.8, -2.8), 
     MaxEta          = cms.untracked.vdouble(2.8, 2.8, 2.8) 
 )
@@ -138,31 +138,6 @@ triggerfilter = cms.EDFilter("MCSingleParticleFilter",
     MinEta = cms.untracked.vdouble(-1.6, -1.6), # put 1.5
     MaxEta = cms.untracked.vdouble(1.6, 1.6),  
     Status = cms.untracked.vint32(1, 1)
-)
-
-triggerMuFilter = cms.EDFilter("PythiaProbeFilter",
-    ParticleID = cms.untracked.int32(-13),
-    GandMomID = cms.untracked.int32(511), 
-    MomID = cms.untracked.int32(-15), 
-    NumberOfSisters = cms.untracked.int32(2), 
-    MinPt = cms.untracked.double(6.),
-    MinEta = cms.untracked.double(-1.5), # put 1.5
-    MaxEta = cms.untracked.double(1.5),  
-    Status = cms.untracked.int32(1), 
-    ChargeConjugation = cms.untracked.bool(True)
-)
-
-taudaugtherfilter = cms.EDFilter("PythiaFilterMultiAncestor", 
-    ParticleID      = cms.untracked.int32(-15), 
-    MotherIDs       = cms.untracked.vint32([511]), 
-    DaughterIDs     = cms.untracked.vint32([211, -211, 211]), 
-    MinPt           = cms.untracked.double(1.),
-    MinEta          = cms.untracked.double(-3.),
-    MaxEta          = cms.untracked.double( 3.),
-    DaughterMinPts  = cms.untracked.vdouble([0.3, 0.3, 0.3]), # TODO: check
-    DaughterMaxPts  = cms.untracked.vdouble([1.e6, 1.e6, 1.e6]),    # TODO: check
-    DaughterMinEtas = cms.untracked.vdouble([-2.6, -2.6, -2.6]),
-    DaughterMaxEtas = cms.untracked.vdouble([ 2.6, 2.6, 2.6]),
 )
 
 D0daughterfilter = cms.EDFilter("PythiaFilterMultiAncestor", 
@@ -185,7 +160,7 @@ Dstardaughterfilter = cms.EDFilter("PythiaFilterMultiAncestor",
     MinPt           = cms.untracked.double(0.5),
     MinEta          = cms.untracked.double(-3.),
     MaxEta          = cms.untracked.double( 3.),
-    DaughterMinPts  = cms.untracked.vdouble([0.3, 0.3]), 
+    DaughterMinPts  = cms.untracked.vdouble([0.3, 0.1]), 
     DaughterMaxPts  = cms.untracked.vdouble([ 1.e6,  1.e6]),    
     DaughterMinEtas = cms.untracked.vdouble([-2.6, -2.6]),
     DaughterMaxEtas = cms.untracked.vdouble([ 2.6, 2.6]),
