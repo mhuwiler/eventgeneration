@@ -134,9 +134,9 @@ decayfilter = cms.EDFilter(
 
 triggerfilter = cms.EDFilter("MCSingleParticleFilter",
     ParticleID = cms.untracked.vint32(13, -13),
-    MinPt = cms.untracked.vdouble(6., 6.),
-    MinEta = cms.untracked.vdouble(-1.5, -1.5), # put 1.5
-    MaxEta = cms.untracked.vdouble(1.5, 1.5),  
+    MinPt = cms.untracked.vdouble(6.5, 6.5),
+    MinEta = cms.untracked.vdouble(-1.6, -1.6), # put 1.5
+    MaxEta = cms.untracked.vdouble(1.6, 1.6),  
     Status = cms.untracked.vint32(1, 1)
 )
 
@@ -159,10 +159,10 @@ taudaugtherfilter = cms.EDFilter("PythiaFilterMultiAncestor",
     MinPt           = cms.untracked.double(1.),
     MinEta          = cms.untracked.double(-3.),
     MaxEta          = cms.untracked.double( 3.),
-    DaughterMinPts  = cms.untracked.vdouble([0.5, 0.5, 0.5]), # TODO: check
+    DaughterMinPts  = cms.untracked.vdouble([0.3, 0.3, 0.3]), # TODO: check
     DaughterMaxPts  = cms.untracked.vdouble([1.e6, 1.e6, 1.e6]),    # TODO: check
-    DaughterMinEtas = cms.untracked.vdouble([-2.52, -2.52, -2.52]),
-    DaughterMaxEtas = cms.untracked.vdouble([ 2.52, 2.52, 2.52]),
+    DaughterMinEtas = cms.untracked.vdouble([-2.6, -2.6, -2.6]),
+    DaughterMaxEtas = cms.untracked.vdouble([ 2.6, 2.6, 2.6]),
 )
 
 D0daughterfilter = cms.EDFilter("PythiaFilterMultiAncestor", 
@@ -172,10 +172,10 @@ D0daughterfilter = cms.EDFilter("PythiaFilterMultiAncestor",
     MinPt           = cms.untracked.double(0.5),
     MinEta          = cms.untracked.double(-3.),
     MaxEta          = cms.untracked.double( 3.),
-    DaughterMinPts  = cms.untracked.vdouble([0.5, 0.5]), 
+    DaughterMinPts  = cms.untracked.vdouble([0.3, 0.3]), 
     DaughterMaxPts  = cms.untracked.vdouble([ 1.e6,  1.e6]),    
-    DaughterMinEtas = cms.untracked.vdouble([-2.52, -2.52]),
-    DaughterMaxEtas = cms.untracked.vdouble([ 2.52, 2.52]),
+    DaughterMinEtas = cms.untracked.vdouble([-2.6, -2.6]),
+    DaughterMaxEtas = cms.untracked.vdouble([ 2.6, 2.6]),
 )
 
 Dstardaughterfilter = cms.EDFilter("PythiaFilterMultiAncestor", 
@@ -185,10 +185,10 @@ Dstardaughterfilter = cms.EDFilter("PythiaFilterMultiAncestor",
     MinPt           = cms.untracked.double(0.5),
     MinEta          = cms.untracked.double(-3.),
     MaxEta          = cms.untracked.double( 3.),
-    DaughterMinPts  = cms.untracked.vdouble([0.5, 0.5]), 
+    DaughterMinPts  = cms.untracked.vdouble([0.3, 0.3]), 
     DaughterMaxPts  = cms.untracked.vdouble([ 1.e6,  1.e6]),    
-    DaughterMinEtas = cms.untracked.vdouble([-2.52, -2.52]),
-    DaughterMaxEtas = cms.untracked.vdouble([ 2.52, 2.52]),
+    DaughterMinEtas = cms.untracked.vdouble([-2.6, -2.6]),
+    DaughterMaxEtas = cms.untracked.vdouble([ 2.6, 2.6]),
 )
     
 
