@@ -21,8 +21,7 @@ def customiseConfig(config):
 	if (debug): print config
 
 	stringtoreplace = """process.maxEvents = cms.untracked.PSet\(
-    input = cms.untracked.int32\(.*\),
-    output = cms.optional.untracked.allowed\(cms.int32,cms.PSet\)
+    input = cms.untracked.int32\(.*\)
 \)"""
 	replacementstring = """
 from FWCore.ParameterSet.VarParsing import VarParsing
@@ -37,8 +36,7 @@ options.parseArguments()
 
 
 process.maxEvents = cms.untracked.PSet(
-    input = cms.untracked.int32(options.numEvents),
-    output = cms.optional.untracked.allowed(cms.int32,cms.PSet)
+	input = cms.untracked.int32(options.numEvents)
 )
 """.format(options.N) # options.register('nThreads', default=1, mult=VarParsing.multiplicity.singleton, mytype=VarParsing.varType.int)
 
