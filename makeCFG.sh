@@ -12,7 +12,7 @@ GENONLY=false
 GLOBALTAG=102X_upgrade2018_realistic_v15 #106X_mcRun2_asymptotic_v13 #102X_upgrade2018_realistic_v11
 PILEUP=dbs:/MinBias_TuneCP5_13TeV-pythia8/RunIIFall18GS-102X_upgrade2018_realistic_v9-v1/GEN-SIM #/MinBias_TuneCP5_13TeV-pythia8/RunIISummer20UL18SIM-106X_upgrade2018_realistic_v11_L1v1-v2/GEN-SIM
 NEVENTS=100000
-NCORES=1
+NCORES=4
 
 while [ "$1" != "" ]; do # Looping over all arguments, see shift
 	if [[ $1 =~ "--genonly" ]]; then # If the argument contains 'config='
