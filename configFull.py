@@ -22,8 +22,8 @@ mempecore = 2500 #3000 #2200
 #config.section_('JobType')
 config.JobType.pluginName = 'PrivateMC'
 config.JobType.psetName = FRAGMENT
-config.JobType.inputFiles = [FRAGMENT, 'step2.py', 'step3.py', 'step4.py']
-config.JobType.outputFiles = ['GENSIM.root', 'MINIAOD.root']
+config.JobType.inputFiles = [FRAGMENT, 'simstep.py', 'step2.py', 'step3.py', 'step4.py']
+config.JobType.outputFiles = ['GEN.root', 'MINIAOD.root']
 config.JobType.scriptExe = 'production.sh'
 config.JobType.scriptArgs = ["config="+FRAGMENT, "nevents={}".format(NUMEVENTS)]
 config.JobType.disableAutomaticOutputCollection = True
