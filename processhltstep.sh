@@ -22,12 +22,6 @@ HLTRELEASE=${PWD}
 eval `scram runtime -sh`
 cd $CURRDIR
 echo ${PWD}
-cmsDriver.py --python_filename hltstep.py --eventcontent RAWSIM \
-		--customise Configuration/DataProcessing/Utils.addMonitoring --datatier GEN-SIM-RAW \
-		--fileout file:HLT.root --conditions 102X_upgrade2018_realistic_v15 \
-		--customise_commands 'process.source.bypassVersionCheck = cms.untracked.bool(True)'\
-		--step HLT:2018v32 --geometry DB:Extended --filein file:DIGI.root \
-		--era Run2_2018,bParking --no_exec --mc -n -1 --nThreads $NCORES
 
 cmsRun -j ${JOB_NAME}_hltstep.log -p hltstep.py
 sleep 2
