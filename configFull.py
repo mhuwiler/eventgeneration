@@ -9,9 +9,9 @@ st = datetime.datetime.fromtimestamp(ts).strftime('%Y%m%d_%H%M%S')
 
 SAMPLE='BtoDstarDsIncl'
 PRODNAME = SAMPLE+'_testother'+'_'+st
-NUMEVENTS=100000
-NUMJOBS=10000
-FRAGMENT = 'BPH-RunIIFall18GS-'+SAMPLE+'_cfg.py' #'BPH-RunIIFall18GS-BtoDstarTauNuSigB0bar_cfg.py'
+NUMEVENTS=10000
+NUMJOBS=10
+FRAGMENT = 'Generation-'+SAMPLE+'_cfg.py' #'BPH-RunIIFall18GS-BtoDstarTauNuSigB0bar_cfg.py'
 #config.section_('General')
 config.General.requestName = PRODNAME
 config.General.transferOutputs = True

@@ -25,13 +25,13 @@ GLOBALTAG=106X_upgrade2018_realistic_v4 #102X_upgrade2018_realistic_v15 #106X_mc
 PILEUP="dbs:/MinBias_TuneCP5_13TeV-pythia8/RunIISummer20UL18SIM-106X_upgrade2018_realistic_v11_L1v1-v2/GEN-SIM" #dbs:/MinBias_TuneCP5_13TeV-pythia8/RunIIFall18GS-102X_upgrade2018_realistic_v9-v1/GEN-SIM #/MinBias_TuneCP5_13TeV-pythia8/RunIISummer20UL18SIM-106X_upgrade2018_realistic_v11_L1v1-v2/GEN-SIM
 NEVENTS=100000
 NCORES=4
-FRAGMENT=BPH-RunIIFall18GS-${SAMPLE}-fragment.py
-CONFIGFILE=BPH-RunIIFall18GS-${SAMPLE}_cfg.py
+FRAGMENT=${SAMPLE}-fragment.py
+CONFIGFILE=Generation-${SAMPLE}_cfg.py
 
 
 echo $DORUN
 mkdir -p $CMSSW_BASE/src/Configuration/GenProduction/python/
-cp $FRAGMENT $CMSSW_BASE/src/Configuration/GenProduction/python/
+cp fragments/$FRAGMENT $CMSSW_BASE/src/Configuration/GenProduction/python/
 CURRDIR=${PWD}
 cd $CMSSW_BASE/src 
 scram build -j4 #eval $(scram runtime -sh)
