@@ -59,10 +59,17 @@ cmsRun -j ${JOB_NAME}_step1.log ${CONFIGFILE} numEvents=${NEVENTS} &> gensim.log
 #cmsRun -j step1.log -p step1.py
 sleep 2
 
+cmsRun -j ${JOB_NAME}_simstep.log -p simstep.py
+sleep 2
+
 echo "================= PB: CMSRUN starting Step 2 ====================" >> job.log
 
 cmsRun -j ${JOB_NAME}_step2.log -p step2.py
 sleep 2
+
+#cmsRun -j ${JOB_NAME}_hltstep.log -p hltstep.py
+#sleep 2
+env -i HOME="$HOME" LC_CTYPE="${LC_ALL:-${LC_CTYPE:-$LANG}}" USER="$USER" ./processhltstep.sh 
 
 echo "================= PB: CMSRUN starting Step 2 ====================" >> job.log
 

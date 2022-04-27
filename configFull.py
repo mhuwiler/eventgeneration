@@ -7,7 +7,7 @@ import datetime, time
 ts = time.time()
 st = datetime.datetime.fromtimestamp(ts).strftime('%Y%m%d_%H%M%S')
 
-PRODNAME = 'tauh_final_state_frag_submitted_fullprod'+'_'+st
+PRODNAME = 'tauh_final_state_frag_submitted_fullprod_filters'+'_'+st
 NUMEVENTS=100000
 NUMJOBS=10000
 FRAGMENT = 'BPH-RunIIFall18GS-BtoDstarTauNuSig_cfg.py' #'BPH-RunIIFall18GS-BtoDstarTauNuSigB0bar_cfg.py'
@@ -17,13 +17,13 @@ config.General.transferOutputs = True
 config.General.transferLogs = True 
 config.General.workArea = 'crab_projects'
 
-ncores = 1
-mempecore = 3000 #2200
+ncores = 4
+mempecore = 2500 #3000 #2200
 #config.section_('JobType')
 config.JobType.pluginName = 'PrivateMC'
 config.JobType.psetName = FRAGMENT
-config.JobType.inputFiles = [FRAGMENT, 'step2.py', 'step3.py', 'step4.py']
-config.JobType.outputFiles = ['GENSIM.root', 'MINIAOD.root']
+config.JobType.inputFiles = [FRAGMENT, 'processhltstep.sh', 'simstep.py', 'hltstep.py', 'step2.py', 'step3.py', 'step4.py']
+config.JobType.outputFiles = ['GEN.root', 'MINIAOD.root']
 config.JobType.scriptExe = 'production.sh'
 config.JobType.scriptArgs = ["config="+FRAGMENT, "nevents={}".format(NUMEVENTS)]
 config.JobType.disableAutomaticOutputCollection = True
