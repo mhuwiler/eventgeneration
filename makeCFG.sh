@@ -39,6 +39,15 @@ do
 		--customise_commands "process.source.numberEventsInLuminosityBlock=cms.untracked.uint32(336000); process.generator.maxEventsToPrint=cms.untracked.int32(1); process.generator.pythiaPylistVerbosity=cms.untracked.int32(1); process.MessageLogger.cerr.FwkReport.reportEvery = cms.untracked.int32(1000); from GeneratorInterface.Core.ExternalGeneratorFilter import ExternalGeneratorFilter; process.generator = ExternalGeneratorFilter(process.generator); from IOMC.RandomEngine.RandomServiceHelper import RandomNumberServiceHelper; randSvc = RandomNumberServiceHelper(process.RandomNumberGeneratorService); randSvc.populate() # set random number each cmsRun" \
 		--step GEN --geometry DB:Extended --era Run2_2018 \
 		--no_exec --mc -n $NEVENTS --nThreads $NCORES 
+
+
+	if [ "$GENONLY" = true ]; then
+		python customizeGenerationStep1.py $CONFIGFILE -N $NEVENTS --genonly
+	else
+		python customizeGenerationStep1.py $CONFIGFILE -N $NEVENTS
+	fi
+
+	
 done
 
 
@@ -76,13 +85,6 @@ if [ "$GENONLY" != true ]; then
 
 	python customizeGenerationStep2.py
 
-fi
-
-
-if [ "$GENONLY" = true ]; then
-	python customizeGenerationStep1.py $CONFIGFILE -N $NEVENTS --genonly
-else
-	python customizeGenerationStep1.py $CONFIGFILE -N $NEVENTS
 fi
 
 
