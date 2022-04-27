@@ -7,10 +7,10 @@ import datetime, time
 ts = time.time()
 st = datetime.datetime.fromtimestamp(ts).strftime('%Y%m%d_%H%M%S')
 
-PRODNAME = 'tauh_final_state_frag_submitted_fullprod_filters'+'_'+st
+PRODNAME = 'DstarDsIncl_test'+'_'+st
 NUMEVENTS=100000
-NUMJOBS=10000
-FRAGMENT = 'BPH-RunIIFall18GS-BtoDstarTauNuSig_cfg.py' #'BPH-RunIIFall18GS-BtoDstarTauNuSigB0bar_cfg.py'
+NUMJOBS=10
+FRAGMENT = 'BPH-RunIIFall18GS-BtoDstarDsIncl_cfg.py' #'BPH-RunIIFall18GS-BtoDstarTauNuSigB0bar_cfg.py'
 #config.section_('General')
 config.General.requestName = PRODNAME
 config.General.transferOutputs = True
@@ -35,7 +35,7 @@ config.JobType.maxMemoryMB  = ncores*mempecore # that's total, i.e., 2500MB per 
 config.JobType.allowUndistributedCMSSW = True
 
 #config.section_('Data')
-config.Data.outputPrimaryDataset = 'BtoDstarTauNuSig'
+config.Data.outputPrimaryDataset = 'BtoDstarDsIncl'
 config.Data.outputDatasetTag = PRODNAME #'ThirdTestGENSIM' #'FirstProduction'
 config.Data.outLFNDirBase = '/store/user/mhuwiler/production/Analysis/' #'/store/user/mhuwiler/production/Analysis/Signal/FirstProd'
 #config.Data.inputDataset = '/ggTauTau_TuneCUEP_5p02TeV_MG5_aMCatNLO_pythia8-pLHE/gkrintir-ggTauTau_TuneCUEP_5p02TeV_MG5_aMCatNLO_pythia8-DR-09004f09e31b60d3ff47e1198da54a30/USER'
