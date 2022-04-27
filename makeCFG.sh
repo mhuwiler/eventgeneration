@@ -1,31 +1,33 @@
 #!/bin/bash
 DORUN=false
-while getopts ":r" flags
-do
-	case "${flags}" in 
-		r) DORUN=true;;
-	esac
-done
+
 GENONLY=false
+SAMPLE=SomeSample
+
+while [ "$1" != "" ]; do # Looping over all arguments, see shift
+	if [[ $1 =~ "--genonly" ]]; then # If the argument contains 'config='
+		GENONLY=true # Setting GENONLY variable to true 
+	#elif [[ $1 =~ "-fragment.py" ]]; then # If the argument contains 'config='
+	#	SAMPLE=$1 # Setting GENONLY variable to true 
+	else 
+		# Name of sample to generate config for 
+		SAMPLE=$1
+		#echo "WARNING: Unknown argument: $1"
+	fi
+
+	shift # Shifting down all command line arguments by 1 entry
+
+done
+
 
 # Things to change according to release 
 GLOBALTAG=106X_upgrade2018_realistic_v4 #102X_upgrade2018_realistic_v15 #106X_mcRun2_asymptotic_v13 #102X_upgrade2018_realistic_v11
 PILEUP="dbs:/MinBias_TuneCP5_13TeV-pythia8/RunIISummer20UL18SIM-106X_upgrade2018_realistic_v11_L1v1-v2/GEN-SIM" #dbs:/MinBias_TuneCP5_13TeV-pythia8/RunIIFall18GS-102X_upgrade2018_realistic_v9-v1/GEN-SIM #/MinBias_TuneCP5_13TeV-pythia8/RunIISummer20UL18SIM-106X_upgrade2018_realistic_v11_L1v1-v2/GEN-SIM
 NEVENTS=100000
 NCORES=4
-FRAGMENT=BPH-RunIIFall18GS-BtoDstarDsIncl-fragment.py
-CONFIGFILE=BPH-RunIIFall18GS-BtoDstarDsIncl_cfg.py
+FRAGMENT=BPH-RunIIFall18GS-${SAMPLE}-fragment.py
+CONFIGFILE=BPH-RunIIFall18GS-${SAMPLE}_cfg.py
 
-while [ "$1" != "" ]; do # Looping over all arguments, see shift
-	if [[ $1 =~ "--genonly" ]]; then # If the argument contains 'config='
-		GENONLY=true # Setting GENONLY variable to true 
-	else 
-		echo "WARNING: Unknown argument: $1"
-	fi
-
-	shift # Shifting down all command line arguments by 1 entry
-
-done
 
 echo $DORUN
 mkdir -p $CMSSW_BASE/src/Configuration/GenProduction/python/
