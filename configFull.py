@@ -28,7 +28,7 @@ config.JobType.inputFiles = [FRAGMENT, 'processhltstep.sh', 'simstep.py', 'hltst
 config.JobType.outputFiles = ['gensim.log', 'MINIAOD.root']
 if STAGEGEN: 
 	config.JobType.outputFiles.append('GEN.root')
-print config.JobType.outputFiles
+#print config.JobType.outputFiles
 config.JobType.scriptExe = 'production.sh'
 config.JobType.scriptArgs = ["config="+FRAGMENT, "nevents={}".format(NUMEVENTS)]
 config.JobType.disableAutomaticOutputCollection = True

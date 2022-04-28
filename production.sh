@@ -59,6 +59,8 @@ cmsRun -j ${JOB_NAME}_step1.log ${CONFIGFILE} numEvents=${NEVENTS} &> gensim.log
 #cmsRun -j step1.log -p step1.py
 sleep 2
 
+mv MINIAOD.root GEN.root #Hack to have only MINIAOD.root staged to output 
+
 cmsRun -j ${JOB_NAME}_simstep.log -p simstep.py
 sleep 2
 

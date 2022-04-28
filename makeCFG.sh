@@ -35,7 +35,7 @@ do
 	cmsDriver.py Configuration/GenProduction/python/$FRAGMENT \
 		--python_filename $CONFIGFILE \
 		--eventcontent RAWSIM --customise Configuration/DataProcessing/Utils.addMonitoring --datatier GEN \
-		--fileout file:GEN.root --conditions $GLOBALTAG --beamspot Realistic25ns13TeVEarly2018Collision \
+		--fileout file:MINIAOD.root --conditions $GLOBALTAG --beamspot Realistic25ns13TeVEarly2018Collision \
 		--customise_commands "process.source.numberEventsInLuminosityBlock=cms.untracked.uint32(336000); process.generator.maxEventsToPrint=cms.untracked.int32(1); process.generator.pythiaPylistVerbosity=cms.untracked.int32(1); process.MessageLogger.cerr.FwkReport.reportEvery = cms.untracked.int32(1000); from GeneratorInterface.Core.ExternalGeneratorFilter import ExternalGeneratorFilter; process.generator = ExternalGeneratorFilter(process.generator); from IOMC.RandomEngine.RandomServiceHelper import RandomNumberServiceHelper; randSvc = RandomNumberServiceHelper(process.RandomNumberGeneratorService); randSvc.populate() # set random number each cmsRun" \
 		--step GEN --geometry DB:Extended --era Run2_2018 \
 		--no_exec --mc -n $NEVENTS --nThreads $NCORES 
