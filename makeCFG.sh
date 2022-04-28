@@ -8,41 +8,47 @@ do
 done
 GENONLY=false
 
+
 # Things to change according to release 
 GLOBALTAG=106X_upgrade2018_realistic_v4 #102X_upgrade2018_realistic_v15 #106X_mcRun2_asymptotic_v13 #102X_upgrade2018_realistic_v11
 PILEUP="dbs:/MinBias_TuneCP5_13TeV-pythia8/RunIISummer20UL18SIM-106X_upgrade2018_realistic_v11_L1v1-v2/GEN-SIM" #dbs:/MinBias_TuneCP5_13TeV-pythia8/RunIIFall18GS-102X_upgrade2018_realistic_v9-v1/GEN-SIM #/MinBias_TuneCP5_13TeV-pythia8/RunIISummer20UL18SIM-106X_upgrade2018_realistic_v11_L1v1-v2/GEN-SIM
 NEVENTS=100000
 NCORES=4
+FRAGPATH=fragments/
 
-while [ "$1" != "" ]; do # Looping over all arguments, see shift
-	if [[ $1 =~ "--genonly" ]]; then # If the argument contains 'config='
-		GENONLY=true # Setting GENONLY variable to true 
-	else 
-		echo "WARNING: Unknown argument: $1"
-	fi
-
-	shift # Shifting down all command line arguments by 1 entry
-
-done
 
 echo $DORUN
 mkdir -p $CMSSW_BASE/src/Configuration/GenProduction/python/
-cp BPH-RunIIFall18GS-BtoDstarTauNuSigB0-fragment.py $CMSSW_BASE/src/Configuration/GenProduction/python/
-cp BPH-RunIIFall18GS-BtoDstarTauNuSigB0bar-fragment.py $CMSSW_BASE/src/Configuration/GenProduction/python/
-cp BPH-RunIIFall18GS-BtoDstarTauNuSig-fragment.py $CMSSW_BASE/src/Configuration/GenProduction/python/
+cp $FRAGPATH/* $CMSSW_BASE/src/Configuration/GenProduction/python/
 CURRDIR=${PWD}
 cd $CMSSW_BASE/src 
 scram build -j4 #eval $(scram runtime -sh)
 cd $CURRDIR
 . ./cleanup.sh
 
-cmsDriver.py Configuration/GenProduction/python/BPH-RunIIFall18GS-BtoDstarTauNuSig-fragment.py \
-	--python_filename BPH-RunIIFall18GS-BtoDstarTauNuSig_cfg.py \
-	--eventcontent RAWSIM --customise Configuration/DataProcessing/Utils.addMonitoring --datatier GEN \
-	--fileout file:GEN.root --conditions $GLOBALTAG --beamspot Realistic25ns13TeVEarly2018Collision \
-	--customise_commands "process.source.numberEventsInLuminosityBlock=cms.untracked.uint32(336000); process.generator.maxEventsToPrint=cms.untracked.int32(1); process.generator.pythiaPylistVerbosity=cms.untracked.int32(1); process.MessageLogger.cerr.FwkReport.reportEvery = cms.untracked.int32(1000); from GeneratorInterface.Core.ExternalGeneratorFilter import ExternalGeneratorFilter; process.generator = ExternalGeneratorFilter(process.generator); from IOMC.RandomEngine.RandomServiceHelper import RandomNumberServiceHelper; randSvc = RandomNumberServiceHelper(process.RandomNumberGeneratorService); randSvc.populate() # set random number each cmsRun" \
-	--step GEN --geometry DB:Extended --era Run2_2018 \
-	--no_exec --mc -n $NEVENTS --nThreads $NCORES 
+for item in "$FRAGPATH"/*
+do
+	FRAGMENT=$(basename -- $item)
+	SUBSTRING=$(echo $FRAGMENT| cut -d'-' -f 1)
+	CONFIGFILE=Generation-${SUBSTRING}_cfg.py
+	echo "Config file: $CONFIGFILE"
+	cmsDriver.py Configuration/GenProduction/python/$FRAGMENT \
+		--python_filename $CONFIGFILE \
+		--eventcontent RAWSIM --customise Configuration/DataProcessing/Utils.addMonitoring --datatier GEN \
+		--fileout file:MINIAOD.root --conditions $GLOBALTAG --beamspot Realistic25ns13TeVEarly2018Collision \
+		--customise_commands "process.source.numberEventsInLuminosityBlock=cms.untracked.uint32(336000); process.generator.maxEventsToPrint=cms.untracked.int32(1); process.generator.pythiaPylistVerbosity=cms.untracked.int32(1); process.MessageLogger.cerr.FwkReport.reportEvery = cms.untracked.int32(1000); from GeneratorInterface.Core.ExternalGeneratorFilter import ExternalGeneratorFilter; process.generator = ExternalGeneratorFilter(process.generator); from IOMC.RandomEngine.RandomServiceHelper import RandomNumberServiceHelper; randSvc = RandomNumberServiceHelper(process.RandomNumberGeneratorService); randSvc.populate() # set random number each cmsRun" \
+		--step GEN --geometry DB:Extended --era Run2_2018 \
+		--no_exec --mc -n $NEVENTS --nThreads $NCORES 
+
+
+	if [ "$GENONLY" = true ]; then
+		python customizeGenerationStep1.py $CONFIGFILE -N $NEVENTS --genonly
+	else
+		python customizeGenerationStep1.py $CONFIGFILE -N $NEVENTS
+	fi
+
+	
+done
 
 
 if [ "$GENONLY" != true ]; then 
@@ -82,16 +88,9 @@ if [ "$GENONLY" != true ]; then
 fi
 
 
-if [ "$GENONLY" = true ]; then
-	python customizeGenerationStep1.py BPH-RunIIFall18GS-BtoDstarTauNuSig_cfg.py -N $NEVENTS --genonly
-else
-	python customizeGenerationStep1.py BPH-RunIIFall18GS-BtoDstarTauNuSig_cfg.py -N $NEVENTS
-fi
-
-
 if [ ${DORUN} = true ] 
 then
-		#cmsRun BPH-RunIIFall18GS-BtoDstarTauNuSig_cfg.py
+		#cmsRun $CONFIGFILE
 		. production.sh
 		#python convertGENSIM.py GENSIM.root -o converted.root 2>&1 | tee runConvert.log
 fi

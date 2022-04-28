@@ -7,10 +7,12 @@ import datetime, time
 ts = time.time()
 st = datetime.datetime.fromtimestamp(ts).strftime('%Y%m%d_%H%M%S')
 
-PRODNAME = 'tauh_final_state_frag_submitted_fullprod_filters'+'_'+st
-NUMEVENTS=100000
-NUMJOBS=10000
-FRAGMENT = 'BPH-RunIIFall18GS-BtoDstarTauNuSig_cfg.py' #'BPH-RunIIFall18GS-BtoDstarTauNuSigB0bar_cfg.py'
+SAMPLE='BtoDstarDsIncl'
+PRODNAME = SAMPLE+'_testother'+'_'+st
+NUMEVENTS=10000
+NUMJOBS=10
+STAGEGEN=True
+FRAGMENT = 'Generation-'+SAMPLE+'_cfg.py' #'BPH-RunIIFall18GS-BtoDstarTauNuSigB0bar_cfg.py'
 #config.section_('General')
 config.General.requestName = PRODNAME
 config.General.transferOutputs = True
@@ -23,7 +25,10 @@ mempecore = 2500 #3000 #2200
 config.JobType.pluginName = 'PrivateMC'
 config.JobType.psetName = FRAGMENT
 config.JobType.inputFiles = [FRAGMENT, 'processhltstep.sh', 'simstep.py', 'hltstep.py', 'step2.py', 'step3.py', 'step4.py']
-config.JobType.outputFiles = ['GEN.root', 'MINIAOD.root']
+config.JobType.outputFiles = ['gensim.log', 'MINIAOD.root']
+if STAGEGEN: 
+	config.JobType.outputFiles.append('GEN.root')
+#print config.JobType.outputFiles
 config.JobType.scriptExe = 'production.sh'
 config.JobType.scriptArgs = ["config="+FRAGMENT, "nevents={}".format(NUMEVENTS)]
 config.JobType.disableAutomaticOutputCollection = True
@@ -35,7 +40,7 @@ config.JobType.maxMemoryMB  = ncores*mempecore # that's total, i.e., 2500MB per 
 config.JobType.allowUndistributedCMSSW = True
 
 #config.section_('Data')
-config.Data.outputPrimaryDataset = 'BtoDstarTauNuSig'
+config.Data.outputPrimaryDataset = SAMPLE
 config.Data.outputDatasetTag = PRODNAME #'ThirdTestGENSIM' #'FirstProduction'
 config.Data.outLFNDirBase = '/store/user/mhuwiler/production/Analysis/' #'/store/user/mhuwiler/production/Analysis/Signal/FirstProd'
 #config.Data.inputDataset = '/ggTauTau_TuneCUEP_5p02TeV_MG5_aMCatNLO_pythia8-pLHE/gkrintir-ggTauTau_TuneCUEP_5p02TeV_MG5_aMCatNLO_pythia8-DR-09004f09e31b60d3ff47e1198da54a30/USER'
