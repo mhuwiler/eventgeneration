@@ -126,7 +126,7 @@ decayfilter = cms.EDFilter(
     NumberDaughters = cms.untracked.int32(3),
     ParticleID      = cms.untracked.int32(511),  
     ChargeConjugation  = cms.untracked.bool(True),
-    DaughterIDs     = cms.untracked.vint32(-413, -15, 16), #Dstar tau and nu
+    DaughterIDs     = cms.untracked.vint32(-413, -13, 16), #Dstar tau and nu
     MinPt           = cms.untracked.vdouble(0.5, 0.5, 0.0), 
     MinEta          = cms.untracked.vdouble(-2.8, -2.8, -2.8), 
     MaxEta          = cms.untracked.vdouble(2.8, 2.8, 2.8) 
@@ -164,6 +164,18 @@ Dstardaughterfilter = cms.EDFilter("PythiaFilterMultiAncestor",
     DaughterMaxPts  = cms.untracked.vdouble([ 1.e6,  1.e6]),    
     DaughterMinEtas = cms.untracked.vdouble([-2.6, -2.6]),
     DaughterMaxEtas = cms.untracked.vdouble([ 2.6, 2.6]),
+)
+
+triggerMuFilter = cms.EDFilter("PythiaProbeFilter",
+    ParticleID = cms.untracked.int32(-13),
+    GandMomID = cms.untracked.int32(511), 
+    MomID = cms.untracked.int32(511), 
+    NumberOfSisters = cms.untracked.int32(2), 
+    MinPt = cms.untracked.double(6.),
+    MinEta = cms.untracked.double(-1.5), # put 1.5
+    MaxEta = cms.untracked.double(1.5),  
+    Status = cms.untracked.int32(1), 
+    ChargeConjugation = cms.untracked.bool(True)
 )
     
 
