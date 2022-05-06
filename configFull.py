@@ -9,8 +9,8 @@ st = datetime.datetime.fromtimestamp(ts).strftime('%Y%m%d_%H%M%S')
 
 SAMPLE='BtoDstarDsIncl'
 PRODNAME = SAMPLE+'_testother'+'_'+st
-NUMEVENTS=10000
-NUMJOBS=10
+NUMEVENTS=100000
+NUMJOBS=10000
 STAGEGEN=True
 FRAGMENT = 'Generation-'+SAMPLE+'_cfg.py' #'BPH-RunIIFall18GS-BtoDstarTauNuSigB0bar_cfg.py'
 #config.section_('General')
