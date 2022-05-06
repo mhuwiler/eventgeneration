@@ -11,7 +11,7 @@ SAMPLE='BtoDstarDsIncl'
 PRODNAME = SAMPLE+'_testother'+'_'+st
 NUMEVENTS=100000
 NUMJOBS=10000
-STAGEGEN=True
+STAGEGEN=False
 FRAGMENT = 'Generation-'+SAMPLE+'_cfg.py' #'BPH-RunIIFall18GS-BtoDstarTauNuSigB0bar_cfg.py'
 #config.section_('General')
 config.General.requestName = PRODNAME
