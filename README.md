@@ -7,8 +7,8 @@ This is a framework developed for MC generation in CMSSW 10.2 releases.
 Install the latest 10.2 CMSSW release: 
 
 	export SCRAM_ARCH=slc7_amd64_gcc700
-	cmsrel CMSSW_10_2_27
-	cd CMSSW_10_2_27/src
+	cmsrel CMSSW_10_6_30_patch1
+	cd CMSSW_10_6_30_patch1/src
 	cmsenv
 	git cms-init
 
