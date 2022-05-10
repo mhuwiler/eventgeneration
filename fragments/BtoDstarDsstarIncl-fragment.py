@@ -104,12 +104,37 @@ decayfilter = cms.EDFilter(
 )
 
 triggerfilter = cms.EDFilter("MCSingleParticleFilter",
-
     ParticleID = cms.untracked.vint32(13, -13),
-    MinPt = cms.untracked.vdouble(6., 6.),
-    MinEta = cms.untracked.vdouble(-1.5, -1.5), # put 1.5
-    MaxEta = cms.untracked.vdouble(1.5, 1.5),  
+    MinPt = cms.untracked.vdouble(6.5, 6.5),
+    MinEta = cms.untracked.vdouble(-1.6, -1.6), # put 1.5
+    MaxEta = cms.untracked.vdouble(1.6, 1.6),  
     Status = cms.untracked.vint32(1, 1)
+)
+
+D0daughterfilter = cms.EDFilter("PythiaFilterMultiAncestor", 
+    ParticleID      = cms.untracked.int32(421), #413 421 # The D0bar 
+    MotherIDs       = cms.untracked.vint32([511]), 
+    DaughterIDs     = cms.untracked.vint32([-321, 211]), # K+ pi-
+    MinPt           = cms.untracked.double(0.5),
+    MinEta          = cms.untracked.double(-3.),
+    MaxEta          = cms.untracked.double( 3.),
+    DaughterMinPts  = cms.untracked.vdouble([0.5, 0.5]), 
+    DaughterMaxPts  = cms.untracked.vdouble([ 1.e6,  1.e6]),    
+    DaughterMinEtas = cms.untracked.vdouble([-2.6, -2.6]),
+    DaughterMaxEtas = cms.untracked.vdouble([ 2.6, 2.6]),
+)
+
+Dstardaughterfilter = cms.EDFilter("PythiaFilterMultiAncestor", 
+    ParticleID      = cms.untracked.int32(413), # Dstar 
+    MotherIDs       = cms.untracked.vint32([511]), 
+    DaughterIDs     = cms.untracked.vint32([421, 211]), # D0bar pi+  
+    MinPt           = cms.untracked.double(0.5),
+    MinEta          = cms.untracked.double(-3.),
+    MaxEta          = cms.untracked.double( 3.),
+    DaughterMinPts  = cms.untracked.vdouble([0.5, 0.3]), 
+    DaughterMaxPts  = cms.untracked.vdouble([ 1.e6,  1.e6]),    
+    DaughterMinEtas = cms.untracked.vdouble([-2.6, -2.6]),
+    DaughterMaxEtas = cms.untracked.vdouble([ 2.6, 2.6]),
 )
 
 triggerMuFilter = cms.EDFilter("PythiaProbeFilter",
@@ -125,4 +150,4 @@ triggerMuFilter = cms.EDFilter("PythiaProbeFilter",
 )
     
 
-ProductionFilterSequence = cms.Sequence(generator*decayfilter*triggerfilter)
+ProductionFilterSequence = cms.Sequence(generator*decayfilter*triggerfilter*D0daughterfilter*Dstardaughterfilter)
