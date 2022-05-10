@@ -104,11 +104,10 @@ decayfilter = cms.EDFilter(
 )
 
 triggerfilter = cms.EDFilter("MCSingleParticleFilter",
-
     ParticleID = cms.untracked.vint32(13, -13),
-    MinPt = cms.untracked.vdouble(6., 6.),
-    MinEta = cms.untracked.vdouble(-1.5, -1.5), # put 1.5
-    MaxEta = cms.untracked.vdouble(1.5, 1.5),  
+    MinPt = cms.untracked.vdouble(6.5, 6.5),
+    MinEta = cms.untracked.vdouble(-1.6, -1.6), # put 1.5
+    MaxEta = cms.untracked.vdouble(1.6, 1.6),  
     Status = cms.untracked.vint32(1, 1)
 )
 
