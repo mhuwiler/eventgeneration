@@ -136,18 +136,6 @@ Dstardaughterfilter = cms.EDFilter("PythiaFilterMultiAncestor",
     DaughterMinEtas = cms.untracked.vdouble([-2.6, -2.6]),
     DaughterMaxEtas = cms.untracked.vdouble([ 2.6, 2.6]),
 )
-
-triggerMuFilter = cms.EDFilter("PythiaProbeFilter",
-    ParticleID = cms.untracked.int32(-13),
-    GandMomID = cms.untracked.int32(511), 
-    MomID = cms.untracked.int32(-431), 
-    NumberOfSisters = cms.untracked.int32(2), 
-    MinPt = cms.untracked.double(6.),
-    MinEta = cms.untracked.double(-1.5), # put 1.5
-    MaxEta = cms.untracked.double(1.5),  
-    Status = cms.untracked.int32(1), 
-    ChargeConjugation = cms.untracked.bool(True)
-)
     
 
 ProductionFilterSequence = cms.Sequence(generator*decayfilter*triggerfilter*D0daughterfilter*Dstardaughterfilter)
