@@ -460,7 +460,7 @@ def convertGENSIM(infiles,outfilename,Nmax=-1):
 
             tree.Fill()
       
-  eff = float(count)/float(nevents)
+  eff = 0 if nevents ==0 else float(count)/float(nevents)
   print "Genmatched efficiency: {} ({}/{})".format(eff, count, nevents)
   print ">>>   processed %4s events in %s"%(nevents,formatTime(time.time()-start_proc))
   print "Number of events with more than one muon: {}".format(moreThanOneMuon)
