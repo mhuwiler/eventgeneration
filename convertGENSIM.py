@@ -12,7 +12,7 @@ import ROOT; ROOT.PyConfig.IgnoreCommandLineOptions = True
 from ROOT import TFile, TH1F, TTree, gStyle, TH2F, TList, TObject, TObjArray
 from DataFormats.FWLite import Events, Handle
 import numpy as num
-from utils import *
+#from utils import *
 from array import array
 from math import sqrt
 
