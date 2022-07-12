@@ -7,7 +7,7 @@
 #SBATCH --partition=standard
 
 # run multiple times: 
-
+# for i in {1..100}; do sbatch submitlocalprod.sh 100000 ; done;
 
 # now start our executable
 RANDOMSTRING=$(echo $RANDOM | md5sum | head -c 20; echo;)
@@ -28,8 +28,6 @@ cmsRun Generation-BtoDstarTauNuSig_cfg.py numEvents=${1} outfilename=${FOLDER}${
 #. production.sh config=${1} nevents=${2} genonly=1 2>&1 | tee $LOGFILE
 sleep 2
 
-ls -lhrt
-ls -lhrt ${FOLDER}
 
 python convertGENSIM.py ${FOLDER}${FOLDER} -o ${FOLDER}CONVERTEDGEN_${RANDOMSTRING}.root 2>&1 >> $LOGFILE
 
