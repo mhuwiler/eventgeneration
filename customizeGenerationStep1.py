@@ -28,7 +28,7 @@ from FWCore.ParameterSet.VarParsing import VarParsing
 
 options = VarParsing ('analysis')
 
-options.register('outfilename', default="GENSIM.root", mult=VarParsing.multiplicity.singleton, mytype=VarParsing.varType.string)
+options.register('outfilename', default="MINIAOD.root", mult=VarParsing.multiplicity.singleton, mytype=VarParsing.varType.string)
 options.register('numEvents', default={}, mult=VarParsing.multiplicity.singleton, mytype=VarParsing.varType.int)
 
 
@@ -45,7 +45,7 @@ process.maxEvents = cms.untracked.PSet(
 
 	config = re.sub(stringtoreplace, replacementstring, config)
 
-	config = config.replace("fileName = cms.untracked.string('file:GENSIM.root'),", "fileName = cms.untracked.string('file:'+options.outfilename),")
+	config = config.replace("fileName = cms.untracked.string('file:MINIAOD.root'),", "fileName = cms.untracked.string('file:'+options.outfilename),")
 
 	if (options.genonly): 
 		config = config.replace("process.simulation_step = cms.Path(process.psim)", "")
