@@ -69,37 +69,45 @@ sleep 2
 
 if [ "$GENONLY" = true ]; then
 	echo "Doing GEN step and converting only"
-	python convertGENSIM.py MINIAOD.root -o CONVRTEDGEN.root &> conversion.log
-	exit 0
+	#pip install --user numpy array #python -m pip install --user os sys glob copy math time numpy utils array
+	#python convertGENSIM.py MINIAOD.root -o CONVERTEDGEN.root &> conversion.log
+	cmsRun stepdummy.py input=MINIAOD.root output=CONVERTEDGEN.root &> conversion.log
+	cmsRun -e -j FrameworkJobReport.xml -p stepverydummy.py
+	sleep 2
+
+else
+
+	mv MINIAOD.root GEN.root #Hack to have only MINIAOD.root staged to output 	
+
+	cmsRun -j ${JOB_NAME}_simstep.log -p simstep.py
+	sleep 2	
+
+	echo "================= PB: CMSRUN starting Step 2 ====================" >> job.log	
+
+	cmsRun -j ${JOB_NAME}_step2.log -p step2.py
+	sleep 2	
+
+	#cmsRun -j ${JOB_NAME}_hltstep.log -p hltstep.py
+	#sleep 2
+	env -i HOME="$HOME" LC_CTYPE="${LC_ALL:-${LC_CTYPE:-$LANG}}" USER="$USER" ./processhltstep.sh 	
+
+	echo "================= PB: CMSRUN starting Step 2 ====================" >> job.log	
+
+	cmsRun -j ${JOB_NAME}_step3.log -p step3.py
+	sleep 2	
+
+	echo "================= PB: CMSRUN starting MiniAODs  ====================" >> job.log	
+
+	#cmsRun -j ${JOB_NAME}_mini0.log -p miniaod_0.py
+	#cmsRun -j ${JOB_NAME}_mini1.log -p miniaod_1.py
+	#cmsRun -j ${JOB_NAME}_mini1.log -p miniaod_2.py
+	cmsRun -e -j FrameworkJobReport.xml -p step4.py	
+
+	echo "================= PB: End ====================" >> job.log
+
 fi
 
-mv MINIAOD.root GEN.root #Hack to have only MINIAOD.root staged to output 
-
-cmsRun -j ${JOB_NAME}_simstep.log -p simstep.py
-sleep 2
-
-echo "================= PB: CMSRUN starting Step 2 ====================" >> job.log
-
-cmsRun -j ${JOB_NAME}_step2.log -p step2.py
-sleep 2
-
-#cmsRun -j ${JOB_NAME}_hltstep.log -p hltstep.py
-#sleep 2
-env -i HOME="$HOME" LC_CTYPE="${LC_ALL:-${LC_CTYPE:-$LANG}}" USER="$USER" ./processhltstep.sh 
-
-echo "================= PB: CMSRUN starting Step 2 ====================" >> job.log
-
-cmsRun -j ${JOB_NAME}_step3.log -p step3.py
-sleep 2
-
-echo "================= PB: CMSRUN starting MiniAODs  ====================" >> job.log
-
-#cmsRun -j ${JOB_NAME}_mini0.log -p miniaod_0.py
-#cmsRun -j ${JOB_NAME}_mini1.log -p miniaod_1.py
-#cmsRun -j ${JOB_NAME}_mini1.log -p miniaod_2.py
-cmsRun -e -j FrameworkJobReport.xml -p step4.py
-
-echo "================= PB: End ====================" >> job.log
+ls -lhrt
 
 echo $CMSSW_BASE
 

@@ -10,7 +10,7 @@ st = datetime.datetime.fromtimestamp(ts).strftime('%Y%m%d_%H%M%S')
 SAMPLE='BtoDstarTauNuSig'
 PRODNAME = SAMPLE+'_genonly'+'_'+st
 NUMEVENTS=100000
-NUMJOBS=10
+NUMJOBS=10000
 FRAGMENT = 'Generation-'+SAMPLE+'_cfg.py' #'BPH-RunIIFall18GS-BtoDstarTauNuSigB0bar_cfg.py'
 #config.section_('General')
 config.General.requestName = PRODNAME
@@ -23,8 +23,8 @@ mempecore = 2500 #3000 #2200
 #config.section_('JobType')
 config.JobType.pluginName = 'PrivateMC'
 config.JobType.psetName = FRAGMENT
-config.JobType.inputFiles = [FRAGMENT, 'convertGENSIM.py']
-config.JobType.outputFiles = ['gensim.log', 'CONVERTEDGEN.py', 'conversion.log']
+config.JobType.inputFiles = [FRAGMENT, 'convertGENSIM.py', 'stepdummy.py', 'stepverydummy.py']
+config.JobType.outputFiles = ['gensim.log', 'CONVERTEDGEN.root', 'conversion.log']
 
 #print config.JobType.outputFiles
 config.JobType.scriptExe = 'production.sh'
