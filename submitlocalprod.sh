@@ -16,11 +16,12 @@ PRODNAME=GENEVENTS_$RANDOMSTRING
 FOLDER=/scratch/mhuwiler/Analysis/production/${RANDOMSTRING}/
 LOGFILE=${FOLDER}/log${PRODNAME}.log
 FILENAME=${PRODNAME}.root
-DESTINATION=/work/mhuwiler/software/Analysis/production/CMSSW_10_6_30_patch1/src/eventgeneration/localprod/
+DESTINATION=/work/mhuwiler/software/Analysis/production/CMSSW_10_6_30_patch1/src/eventgeneration/localprod/${2}/
 
 echo Starting job
 
 mkdir -p $FOLDER
+mkdir -p $DESTINATION
 
 STARTTIME=$(date +%s.%N)
 #cmsRun config_MCfull.py 2>&1 | tee runtest.log
