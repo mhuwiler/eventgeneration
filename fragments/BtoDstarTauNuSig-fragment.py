@@ -128,8 +128,8 @@ decayfilter = cms.EDFilter(
     ChargeConjugation  = cms.untracked.bool(True),
     DaughterIDs     = cms.untracked.vint32(-413, -15, 16), #Dstar tau and nu
     MinPt           = cms.untracked.vdouble(0.5, 0.5, 0.0), 
-    MinEta          = cms.untracked.vdouble(-2.8, -2.8, -2.8), 
-    MaxEta          = cms.untracked.vdouble(2.8, 2.8, 2.8) 
+    MinEta          = cms.untracked.vdouble(-2.8, -2.8, -1.6e308), 
+    MaxEta          = cms.untracked.vdouble(2.8, 2.8, 1.6e308) 
 )
 
 triggerfilter = cms.EDFilter("MCSingleParticleFilter",
