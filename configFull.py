@@ -7,11 +7,11 @@ import datetime, time
 ts = time.time()
 st = datetime.datetime.fromtimestamp(ts).strftime('%Y%m%d_%H%M%S')
 
-SAMPLE='BtoDstar3piNonres'
+SAMPLE='BtoDstarTauNuSig'
 PRODNAME = SAMPLE+'_firstprod'+'_'+st
 NUMEVENTS=100000
 NUMJOBS=10000
-STAGEGEN=False
+STAGEGEN=True
 FRAGMENT = 'Generation-'+SAMPLE+'_cfg.py' #'BPH-RunIIFall18GS-BtoDstarTauNuSigB0bar_cfg.py'
 #config.section_('General')
 config.General.requestName = PRODNAME
