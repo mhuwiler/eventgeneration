@@ -147,4 +147,4 @@ Dstardaughterfilter = cms.EDFilter("PythiaFilterMultiAncestor",
 )
     
 
-ProductionFilterSequence = cms.Sequence(generator*decayfilter*triggerfilter*D0daughterfilter*Dstardaughterfilter)
+ProductionFilterSequence = cms.Sequence(generator*decayfilter*D0daughterfilter*Dstardaughterfilter)
