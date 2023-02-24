@@ -17,6 +17,28 @@ NCORES=4
 FRAGPATH=fragments/
 
 
+# Parsing options
+CONFIGFILE="" #"BPH-RunIIFall18GS-BtoDstarTauNuSigB0_cfg.py"
+
+while [ "$1" != "" ]; do # Looping over all arguments, see shift
+	if [[ $1 =~ "config=" ]]; then # If the argument contains 'config='
+		IFS='=' tokens=( $1 ) # Separate the string according to '=' 
+		if [[ ${#tokens[@]} -ne 2 ]]; then # If the array does not contain 2 elements 
+			echo "ERROR: please specify the config file as follows 'config=CONFIGFILENAME'"
+			#exit 1
+		fi
+		CONFIGFILE="${tokens[1]}" # Setting CONFIGFILE as the second element of the array
+	elif [[ $1 == "--genonly" ]]; then # If the argument contains 'config='
+		GENONLY=true # Hack, here we ignore the second argument. As long as option genonly is provided we do gen only
+	else 
+		echo "WARNING: Unknown argument: $1"
+	fi
+
+	shift # Shifting down all command line arguments by 1 entry
+
+done
+
+
 echo $DORUN
 mkdir -p $CMSSW_BASE/src/Configuration/GenProduction/python/
 cp $FRAGPATH/* $CMSSW_BASE/src/Configuration/GenProduction/python/
@@ -26,8 +48,11 @@ scram build -j4 #eval $(scram runtime -sh)
 cd $CURRDIR
 . ./cleanup.sh
 
-for item in "$FRAGPATH"/*
-do
+
+ExtractFragment()
+{
+	item=${1}
+	echo $GENONLY
 	FRAGMENT=$(basename -- $item)
 	SUBSTRING=$(echo $FRAGMENT| cut -d'-' -f 1)
 	CONFIGFILE=Generation-${SUBSTRING}_cfg.py
@@ -48,7 +73,16 @@ do
 	fi
 
 	
-done
+}
+
+if [ "$CONFIGFILE" != "" ]; then
+	ExtractFragment "$FRAGPATH/${CONFIGFILE}-fragment.py"
+else
+	for item in "$FRAGPATH"/*
+	do
+		ExtractFragment $item
+	done
+fi
 
 
 if [ "$GENONLY" != true ]; then 
