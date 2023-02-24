@@ -27,7 +27,8 @@ while [ "$1" != "" ]; do # Looping over all arguments, see shift
 			echo "ERROR: please specify the config file as follows 'config=CONFIGFILENAME'"
 			#exit 1
 		fi
-		CONFIGFILE="${tokens[1]}" # Setting CONFIGFILE as the second element of the array
+		CONFIGS="${tokens[1]}" # Setting CONFIGFILE as the second element of the array
+		IFS="," CONFIGFILE=( $CONFIGS )
 	elif [[ $1 == "--genonly" ]]; then # If the argument contains 'config='
 		GENONLY=true # Hack, here we ignore the second argument. As long as option genonly is provided we do gen only
 	else 
@@ -76,7 +77,10 @@ ExtractFragment()
 }
 
 if [ "$CONFIGFILE" != "" ]; then
-	ExtractFragment "$FRAGPATH/${CONFIGFILE}-fragment.py"
+	for item in ${CONFIGFILE[@]}
+	do
+		ExtractFragment "$FRAGPATH/${item}-fragment.py"
+	done
 else
 	for item in "$FRAGPATH"/*
 	do
