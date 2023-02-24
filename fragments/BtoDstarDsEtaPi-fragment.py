@@ -57,7 +57,7 @@ Alias      MyDs-    D_s-
 ChargeConj MyDs-    MyDs+
 #
 Decay MyB0
-1.000   MyDStar-  MyDs+     PHOTOS PHSP; #PHOTOS   PHSP
+1.000   MyDStar-  MyDs+     SVS; #PHOTOS   PHSP
 Enddecay
 CDecay MyAnti-B0
 #

@@ -53,7 +53,7 @@ Alias      MyAntiD0    anti-D0
 ChargeConj MyAntiD0    MyD0
 #
 Decay MyB0
-1.000   MyDStar-  D_s+     PHOTOS PHSP; #PHOTOS   PHSP
+1.000   MyDStar-  D_s+     SVS; #PHOTOS   PHSP
 Enddecay
 CDecay MyAnti-B0
 #
@@ -63,7 +63,7 @@ Enddecay
 CDecay MyDStar-
 #
 Decay MyD0
-1.000      K-  pi+                PHSP;
+1.000      K-  pi+                PHSP; #D_DALITZ
 Enddecay
 CDecay MyAntiD0
 #

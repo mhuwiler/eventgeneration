@@ -53,7 +53,7 @@ Alias      MyAntiD0    anti-D0
 ChargeConj MyAntiD0    MyD0
 #
 Decay MyB0
-1.000   MyDStar-  D_s*+     PHOTOS PHSP; #PHOTOS   PHSP
+1.000   MyDStar-  D_s*+     SVV_HELAMP 0.4904 0.0 0.7204 0.0 0.4904 0.0; #PHOTOS   PHSP
 Enddecay
 CDecay MyAnti-B0
 #
