@@ -56,8 +56,12 @@ Alias      MyTau-      tau-
 Alias      MyTau+      tau+
 ChargeConj MyTau+      MyTau-
 #
+Alias      Mya_1+      a_1+
+Alias      Mya_1-      a_1-
+ChargeConj Mya_1+      Mya_1-
+#
 Decay MyB0
-1.000   MyDStar-  a_1+     SVV_HELAMP 0.200 0.0 0.866 0.0 0.458 0.0; #PHOTOS ISGW2; #PHOTOS   PHSP
+1.000   MyDStar-  Mya_1+     SVV_HELAMP 0.336 0.0 0.88 0.0 0.336 0.0; #<-LHCb Belle:SVV_HELAMP 0.458 0.0 0.866 0.0 0.458 0.0 CMS:SVV_HELAMP 0.200 0.0 0.866 0.0 0.458 0.0 PHOTOS ISGW2; #PHOTOS   PHSP
 Enddecay
 CDecay MyAnti-B0
 #
@@ -70,6 +74,11 @@ Decay MyD0
 1.000      K-  pi+                PHSP;
 Enddecay
 CDecay MyAntiD0
+#
+Decay Mya_1+
+  1.000        rho0      pi+                    VVS_PWAVE 1.0 0.0 0.0 0.0 0.0 0.0;
+Enddecay
+CDecay Mya_1-
 #
 End
 """
