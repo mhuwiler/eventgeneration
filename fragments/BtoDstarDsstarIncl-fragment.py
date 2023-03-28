@@ -52,8 +52,12 @@ Alias      MyD0        D0
 Alias      MyAntiD0    anti-D0
 ChargeConj MyAntiD0    MyD0
 #
+Alias      MyD_s*+     D_s*+
+Alias      MyD_s*-     D_s*-
+ChargeConj MyD_s*+     MyD_s*-
+#
 Decay MyB0
-1.000   MyDStar-  D_s*+     SVV_HELAMP 0.4904 0.0 0.7204 0.0 0.4904 0.0; #PHOTOS   PHSP
+1.000   MyDStar-  MyD_s*+     SVV_HELAMP 0.4904 0.0 0.7204 0.0 0.4904 0.0; #PHOTOS   PHSP
 Enddecay
 CDecay MyAnti-B0
 #
@@ -66,6 +70,12 @@ Decay MyD0
 1.000      K-  pi+                PHSP;
 Enddecay
 CDecay MyAntiD0
+#
+Decay MyD_s*+
+0.942000000   D_s+  gamma                                  VSP_PWAVE;
+0.058000000   D_s+  pi0                                    VSS;
+Enddecay
+CDecay MyD_s*-
 #
 End
 """
