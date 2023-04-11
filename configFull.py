@@ -25,6 +25,7 @@ mempecore = 2500 #3000 #2200
 config.JobType.pluginName = 'PrivateMC'
 config.JobType.psetName = FRAGMENT
 config.JobType.inputFiles = [FRAGMENT, 'processhltstep.sh', 'simstep.py', 'hltstep.py', 'step2.py', 'step3.py', 'step4.py']
+#config.JobType.inputFiles += ['DECAY_BELLE2_ADAPTED.DEC']
 config.JobType.outputFiles = ['gensim.log', 'MINIAOD.root']
 if STAGEGEN: 
 	config.JobType.outputFiles.append('GEN.root')
