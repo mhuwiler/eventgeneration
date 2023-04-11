@@ -436,7 +436,7 @@ decayfilter = cms.EDFilter(
     "PythiaDauVFilter",
     verbose         = cms.untracked.int32(1),
     NumberDaughters = cms.untracked.int32(2),
-    ParticleID      = cms.untracked.int32(511),  
+    ParticleID      = cms.untracked.int32(531),  
     ChargeConjugation  = cms.untracked.bool(True),
     DaughterIDs     = cms.untracked.vint32(-413, 431), ## D0 and pi+
     MinPt           = cms.untracked.vdouble(0.5, 0.5), ## cuts based on data
