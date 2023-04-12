@@ -60,6 +60,12 @@ echo "================= PB: Input Paramateres ==================================
 #echo $JOB_NAME
 #echo $NEVENTS
 #echo $NCORES
+echo $(pwd -P)
+
+cp DECAY_BELLE2_ADAPTED.DEC $CMSSW_BASE/src
+cp evt.pdl $CMSSW_BASE/src
+sleep 2
+
 
 echo "================= PB: CMSRUN starting Step 1 ====================" >> job.log
 
