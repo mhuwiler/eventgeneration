@@ -432,18 +432,6 @@ End
 # gen, sim, digi-reco 
 
 ###### Filters ##########
-decayfilter = cms.EDFilter(
-    "PythiaDauVFilter",
-    verbose         = cms.untracked.int32(1),
-    NumberDaughters = cms.untracked.int32(2),
-    ParticleID      = cms.untracked.int32(531),  
-    ChargeConjugation  = cms.untracked.bool(True),
-    DaughterIDs     = cms.untracked.vint32(-413, 431), ## D0 and pi+
-    MinPt           = cms.untracked.vdouble(0.5, 0.5), ## cuts based on data
-    MinEta          = cms.untracked.vdouble(-2.8, -2.8), ## cuts based on data
-    MaxEta          = cms.untracked.vdouble(2.8, 2.8) ## cuts based on data
-)
-
 triggerfilter = cms.EDFilter("MCSingleParticleFilter",
     ParticleID = cms.untracked.vint32(13, -13),
     MinPt = cms.untracked.vdouble(6.5, 6.5),
@@ -454,7 +442,7 @@ triggerfilter = cms.EDFilter("MCSingleParticleFilter",
 
 D0daughterfilter = cms.EDFilter("PythiaFilterMultiAncestor", 
     ParticleID      = cms.untracked.int32(421), #413 421 # The D0bar 
-    MotherIDs       = cms.untracked.vint32([511]), 
+    MotherIDs       = cms.untracked.vint32([531]), 
     DaughterIDs     = cms.untracked.vint32([-321, 211]), # K+ pi-
     MinPt           = cms.untracked.double(0.5),
     MinEta          = cms.untracked.double(-3.),
@@ -467,7 +455,7 @@ D0daughterfilter = cms.EDFilter("PythiaFilterMultiAncestor",
 
 Dstardaughterfilter = cms.EDFilter("PythiaFilterMultiAncestor", 
     ParticleID      = cms.untracked.int32(413), # Dstar 
-    MotherIDs       = cms.untracked.vint32([511]), 
+    MotherIDs       = cms.untracked.vint32([531]), 
     DaughterIDs     = cms.untracked.vint32([421, 211]), # D0bar pi+  
     MinPt           = cms.untracked.double(0.5),
     MinEta          = cms.untracked.double(-3.),
@@ -479,4 +467,4 @@ Dstardaughterfilter = cms.EDFilter("PythiaFilterMultiAncestor",
 )
     
 
-ProductionFilterSequence = cms.Sequence(generator*decayfilter*triggerfilter*D0daughterfilter*Dstardaughterfilter)
+ProductionFilterSequence = cms.Sequence(generator*triggerfilter*D0daughterfilter*Dstardaughterfilter)
