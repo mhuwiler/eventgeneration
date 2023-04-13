@@ -310,9 +310,9 @@ yesPhotos
 Decay Upsilon(4S)
 0.515122645   B+  B-                                       VSS;
 0.483122645   B0  anti-B0                                  VSS_BMIX dm;
-0.000015583   e+  e-                                       PHOTOS VLL;
-0.000015766   mu+  mu-                                     PHOTOS VLL;
-0.000015766   tau+  tau-                                   PHOTOS VLL;
+0.000015583   e+  e-                                       VLL;
+0.000015766   mu+  mu-                                     VLL;
+0.000015766   tau+  tau-                                   VLL;
 0.000084099   Upsilon(2S)  pi+  pi-                        VVPIPI;
 0.000044342   Upsilon(2S)  pi0  pi0                        VVPIPI;
 0.000080123   Upsilon  pi+  pi-                            VVPIPI;
@@ -358,64 +358,64 @@ Decay B0
 #
 # Updated to PDG 2017: using the Isospin average between B+ and B0.
 #
-0.051100000   D*-  e+  nu_e                                PHOTOS HQET2 1.207 0.920 1.406 0.853; #BGL 0.02596 -0.06049 0.01311 0.01713 0.00753 -0.09346; #FF values taken from [arxiv:2008.09341]
-0.021400000   D-  e+  nu_e                                 PHOTOS HQET2 1.185 1.081; #BGL 0.0126 -0.094 0.34 -0.1 0.0115 -0.057 0.12 0.4;    #[Belle measurement: 1510.03657]
-0.007040000   D_1-  e+  nu_e                               PHOTOS ISGW2; #LLSW 0.71 -1.6 -0.5 2.9;
-0.003620000   D_0*-  e+  nu_e                              PHOTOS ISGW2; #LLSW 0.68 -0.2 0.3;
-0.004010000   D'_1-  e+  nu_e                              PHOTOS ISGW2; #LLSW 0.68 -0.2 0.3;
-0.003470000   D_2*-  e+  nu_e                              PHOTOS ISGW2; #LLSW 0.71 -1.6 -0.5 2.9;
+0.051100000   D*-  e+  nu_e                                BGL 0.02596 -0.06049 0.01311 0.01713 0.00753 -0.09346; #FF values taken from [arxiv:2008.09341]
+0.021400000   D-  e+  nu_e                                 BGL 0.0126 -0.094 0.34 -0.1 0.0115 -0.057 0.12 0.4;    #[Belle measurement: 1510.03657]
+0.007040000   D_1-  e+  nu_e                               LLSW 0.71 -1.6 -0.5 2.9;
+0.003620000   D_0*-  e+  nu_e                              LLSW 0.68 -0.2 0.3;
+0.004010000   D'_1-  e+  nu_e                              LLSW 0.68 -0.2 0.3;
+0.003470000   D_2*-  e+  nu_e                              LLSW 0.71 -1.6 -0.5 2.9;
 # The measured modes are already saturated by B->X_clnu; X_c->D(*)pi.
 # The values below give a rough estimate of max. allowed BF taking into uncertainties.
-0.000920000   anti-D*0  pi-  e+  nu_e                      PHOTOS GOITY_ROBERTS;
-0.000460000   D*-  pi0  e+  nu_e                           PHOTOS GOITY_ROBERTS;
-0.000920000   anti-D0  pi-  e+  nu_e                       PHOTOS GOITY_ROBERTS;
-0.000460000   D-  pi0  e+  nu_e                            PHOTOS GOITY_ROBERTS;
+0.000920000   anti-D*0  pi-  e+  nu_e                      GOITY_ROBERTS;
+0.000460000   D*-  pi0  e+  nu_e                           GOITY_ROBERTS;
+0.000920000   anti-D0  pi-  e+  nu_e                       GOITY_ROBERTS;
+0.000460000   D-  pi0  e+  nu_e                            GOITY_ROBERTS;
 # The B->Dpipilnu is the measured rate not covered by B->D_1lnu; D_1->Dpipi; modes with pi0 are inferred assuming Isospin symmetry.
-0.000210000   D-  pi+  pi-  e+  nu_e                       PHOTOS PHSP;
-0.000140000   anti-D0  pi-  pi0  e+  nu_e                  PHOTOS PHSP;
-0.000140000   D-  pi0  pi0  e+  nu_e                       PHOTOS PHSP;
+0.000210000   D-  pi+  pi-  e+  nu_e                       PHSP;
+0.000140000   anti-D0  pi-  pi0  e+  nu_e                  PHSP;
+0.000140000   D-  pi0  pi0  e+  nu_e                       PHSP;
 # B->D*pipilnu modes with pi0 are inferred assuming Isospin symmetry.
-0.001050000   D*-  pi+  pi-  e+  nu_e                      PHOTOS PHSP;
-0.000700000   anti-D*0  pi-  pi0  e+  nu_e                 PHOTOS PHSP;
-0.000700000   D*-  pi0  pi0  e+  nu_e                      PHOTOS PHSP;
+0.001050000   D*-  pi+  pi-  e+  nu_e                      PHSP;
+0.000700000   anti-D*0  pi-  pi0  e+  nu_e                 PHSP;
+0.000700000   D*-  pi0  pi0  e+  nu_e                      PHSP;
 # Fill the gap between inclusive B->X_clnu and sum of exclusive with hypothetical decay (unmeasured).
-0.002170000   D-  eta  e+  nu_e                            PHOTOS PHSP;
-0.002170000   D*-  eta  e+  nu_e                           PHOTOS PHSP;
+0.002170000   D-  eta  e+  nu_e                            PHSP;
+0.002170000   D*-  eta  e+  nu_e                           PHSP;
 
-0.051100000   D*-  mu+  nu_mu                              PHOTOS HQET2 1.207 0.920 1.406 0.853; #BGL 0.02596 -0.06049 0.01311 0.01713 0.00753 -0.09346; #FF values taken from [arxiv:2008.09341]
-0.021400000   D-  mu+  nu_mu                               PHOTOS HQET2 1.185 1.081; #BGL 0.0126 -0.094 0.34 -0.1 0.0115 -0.057 0.12 0.4;    #[Belle measurement: 1510.03657]
-0.007040000   D_1-  mu+  nu_mu                             PHOTOS ISGW2; #LLSW 0.71 -1.6 -0.5 2.9;
-0.003620000   D_0*-  mu+  nu_mu                            PHOTOS ISGW2; #LLSW 0.68 -0.2 0.3;
-0.004010000   D'_1-  mu+  nu_mu                            PHOTOS ISGW2; #LLSW 0.68 -0.2 0.3;
-0.003470000   D_2*-  mu+  nu_mu                            PHOTOS ISGW2; #LLSW 0.71 -1.6 -0.5 2.9;
+0.051100000   D*-  mu+  nu_mu                              BGL 0.02596 -0.06049 0.01311 0.01713 0.00753 -0.09346; #FF values taken from [arxiv:2008.09341]
+0.021400000   D-  mu+  nu_mu                               BGL 0.0126 -0.094 0.34 -0.1 0.0115 -0.057 0.12 0.4;    #[Belle measurement: 1510.03657]
+0.007040000   D_1-  mu+  nu_mu                             LLSW 0.71 -1.6 -0.5 2.9;
+0.003620000   D_0*-  mu+  nu_mu                            LLSW 0.68 -0.2 0.3;
+0.004010000   D'_1-  mu+  nu_mu                            LLSW 0.68 -0.2 0.3;
+0.003470000   D_2*-  mu+  nu_mu                            LLSW 0.71 -1.6 -0.5 2.9;
 # The measured modes are already saturated by B->X_clnu; X_c->D(*)pi.
 # The values below give a rough estimate of max. allowed BF taking into uncertainties.
-0.000920000   anti-D*0  pi-  mu+  nu_mu                    PHOTOS GOITY_ROBERTS;
-0.000460000   D*-  pi0  mu+  nu_mu                         PHOTOS GOITY_ROBERTS;
-0.000920000   anti-D0  pi-  mu+  nu_mu                     PHOTOS GOITY_ROBERTS;
-0.000460000   D-  pi0  mu+  nu_mu                          PHOTOS GOITY_ROBERTS;
+0.000920000   anti-D*0  pi-  mu+  nu_mu                    GOITY_ROBERTS;
+0.000460000   D*-  pi0  mu+  nu_mu                         GOITY_ROBERTS;
+0.000920000   anti-D0  pi-  mu+  nu_mu                     GOITY_ROBERTS;
+0.000460000   D-  pi0  mu+  nu_mu                          GOITY_ROBERTS;
 # The B->Dpipilnu is the measured rate not covered by B->D_1lnu; D_1->Dpipi; modes with pi0 are inferred assuming Isospin symmetry.
-0.000210000   D-  pi+  pi-  mu+  nu_mu                     PHOTOS PHSP;
-0.000140000   anti-D0  pi-  pi0  mu+  nu_mu                PHOTOS PHSP;
-0.000140000   D-  pi0  pi0  mu+  nu_mu                     PHOTOS PHSP;
+0.000210000   D-  pi+  pi-  mu+  nu_mu                     PHSP;
+0.000140000   anti-D0  pi-  pi0  mu+  nu_mu                PHSP;
+0.000140000   D-  pi0  pi0  mu+  nu_mu                     PHSP;
 # B->D*pipilnu ; modes with pi0 are infered asuming isospin symmetry
-0.001050000   D*-  pi+  pi-  mu+  nu_mu                    PHOTOS PHSP;
-0.000700000   anti-D*0  pi-  pi0  mu+  nu_mu               PHOTOS PHSP;
-0.000700000   D*-  pi0  pi0  mu+  nu_mu                    PHOTOS PHSP;
+0.001050000   D*-  pi+  pi-  mu+  nu_mu                    PHSP;
+0.000700000   anti-D*0  pi-  pi0  mu+  nu_mu               PHSP;
+0.000700000   D*-  pi0  pi0  mu+  nu_mu                    PHSP;
 # Fill the gap between inclusive B->X_clnu and sum of exclusive with hypothetical decay (unmeasured).
-0.002170000   D-  eta  mu+  nu_mu                          PHOTOS PHSP;
-0.002170000   D*-  eta  mu+  nu_mu                         PHOTOS PHSP;
+0.002170000   D-  eta  mu+  nu_mu                          PHSP;
+0.002170000   D*-  eta  mu+  nu_mu                         PHSP;
 
 # b -> c tau nu
 #
 # D(*)0 tau nu: FF values taken from HFLAV 2016 (1612.07233); BF based on the HFLAV theory average of R(D/D*) of 0.299 and 0.258 and our D/D* l nu BFs in the MC.
-0.013183800   D*-  tau+  nu_tau                            PHOTOS HQET2 0.912 1.205 1.15 1.404 0.854; #[BF update - PG 09/2020]
-0.006398600   D-  tau+  nu_tau                             PHOTOS HQET2 1.0541 1.128 1.0;             #[BF update - PG 09/2020]
+0.013183800   D*-  tau+  nu_tau                            HQET3 0.912 1.205 1.15 1.404 0.854; #[BF update - PG 09/2020]
+0.006398600   D-  tau+  nu_tau                             HQET3 1.0541 1.128 1.0;             #[BF update - PG 09/2020]
 
-0.001300000   D_1-  tau+  nu_tau                           PHOTOS ISGW2; #LLSW 0.71 -1.6 -0.5 2.9;
-0.001300000   D_0*-  tau+  nu_tau                          PHOTOS ISGW2; #LLSW 0.68 -0.2 0.3;
-0.002000000   D'_1-  tau+  nu_tau                          PHOTOS ISGW2; #LLSW 0.68 -0.2 0.3;
-0.002000000   D_2*-  tau+  nu_tau                          PHOTOS ISGW2; #LLSW 0.71 -1.6 -0.5 2.9;
+0.001300000   D_1-  tau+  nu_tau                           LLSW 0.71 -1.6 -0.5 2.9;
+0.001300000   D_0*-  tau+  nu_tau                          LLSW 0.68 -0.2 0.3;
+0.002000000   D'_1-  tau+  nu_tau                          LLSW 0.68 -0.2 0.3;
+0.002000000   D_2*-  tau+  nu_tau                          LLSW 0.71 -1.6 -0.5 2.9;
 
 # B -> cc= s
 #
@@ -802,30 +802,30 @@ Decay B0
 # b -> u l nu
 #
 # pi: FF values from HFLAV 2016.
-0.000145000   pi-  e+  nu_e                                PHOTOS  ISGW2; #BCL 0.419 -0.495 -0.43 0.22 0.510 -1.700 1.53 4.52;
-0.000145000   pi-  mu+  nu_mu                              PHOTOS  ISGW2; #BCL 0.419 -0.495 -0.43 0.22 0.510 -1.700 1.53 4.52;
+0.000145000   pi-  e+  nu_e                                BCL 0.419 -0.495 -0.43 0.22 0.510 -1.700 1.53 4.52;
+0.000145000   pi-  mu+  nu_mu                              BCL 0.419 -0.495 -0.43 0.22 0.510 -1.700 1.53 4.52;
 
 # rho, omega: FF values from a combined fit on LCSR prediction (1203.1359) and measurements from Belle (1306.2781) and BaBar (1005.3288).
 # fit results for BCL expansion coefficients from (2104.05739) #[BCL model update - KMA 06/2022]
-0.000294000   rho-  e+  nu_e                               PHOTOS  ISGW2; #BCL -0.86 1.43 0.26 0.38 0.16 0.29 0.72 0.37 0.33 -0.87 1.88;
-0.000294000   rho-  mu+  nu_mu                             PHOTOS  ISGW2; #BCL -0.86 1.43 0.26 0.38 0.16 0.29 0.72 0.37 0.33 -0.87 1.88;
+0.000294000   rho-  e+  nu_e                               BCL -0.86 1.43 0.26 0.38 0.16 0.29 0.72 0.37 0.33 -0.87 1.88;
+0.000294000   rho-  mu+  nu_mu                             BCL -0.86 1.43 0.26 0.38 0.16 0.29 0.72 0.37 0.33 -0.87 1.88;
 
-0.000000000   D(2S)-  e+  nu_e                             PHOTOS ISGW2;
-0.000000000   D(2S)-  mu+  nu_mu                           PHOTOS ISGW2;
-0.000000000   D*(2S)-  e+  nu_e                            PHOTOS ISGW2;
-0.000000000   D*(2S)-  mu+  nu_mu                          PHOTOS ISGW2;
-0.001701000   Xu-  e+  nu_e                                PHOTOS VUB 4.8 1.29 0.22 20 0.30 0.55 1.20 0.61 1.26 0.85 1.34 1.08 1.41 1.21 1.48 1.30 1.55 1.30 1.61 1.33 1.67 1.36 1.73 1.39 1.79 1.33 1.84 1.42 1.90 1.39 1.95 1.39 2.00 1.37 2.50 1.30  3.00 0.74 3.50 0.99 4.00 1.09 4.50 1.00; #[PDG2017]
-0.001701000   Xu-  mu+  nu_mu                              PHOTOS VUB 4.8 1.29 0.22 20 0.30 0.55 1.20 0.61 1.26 0.85 1.34 1.08 1.41 1.21 1.48 1.30 1.55 1.30 1.61 1.33 1.67 1.36 1.73 1.39 1.79 1.33 1.84 1.42 1.90 1.39 1.95 1.39 2.00 1.37 2.50 1.30 3.00 0.74 3.50 0.99 4.00 1.09 4.50 1.00; #[PDG2017]
+0.000000000   D(2S)-  e+  nu_e                             ISGW2;
+0.000000000   D(2S)-  mu+  nu_mu                           ISGW2;
+0.000000000   D*(2S)-  e+  nu_e                            ISGW2;
+0.000000000   D*(2S)-  mu+  nu_mu                          ISGW2;
+0.001701000   Xu-  e+  nu_e                                VUB 4.8 1.29 0.22 20 0.30 0.55 1.20 0.61 1.26 0.85 1.34 1.08 1.41 1.21 1.48 1.30 1.55 1.30 1.61 1.33 1.67 1.36 1.73 1.39 1.79 1.33 1.84 1.42 1.90 1.39 1.95 1.39 2.00 1.37 2.50 1.30  3.00 0.74 3.50 0.99 4.00 1.09 4.50 1.00; #[PDG2017]
+0.001701000   Xu-  mu+  nu_mu                              VUB 4.8 1.29 0.22 20 0.30 0.55 1.20 0.61 1.26 0.85 1.34 1.08 1.41 1.21 1.48 1.30 1.55 1.30 1.61 1.33 1.67 1.36 1.73 1.39 1.79 1.33 1.84 1.42 1.90 1.39 1.95 1.39 2.00 1.37 2.50 1.30 3.00 0.74 3.50 0.99 4.00 1.09 4.50 1.00; #[PDG2017]
 
-0.000094227   pi-  tau+  nu_tau                            PHOTOS  ISGW2; #BCL 0.419 -0.495 -0.43 0.22 0.510 -1.700 1.53 4.52; #Assuming R_pi  = 0.641 (arXiv:1509.06938). #[BF update - PG 09/2020] #[BCL model update - KMA 06/2022]
-0.000156755   rho-  tau+  nu_tau                           PHOTOS  ISGW2; #BCL -0.86 1.43 0.26 0.38 0.16 0.29 0.72 0.37 0.33 -0.87 1.88; #Assuming R_rho = 0.535 (priv. comm. M. Prim). #[BF update - PG 09/2020] #[BCL model update - KMA 06/2022]
-0.000090000   a_1-  tau+  nu_tau                           PHOTOS ISGW2;
-0.000008000   b_1-  tau+  nu_tau                           PHOTOS ISGW2;
-0.000008000   a_0-  tau+  nu_tau                           PHOTOS ISGW2;
-0.000008000   a_2-  tau+  nu_tau                           PHOTOS ISGW2;
-0.000000000   rho(2S)-  tau+  nu_tau                       PHOTOS ISGW2;
-0.000000000   D(2S)-  tau+  nu_tau                         PHOTOS ISGW2;
-0.000000000   D*(2S)-  tau+  nu_tau                        PHOTOS ISGW2;
+0.000094227   pi-  tau+  nu_tau                            BCL 0.419 -0.495 -0.43 0.22 0.510 -1.700 1.53 4.52; #Assuming R_pi  = 0.641 (arXiv:1509.06938). #[BF update - PG 09/2020] #[BCL model update - KMA 06/2022]
+0.000156755   rho-  tau+  nu_tau                           BCL -0.86 1.43 0.26 0.38 0.16 0.29 0.72 0.37 0.33 -0.87 1.88; #Assuming R_rho = 0.535 (priv. comm. M. Prim). #[BF update - PG 09/2020] #[BCL model update - KMA 06/2022]
+0.000090000   a_1-  tau+  nu_tau                           ISGW2;
+0.000008000   b_1-  tau+  nu_tau                           ISGW2;
+0.000008000   a_0-  tau+  nu_tau                           ISGW2;
+0.000008000   a_2-  tau+  nu_tau                           ISGW2;
+0.000000000   rho(2S)-  tau+  nu_tau                       ISGW2;
+0.000000000   D(2S)-  tau+  nu_tau                         ISGW2;
+0.000000000   D*(2S)-  tau+  nu_tau                        ISGW2;
 
 # b -> u hadronic  (Ref. [B1])
 #
@@ -860,17 +860,17 @@ Decay B0
 
 # b -> s l l
 #
-0.000000540   K0  e+  e-                                   PHOTOS BTOSLLBALL;               #Use FLAVIO predicted values. #[BF update - PG 09/2020]
-0.000001210   K*0  e+  e-                                  PHOTOS BTOSLLBALL;               #Use FLAVIO predicted values. #[BF update - PG 09/2020]
-0.000005510   Xsd  e+  e-                                  PHOTOS BTOXSLL 4.8 0.2 0.0 0.41; #BF = 6.7e-6 -Sum of exclusive b -> s e e modes. #[PDG2016]
-0.000000021   pi+  pi-  e+  e-                             PHOTOS PHSP;                     #By lepton universality from mu mu BF. #[PDG2016]
-0.000000540   K0  mu+  mu-                                 PHOTOS BTOSLLBALL;               #Use FLAVIO predicted values. #[BF update - PG 09/2020]
-0.000001200   K*0  mu+  mu-                                PHOTOS BTOSLLBALL;               #Use FLAVIO predicted values. #[BF update - PG 09/2020]
-0.000000021   pi+  pi-  mu+  mu-                           PHOTOS PHSP;                     #[PDG2016]
-0.000002920   Xsd  mu+  mu-                                PHOTOS BTOXSLL 4.8 0.2 0.0 0.41; #BF = 4.3e-6 - Sum of exclusive b -> s mu mu modes. #[PDG2016]
-0.000000100   K0  tau+  tau-                               PHOTOS BTOSLLBALL;
-0.000000200   K*0  tau+  tau-                              PHOTOS BTOSLLBALL;
-0.000000200   Xsd  tau+  tau-                              PHOTOS BTOXSLL 4.8 0.2 0.0 0.41;
+0.000000540   K0  e+  e-                                   BTOSLLBALL;               #Use FLAVIO predicted values. #[BF update - PG 09/2020]
+0.000001210   K*0  e+  e-                                  BTOSLLBALL;               #Use FLAVIO predicted values. #[BF update - PG 09/2020]
+0.000005510   Xsd  e+  e-                                  BTOXSLL 4.8 0.2 0.0 0.41; #BF = 6.7e-6 -Sum of exclusive b -> s e e modes. #[PDG2016]
+0.000000021   pi+  pi-  e+  e-                             PHSP;                     #By lepton universality from mu mu BF. #[PDG2016]
+0.000000540   K0  mu+  mu-                                 BTOSLLBALL;               #Use FLAVIO predicted values. #[BF update - PG 09/2020]
+0.000001200   K*0  mu+  mu-                                BTOSLLBALL;               #Use FLAVIO predicted values. #[BF update - PG 09/2020]
+0.000000021   pi+  pi-  mu+  mu-                           PHSP;                     #[PDG2016]
+0.000002920   Xsd  mu+  mu-                                BTOXSLL 4.8 0.2 0.0 0.41; #BF = 4.3e-6 - Sum of exclusive b -> s mu mu modes. #[PDG2016]
+0.000000100   K0  tau+  tau-                               BTOSLLBALL;
+0.000000200   K*0  tau+  tau-                              BTOSLLBALL;
+0.000000200   Xsd  tau+  tau-                              BTOXSLL 4.8 0.2 0.0 0.41;
 
 # B0 -> CP eigenstates  (some exclusive b -> u)
 #
@@ -2148,64 +2148,64 @@ Decay anti-B0
 #
 # Updated to PDG 2017: using the Isospin average between B+ and B0.
 #
-0.051100000   D*+  e-  anti-nu_e                           PHOTOS  HQET2 1.207 0.920 1.406 0.853; #BGL 0.02596 -0.06049 0.01311 0.01713 0.00753 -0.09346; #FF values taken from [arxiv:2008.09341]
-0.021400000   D+  e-  anti-nu_e                            PHOTOS  HQET2 1.185 1.081; #BGL 0.0126 -0.094 0.34 -0.1 0.0115 -0.057 0.12 0.4;    #[Belle measurement: 1510.03657]
-0.007040000   D_1+  e-  anti-nu_e                          PHOTOS ISGW2; #LLSW 0.71 -1.6 -0.5 2.9;
-0.003620000   D_0*+  e-  anti-nu_e                         PHOTOS ISGW2; #LLSW 0.68 -0.2 0.3;
-0.004010000   D'_1+  e-  anti-nu_e                         PHOTOS ISGW2; #LLSW 0.68 -0.2 0.3;
-0.003470000   D_2*+  e-  anti-nu_e                         PHOTOS ISGW2; #LLSW 0.71 -1.6 -0.5 2.9;
+0.051100000   D*+  e-  anti-nu_e                           BGL 0.02596 -0.06049 0.01311 0.01713 0.00753 -0.09346; #FF values taken from [arxiv:2008.09341]
+0.021400000   D+  e-  anti-nu_e                            BGL 0.0126 -0.094 0.34 -0.1 0.0115 -0.057 0.12 0.4;    #[Belle measurement: 1510.03657]
+0.007040000   D_1+  e-  anti-nu_e                          LLSW 0.71 -1.6 -0.5 2.9;
+0.003620000   D_0*+  e-  anti-nu_e                         LLSW 0.68 -0.2 0.3;
+0.004010000   D'_1+  e-  anti-nu_e                         LLSW 0.68 -0.2 0.3;
+0.003470000   D_2*+  e-  anti-nu_e                         LLSW 0.71 -1.6 -0.5 2.9;
 # The measured modes are already covered by B->X_clnu; X_c->D(*)pi.
 # The values below give a rough estimate of max. allowed BF taking into uncertainties.
-0.000920000   D*0  pi+  e-  anti-nu_e                      PHOTOS GOITY_ROBERTS;
-0.000460000   D*+  pi0  e-  anti-nu_e                      PHOTOS GOITY_ROBERTS;
-0.000920000   D0  pi+  e-  anti-nu_e                       PHOTOS GOITY_ROBERTS;
-0.000460000   D+  pi0  e-  anti-nu_e                       PHOTOS GOITY_ROBERTS;
+0.000920000   D*0  pi+  e-  anti-nu_e                      GOITY_ROBERTS;
+0.000460000   D*+  pi0  e-  anti-nu_e                      GOITY_ROBERTS;
+0.000920000   D0  pi+  e-  anti-nu_e                       GOITY_ROBERTS;
+0.000460000   D+  pi0  e-  anti-nu_e                       GOITY_ROBERTS;
 # The B->Dpipilnu is the measured rate not covered by B->D_1lnu; D_1->Dpipi; modes with pi0 are inferred assuming Isospin symmetry.
-0.000210000   D+  pi+  pi-  e-  anti-nu_e                  PHOTOS PHSP;
-0.000140000   D0  pi+  pi0  e-  anti-nu_e                  PHOTOS PHSP;
-0.000140000   D+  pi0  pi0  e-  anti-nu_e                  PHOTOS PHSP;
+0.000210000   D+  pi+  pi-  e-  anti-nu_e                  PHSP;
+0.000140000   D0  pi+  pi0  e-  anti-nu_e                  PHSP;
+0.000140000   D+  pi0  pi0  e-  anti-nu_e                  PHSP;
 # B->D*pipilnu modes with pi0 are inferred assuming Isospin symmetry.
-0.001050000   D*+  pi+  pi-  e-  anti-nu_e                 PHOTOS PHSP;
-0.000700000   D*0  pi+  pi0  e-  anti-nu_e                 PHOTOS PHSP;
-0.000700000   D*+  pi0  pi0  e-  anti-nu_e                 PHOTOS PHSP;
+0.001050000   D*+  pi+  pi-  e-  anti-nu_e                 PHSP;
+0.000700000   D*0  pi+  pi0  e-  anti-nu_e                 PHSP;
+0.000700000   D*+  pi0  pi0  e-  anti-nu_e                 PHSP;
 # Fill the gap between inclusive B->X_clnu and sum of exclusive with hypothetical decay (unmeasured).
-0.002170000   D+  eta  e-  anti-nu_e                       PHOTOS PHSP;
-0.002170000   D*+  eta  e-  anti-nu_e                      PHOTOS PHSP;
+0.002170000   D+  eta  e-  anti-nu_e                       PHSP;
+0.002170000   D*+  eta  e-  anti-nu_e                      PHSP;
 
-0.051100000   D*+  mu-  anti-nu_mu                         PHOTOS  HQET2 1.207 0.920 1.406 0.853; #BGL 0.02596 -0.06049 0.01311 0.01713 0.00753 -0.09346; #FF values taken from [arxiv:2008.09341]
-0.021400000   D+  mu-  anti-nu_mu                          PHOTOS  HQET2 1.185 1.081; #BGL 0.0126 -0.094 0.34 -0.1 0.0115 -0.057 0.12 0.4;    #[Belle measurement: 1510.03657]
-0.007040000   D_1+  mu-  anti-nu_mu                        PHOTOS ISGW2; #LLSW 0.71 -1.6 -0.5 2.9;
-0.003620000   D_0*+  mu-  anti-nu_mu                       PHOTOS ISGW2; #LLSW 0.68 -0.2 0.3;
-0.004010000   D'_1+  mu-  anti-nu_mu                       PHOTOS ISGW2; #LLSW 0.68 -0.2 0.3;
-0.003470000   D_2*+  mu-  anti-nu_mu                       PHOTOS ISGW2; #LLSW 0.71 -1.6 -0.5 2.9;
+0.051100000   D*+  mu-  anti-nu_mu                         BGL 0.02596 -0.06049 0.01311 0.01713 0.00753 -0.09346; #FF values taken from [arxiv:2008.09341]
+0.021400000   D+  mu-  anti-nu_mu                          BGL 0.0126 -0.094 0.34 -0.1 0.0115 -0.057 0.12 0.4;    #[Belle measurement: 1510.03657]
+0.007040000   D_1+  mu-  anti-nu_mu                        LLSW 0.71 -1.6 -0.5 2.9;
+0.003620000   D_0*+  mu-  anti-nu_mu                       LLSW 0.68 -0.2 0.3;
+0.004010000   D'_1+  mu-  anti-nu_mu                       LLSW 0.68 -0.2 0.3;
+0.003470000   D_2*+  mu-  anti-nu_mu                       LLSW 0.71 -1.6 -0.5 2.9;
 # The measured modes are already covered by B->X_clnu; X_c->D(*)pi.
 # The values below give a rough estimate of max. allowed BF taking into uncertainties.
-0.000920000   D*0  pi+  mu-  anti-nu_mu                    PHOTOS GOITY_ROBERTS;
-0.000460000   D*+  pi0  mu-  anti-nu_mu                    PHOTOS GOITY_ROBERTS;
-0.000920000   D0  pi+  mu-  anti-nu_mu                     PHOTOS GOITY_ROBERTS;
-0.000460000   D+  pi0  mu-  anti-nu_mu                     PHOTOS GOITY_ROBERTS;
+0.000920000   D*0  pi+  mu-  anti-nu_mu                    GOITY_ROBERTS;
+0.000460000   D*+  pi0  mu-  anti-nu_mu                    GOITY_ROBERTS;
+0.000920000   D0  pi+  mu-  anti-nu_mu                     GOITY_ROBERTS;
+0.000460000   D+  pi0  mu-  anti-nu_mu                     GOITY_ROBERTS;
 # The B->Dpipilnu is the measured rate not covered by B->D_1lnu; D_1->Dpipi; modes with pi0 are inferred assuming Isospin symmetry.
-0.000210000   D+  pi+  pi-  mu-  anti-nu_mu                PHOTOS PHSP;
-0.000140000   D0  pi+  pi0  mu-  anti-nu_mu                PHOTOS PHSP;
-0.000140000   D+  pi0  pi0  mu-  anti-nu_mu                PHOTOS PHSP;
+0.000210000   D+  pi+  pi-  mu-  anti-nu_mu                PHSP;
+0.000140000   D0  pi+  pi0  mu-  anti-nu_mu                PHSP;
+0.000140000   D+  pi0  pi0  mu-  anti-nu_mu                PHSP;
 # B->D*pipilnu ; modes with pi0 are infered asuming isospin symmetry.
-0.001050000   D*+  pi+  pi-  mu-  anti-nu_mu               PHOTOS PHSP;
-0.000700000   D*0  pi+  pi0  mu-  anti-nu_mu               PHOTOS PHSP;
-0.000700000   D*+  pi0  pi0  mu-  anti-nu_mu               PHOTOS PHSP;
+0.001050000   D*+  pi+  pi-  mu-  anti-nu_mu               PHSP;
+0.000700000   D*0  pi+  pi0  mu-  anti-nu_mu               PHSP;
+0.000700000   D*+  pi0  pi0  mu-  anti-nu_mu               PHSP;
 # Fill the gap between inclusive B->X_clnu and sum of exclusive with hypothetical decay (unmeasured).
-0.002170000   D+  eta  mu-  anti-nu_mu                     PHOTOS PHSP;
-0.002170000   D*+  eta  mu-  anti-nu_mu                    PHOTOS PHSP;
+0.002170000   D+  eta  mu-  anti-nu_mu                     PHSP;
+0.002170000   D*+  eta  mu-  anti-nu_mu                    PHSP;
 
 # b -> c tau nu
 #
 # D(*)0 tau nu: FF values taken from HFLAV 2016 (1612.07233); BF based on the HFLAV theory average of R(D/D*) of 0.299 and 0.258 and our D/D* l nu BFs in the MC.
-0.013183800   D*+  tau-  anti-nu_tau                       PHOTOS HQET2 0.912 1.205 1.15 1.404 0.854; #[BF update - PG 09/2020]
-0.006398600   D+  tau-  anti-nu_tau                        PHOTOS HQET2 1.0541 1.128 1.0;             #[BF update - PG 09/2020]
+0.013183800   D*+  tau-  anti-nu_tau                       HQET3 0.912 1.205 1.15 1.404 0.854; #[BF update - PG 09/2020]
+0.006398600   D+  tau-  anti-nu_tau                        HQET3 1.0541 1.128 1.0;             #[BF update - PG 09/2020]
 
-0.001300000   D_1+  tau-  anti-nu_tau                      PHOTOS ISGW2; #LLSW 0.71 -1.6 -0.5 2.9;
-0.001300000   D_0*+  tau-  anti-nu_tau                     PHOTOS ISGW2; #LLSW 0.68 -0.2 0.3;
-0.002000000   D'_1+  tau-  anti-nu_tau                     PHOTOS ISGW2; #LLSW 0.68 -0.2 0.3;
-0.002000000   D_2*+  tau-  anti-nu_tau                     PHOTOS ISGW2; #LLSW 0.71 -1.6 -0.5 2.9;
+0.001300000   D_1+  tau-  anti-nu_tau                      LLSW 0.71 -1.6 -0.5 2.9;
+0.001300000   D_0*+  tau-  anti-nu_tau                     LLSW 0.68 -0.2 0.3;
+0.002000000   D'_1+  tau-  anti-nu_tau                     LLSW 0.68 -0.2 0.3;
+0.002000000   D_2*+  tau-  anti-nu_tau                     LLSW 0.71 -1.6 -0.5 2.9;
 
 # B -> cc= s
 #
@@ -2592,30 +2592,30 @@ Decay anti-B0
 # b -> u l nu
 #
 # pi: FF values from HFLAV 2016.
-0.000145000   pi+  e-  anti-nu_e                           PHOTOS  ISGW2; #BCL 0.419 -0.495 -0.43 0.22 0.510 -1.700 1.53 4.52;
-0.000145000   pi+  mu-  anti-nu_mu                         PHOTOS  ISGW2; #BCL 0.419 -0.495 -0.43 0.22 0.510 -1.700 1.53 4.52;
+0.000145000   pi+  e-  anti-nu_e                           BCL 0.419 -0.495 -0.43 0.22 0.510 -1.700 1.53 4.52;
+0.000145000   pi+  mu-  anti-nu_mu                         BCL 0.419 -0.495 -0.43 0.22 0.510 -1.700 1.53 4.52;
 
 # rho, omega: FF values from a combined fit on LCSR prediction (1203.1359) and measurements from Belle (1306.2781) and BaBar (1005.3288).
 # fit results for BCL expansion coefficients from (2104.05739) #[BCL model update - KMA 06/2022]
-0.000294000   rho+  e-  anti-nu_e                          PHOTOS  ISGW2; #BCL -0.86 1.43 0.26 0.38 0.16 0.29 0.72 0.37 0.33 -0.87 1.88;
-0.000294000   rho+  mu-  anti-nu_mu                        PHOTOS  ISGW2; #BCL -0.86 1.43 0.26 0.38 0.16 0.29 0.72 0.37 0.33 -0.87 1.88;
+0.000294000   rho+  e-  anti-nu_e                          BCL -0.86 1.43 0.26 0.38 0.16 0.29 0.72 0.37 0.33 -0.87 1.88;
+0.000294000   rho+  mu-  anti-nu_mu                        BCL -0.86 1.43 0.26 0.38 0.16 0.29 0.72 0.37 0.33 -0.87 1.88;
 
-0.000000000   D(2S)+  e-  anti-nu_e                        PHOTOS ISGW2;
-0.000000000   D(2S)+  mu-  anti-nu_mu                      PHOTOS ISGW2;
-0.000000000   D*(2S)+  mu-  anti-nu_mu                     PHOTOS ISGW2;
-0.000000000   D*(2S)+  e-  anti-nu_e                       PHOTOS ISGW2;
-0.001701000   Xu+  e-  anti-nu_e                           PHOTOS VUB 4.8 1.29 0.22 20 0.30 0.55 1.20 0.61 1.26 0.85 1.34 1.08 1.41 1.21 1.48 1.30 1.55 1.30 1.61 1.33 1.67 1.36 1.73 1.39 1.79 1.33 1.84 1.42 1.90 1.39 1.95 1.39 2.00 1.37 2.50 1.30 3.00 0.74 3.50 0.99 4.00 1.09 4.50 1.00; #[PDG2017]
-0.001701000   Xu+  mu-  anti-nu_mu                         PHOTOS VUB 4.8 1.29 0.22 20 0.30 0.55 1.20 0.61 1.26 0.85 1.34 1.08 1.41 1.21 1.48 1.30 1.55 1.30 1.61 1.33 1.67 1.36 1.73 1.39 1.79 1.33 1.84 1.42 1.90 1.39 1.95 1.39 2.00 1.37 2.50 1.30 3.00 0.74 3.50 0.99 4.00 1.09 4.50 1.00; #[PDG2017]
+0.000000000   D(2S)+  e-  anti-nu_e                        ISGW2;
+0.000000000   D(2S)+  mu-  anti-nu_mu                      ISGW2;
+0.000000000   D*(2S)+  mu-  anti-nu_mu                     ISGW2;
+0.000000000   D*(2S)+  e-  anti-nu_e                       ISGW2;
+0.001701000   Xu+  e-  anti-nu_e                           VUB 4.8 1.29 0.22 20 0.30 0.55 1.20 0.61 1.26 0.85 1.34 1.08 1.41 1.21 1.48 1.30 1.55 1.30 1.61 1.33 1.67 1.36 1.73 1.39 1.79 1.33 1.84 1.42 1.90 1.39 1.95 1.39 2.00 1.37 2.50 1.30 3.00 0.74 3.50 0.99 4.00 1.09 4.50 1.00; #[PDG2017]
+0.001701000   Xu+  mu-  anti-nu_mu                         VUB 4.8 1.29 0.22 20 0.30 0.55 1.20 0.61 1.26 0.85 1.34 1.08 1.41 1.21 1.48 1.30 1.55 1.30 1.61 1.33 1.67 1.36 1.73 1.39 1.79 1.33 1.84 1.42 1.90 1.39 1.95 1.39 2.00 1.37 2.50 1.30 3.00 0.74 3.50 0.99 4.00 1.09 4.50 1.00; #[PDG2017]
 
-0.000094227   pi+  tau-  anti-nu_tau                       PHOTOS  ISGW2; #BCL 0.419 -0.495 -0.43 0.22 0.510 -1.700 1.53 4.52; #Assuming R_pi  = 0.641 (arXiv:1509.06938). #[BF update - PG 09/2020] #[BCL model update - KMA 06/2022]
-0.000156755   rho+  tau-  anti-nu_tau                      PHOTOS  ISGW2; #BCL -0.86 1.43 0.26 0.38 0.16 0.29 0.72 0.37 0.33 -0.87 1.88; #Assuming R_rho = 0.535 (priv. comm. M. Prim). #[BF update - PG 09/2020] #[BCL model update - KMA 06/2022]
-0.000090000   a_1+  tau-  anti-nu_tau                      PHOTOS ISGW2;
-0.000008000   b_1+  tau-  anti-nu_tau                      PHOTOS ISGW2;
-0.000008000   a_0+  tau-  anti-nu_tau                      PHOTOS ISGW2;
-0.000008000   a_2+  tau-  anti-nu_tau                      PHOTOS ISGW2;
-0.000000000   rho(2S)+  tau-  anti-nu_tau                  PHOTOS ISGW2;
-0.000000000   D(2S)+  tau-  anti-nu_tau                    PHOTOS ISGW2;
-0.000000000   D*(2S)+  tau-  anti-nu_tau                   PHOTOS ISGW2;
+0.000094227   pi+  tau-  anti-nu_tau                       BCL 0.419 -0.495 -0.43 0.22 0.510 -1.700 1.53 4.52; #Assuming R_pi  = 0.641 (arXiv:1509.06938). #[BF update - PG 09/2020] #[BCL model update - KMA 06/2022]
+0.000156755   rho+  tau-  anti-nu_tau                      BCL -0.86 1.43 0.26 0.38 0.16 0.29 0.72 0.37 0.33 -0.87 1.88; #Assuming R_rho = 0.535 (priv. comm. M. Prim). #[BF update - PG 09/2020] #[BCL model update - KMA 06/2022]
+0.000090000   a_1+  tau-  anti-nu_tau                      ISGW2;
+0.000008000   b_1+  tau-  anti-nu_tau                      ISGW2;
+0.000008000   a_0+  tau-  anti-nu_tau                      ISGW2;
+0.000008000   a_2+  tau-  anti-nu_tau                      ISGW2;
+0.000000000   rho(2S)+  tau-  anti-nu_tau                  ISGW2;
+0.000000000   D(2S)+  tau-  anti-nu_tau                    ISGW2;
+0.000000000   D*(2S)+  tau-  anti-nu_tau                   ISGW2;
 
 # b -> u hadronic  (Ref. [B1])
 #
@@ -2650,17 +2650,17 @@ Decay anti-B0
 
 # b -> s l l
 #
-0.000000540   anti-K0  e+  e-                              PHOTOS BTOSLLBALL;               #Use FLAVIO predicted values. #[BF update - PG 09/2020]
-0.000001210   anti-K*0  e+  e-                             PHOTOS BTOSLLBALL;               #Use FLAVIO predicted values. #[BF update - PG 09/2020]
-0.000005510   anti-Xsd  e+  e-                             PHOTOS BTOXSLL 4.8 0.2 0.0 0.41; #BF = 6.7e-6 -Sum of exclusive b -> s e e modes. #[PDG2016]
-0.000000021   pi+  pi-  e+  e-                             PHOTOS PHSP;                     #By lepton universality from mu mu BF. #[PDG2016]
-0.000000540   anti-K0  mu+  mu-                            PHOTOS BTOSLLBALL;               #Use FLAVIO predicted values. #[BF update - PG 09/2020]
-0.000001200   anti-K*0  mu+  mu-                           PHOTOS BTOSLLBALL;               #Use FLAVIO predicted values. #[BF update - PG 09/2020]
-0.000000021   pi+  pi-  mu+  mu-                           PHOTOS PHSP;                     #[PDG2016]
-0.000002920   anti-Xsd  mu+  mu-                           PHOTOS BTOXSLL 4.8 0.2 0.0 0.41; #BF = 4.3e-6 - Sum of exclusive b -> s mu mu modes. #[PDG2016]
-0.000000100   anti-K0  tau+  tau-                          PHOTOS BTOSLLBALL;
-0.000000200   anti-K*0  tau+  tau-                         PHOTOS BTOSLLBALL;
-0.000000200   anti-Xsd  tau+  tau-                         PHOTOS BTOXSLL 4.8 0.2 0.0 0.41;
+0.000000540   anti-K0  e+  e-                              BTOSLLBALL;               #Use FLAVIO predicted values. #[BF update - PG 09/2020]
+0.000001210   anti-K*0  e+  e-                             BTOSLLBALL;               #Use FLAVIO predicted values. #[BF update - PG 09/2020]
+0.000005510   anti-Xsd  e+  e-                             BTOXSLL 4.8 0.2 0.0 0.41; #BF = 6.7e-6 -Sum of exclusive b -> s e e modes. #[PDG2016]
+0.000000021   pi+  pi-  e+  e-                             PHSP;                     #By lepton universality from mu mu BF. #[PDG2016]
+0.000000540   anti-K0  mu+  mu-                            BTOSLLBALL;               #Use FLAVIO predicted values. #[BF update - PG 09/2020]
+0.000001200   anti-K*0  mu+  mu-                           BTOSLLBALL;               #Use FLAVIO predicted values. #[BF update - PG 09/2020]
+0.000000021   pi+  pi-  mu+  mu-                           PHSP;                     #[PDG2016]
+0.000002920   anti-Xsd  mu+  mu-                           BTOXSLL 4.8 0.2 0.0 0.41; #BF = 4.3e-6 - Sum of exclusive b -> s mu mu modes. #[PDG2016]
+0.000000100   anti-K0  tau+  tau-                          BTOSLLBALL;
+0.000000200   anti-K*0  tau+  tau-                         BTOSLLBALL;
+0.000000200   anti-Xsd  tau+  tau-                         BTOXSLL 4.8 0.2 0.0 0.41;
 
 # B0 -> CP eigenstates  (some exclusive b -> u)
 #
@@ -3950,70 +3950,70 @@ Decay B+
 #
 # Updated to PDG 2017: using the Isospin average between B+ and B0.
 #
-0.054900000   anti-D*0  e+  nu_e                           PHOTOS  HQET2 1.207 0.920 1.406 0.853; #BGL 0.02596 -0.06049 0.01311 0.01713 0.00753 -0.09346; #FF values taken from [arxiv:2008.09341]
-0.023100000   anti-D0  e+  nu_e                            PHOTOS  HQET2 1.185 1.081; #BGL 0.0126 -0.094 0.34 -0.1 0.0115 -0.057 0.12 0.4;    #[Belle measurement: 1510.03657]
-0.007570000   anti-D_10  e+  nu_e                          PHOTOS ISGW2; #LLSW 0.71 -1.6 -0.5 2.9;
-0.003890000   anti-D_0*0  e+  nu_e                         PHOTOS ISGW2; #LLSW 0.68 -0.2 0.3;
-0.004310000   anti-D'_10  e+  nu_e                         PHOTOS ISGW2; #LLSW 0.68 -0.2 0.3;
-0.003730000   anti-D_2*0  e+  nu_e                         PHOTOS ISGW2; #LLSW 0.71 -1.6 -0.5 2.9;
+0.054900000   anti-D*0  e+  nu_e                           BGL 0.02596 -0.06049 0.01311 0.01713 0.00753 -0.09346; #FF values taken from [arxiv:2008.09341]
+0.023100000   anti-D0  e+  nu_e                            BGL 0.0126 -0.094 0.34 -0.1 0.0115 -0.057 0.12 0.4;    #[Belle measurement: 1510.03657]
+0.007570000   anti-D_10  e+  nu_e                          LLSW 0.71 -1.6 -0.5 2.9;
+0.003890000   anti-D_0*0  e+  nu_e                         LLSW 0.68 -0.2 0.3;
+0.004310000   anti-D'_10  e+  nu_e                         LLSW 0.68 -0.2 0.3;
+0.003730000   anti-D_2*0  e+  nu_e                         LLSW 0.71 -1.6 -0.5 2.9;
 # The measured modes are already covered by B->X_clnu; X_c->D(*)pi.
 # The values below give a rough estimate of max. allowed BF taking into uncertainties.
-0.001000000   D*-  pi+  e+  nu_e                           PHOTOS GOITY_ROBERTS;
-0.000500000   anti-D*0  pi0  e+  nu_e                      PHOTOS GOITY_ROBERTS;
-0.001000000   D-  pi+  e+  nu_e                            PHOTOS GOITY_ROBERTS;
-0.000500000   anti-D0  pi0  e+  nu_e                       PHOTOS GOITY_ROBERTS;
+0.001000000   D*-  pi+  e+  nu_e                           GOITY_ROBERTS;
+0.000500000   anti-D*0  pi0  e+  nu_e                      GOITY_ROBERTS;
+0.001000000   D-  pi+  e+  nu_e                            GOITY_ROBERTS;
+0.000500000   anti-D0  pi0  e+  nu_e                       GOITY_ROBERTS;
 # The B->Dpipilnu is the measured rate not covered by B->D_1lnu; D_1->Dpipi; modes with pi0 are inferred assuming Isospin symmetry.
-0.000230000   anti-D0  pi+  pi-  e+  nu_e                  PHOTOS PHSP;
-0.000150000   D-  pi+  pi0  e+  nu_e                       PHOTOS PHSP;
-0.000150000   anti-D0  pi0  pi0  e+  nu_e                  PHOTOS PHSP;
+0.000230000   anti-D0  pi+  pi-  e+  nu_e                  PHSP;
+0.000150000   D-  pi+  pi0  e+  nu_e                       PHSP;
+0.000150000   anti-D0  pi0  pi0  e+  nu_e                  PHSP;
 # The B->D*pipilnu modes with pi0 are inferred assuming Isospin symmetry.
-0.001130000   anti-D*0  pi+  pi-  e+  nu_e                 PHOTOS PHSP;
-0.000750000   D*-  pi+  pi0  e+  nu_e                      PHOTOS PHSP;
-0.000750000   anti-D*0  pi0  pi0  e+  nu_e                 PHOTOS PHSP;
+0.001130000   anti-D*0  pi+  pi-  e+  nu_e                 PHSP;
+0.000750000   D*-  pi+  pi0  e+  nu_e                      PHSP;
+0.000750000   anti-D*0  pi0  pi0  e+  nu_e                 PHSP;
 # D_s(*)K l nu taken from PDG 2017.
-0.000300000   D_s*-  K+  e+  nu_e                          PHOTOS PHSP;
-0.000300000   D_s-  K+  e+  nu_e                           PHOTOS PHSP;
+0.000300000   D_s*-  K+  e+  nu_e                          PHSP;
+0.000300000   D_s-  K+  e+  nu_e                           PHSP;
 # Fill the gap between inclusive B->X_clnu and sum of exclusive with hypothetical decay (unmeasured).
-0.002010000   anti-D0  eta  e+  nu_e                       PHOTOS PHSP;
-0.002010000   anti-D*0  eta  e+  nu_e                      PHOTOS PHSP;
+0.002010000   anti-D0  eta  e+  nu_e                       PHSP;
+0.002010000   anti-D*0  eta  e+  nu_e                      PHSP;
 
-0.054900000   anti-D*0  mu+  nu_mu                         PHOTOS   HQET2 1.207 0.920 1.406 0.853; #BGL 0.02596 -0.06049 0.01311 0.01713 0.00753 -0.09346; #FF values taken from [arxiv:2008.09341]
-0.023100000   anti-D0  mu+  nu_mu                          PHOTOS   HQET2 1.185 1.081; #BGL 0.0126 -0.094 0.34 -0.1 0.0115 -0.057 0.12 0.4;    #[Belle measurement: 1510.03657]
-0.007570000   anti-D_10  mu+  nu_mu                        PHOTOS ISGW2; #LLSW 0.71 -1.6 -0.5 2.9;
-0.003890000   anti-D_0*0  mu+  nu_mu                       PHOTOS ISGW2; #LLSW 0.68 -0.2 0.3;
-0.004310000   anti-D'_10  mu+  nu_mu                       PHOTOS ISGW2; #LLSW 0.68 -0.2 0.3;
-0.003730000   anti-D_2*0  mu+  nu_mu                       PHOTOS ISGW2; #LLSW 0.71 -1.6 -0.5 2.9;
+0.054900000   anti-D*0  mu+  nu_mu                         BGL 0.02596 -0.06049 0.01311 0.01713 0.00753 -0.09346; #FF values taken from [arxiv:2008.09341]
+0.023100000   anti-D0  mu+  nu_mu                          BGL 0.0126 -0.094 0.34 -0.1 0.0115 -0.057 0.12 0.4;    #[Belle measurement: 1510.03657]
+0.007570000   anti-D_10  mu+  nu_mu                        LLSW 0.71 -1.6 -0.5 2.9;
+0.003890000   anti-D_0*0  mu+  nu_mu                       LLSW 0.68 -0.2 0.3;
+0.004310000   anti-D'_10  mu+  nu_mu                       LLSW 0.68 -0.2 0.3;
+0.003730000   anti-D_2*0  mu+  nu_mu                       LLSW 0.71 -1.6 -0.5 2.9;
 # The measured modes are already covered by B->X_clnu; X_c->D(*)pi.
 # The values below give a rough estimate of max. allowed BF taking into uncertainties.
-0.001000000   D*-  pi+  mu+  nu_mu                         PHOTOS GOITY_ROBERTS;
-0.000500000   anti-D*0  pi0  mu+  nu_mu                    PHOTOS GOITY_ROBERTS;
-0.001000000   D-  pi+  mu+  nu_mu                          PHOTOS GOITY_ROBERTS;
-0.000500000   anti-D0  pi0  mu+  nu_mu                     PHOTOS GOITY_ROBERTS;
+0.001000000   D*-  pi+  mu+  nu_mu                         GOITY_ROBERTS;
+0.000500000   anti-D*0  pi0  mu+  nu_mu                    GOITY_ROBERTS;
+0.001000000   D-  pi+  mu+  nu_mu                          GOITY_ROBERTS;
+0.000500000   anti-D0  pi0  mu+  nu_mu                     GOITY_ROBERTS;
 # The B->Dpipilnu is the measured rate not covered by B->D_1lnu; D_1->Dpipi; modes with pi0 are inferred assuming Isospin symmetry.
-0.000230000   anti-D0  pi+  pi-  mu+  nu_mu                PHOTOS PHSP;
-0.000150000   D-  pi+  pi0  mu+  nu_mu                     PHOTOS PHSP;
-0.000150000   anti-D0  pi0  pi0  mu+  nu_mu                PHOTOS PHSP;
+0.000230000   anti-D0  pi+  pi-  mu+  nu_mu                PHSP;
+0.000150000   D-  pi+  pi0  mu+  nu_mu                     PHSP;
+0.000150000   anti-D0  pi0  pi0  mu+  nu_mu                PHSP;
 # The B->D*pipilnu modes with pi0 are inferred assuming Isospin symmetry.
-0.001130000   anti-D*0  pi+  pi-  mu+  nu_mu               PHOTOS PHSP;
-0.000750000   D*-  pi+  pi0  mu+  nu_mu                    PHOTOS PHSP;
-0.000750000   anti-D*0  pi0  pi0  mu+  nu_mu               PHOTOS PHSP;
+0.001130000   anti-D*0  pi+  pi-  mu+  nu_mu               PHSP;
+0.000750000   D*-  pi+  pi0  mu+  nu_mu                    PHSP;
+0.000750000   anti-D*0  pi0  pi0  mu+  nu_mu               PHSP;
 # D_s(*)K l nu taken from PDG 2017.
-0.000300000   D_s*-  K+  mu+  nu_mu                        PHOTOS PHSP;
-0.000300000   D_s-  K+  mu+  nu_mu                         PHOTOS PHSP;
+0.000300000   D_s*-  K+  mu+  nu_mu                        PHSP;
+0.000300000   D_s-  K+  mu+  nu_mu                         PHSP;
 # Fill the gap between inclusive B->X_clnu and sum of exclusive with hypothetical decay (unmeasured).
-0.002010000   anti-D0  eta  mu+  nu_mu                     PHOTOS PHSP;
-0.002010000   anti-D*0  eta  mu+  nu_mu                    PHOTOS PHSP;
+0.002010000   anti-D0  eta  mu+  nu_mu                     PHSP;
+0.002010000   anti-D*0  eta  mu+  nu_mu                    PHSP;
 
 # b -> c tau nu
 #
 # D(*)0 tau nu: FF values taken from HFLAV 2016 (1612.07233); BF based on the HFLAV theory average of R(D/D*) of 0.299 and 0.258 and our D/D* l nu BFs in the MC.
-0.014164200   anti-D*0  tau+  nu_tau                       PHOTOS HQET2 0.912 1.205 1.15 1.404 0.854;  #[BF update - PG 09/2020]
-0.006906900   anti-D0  tau+  nu_tau                        PHOTOS HQET2 1.0541 1.128 1.0;              #[BF update - PG 09/2020]
+0.014164200   anti-D*0  tau+  nu_tau                       HQET3 0.912 1.205 1.15 1.404 0.854;  #[BF update - PG 09/2020]
+0.006906900   anti-D0  tau+  nu_tau                        HQET3 1.0541 1.128 1.0;              #[BF update - PG 09/2020]
 
-0.001300000   anti-D_10  tau+  nu_tau                      PHOTOS ISGW2; #LLSW 0.71 -1.6 -0.5 2.9;
-0.001300000   anti-D_0*0  tau+  nu_tau                     PHOTOS ISGW2; #LLSW 0.68 -0.2 0.3;
-0.002000000   anti-D'_10  tau+  nu_tau                     PHOTOS ISGW2; #LLSW 0.68 -0.2 0.3;
-0.002000000   anti-D_2*0  tau+  nu_tau                     PHOTOS ISGW2; #LLSW 0.71 -1.6 -0.5 2.9;
+0.001300000   anti-D_10  tau+  nu_tau                      LLSW 0.71 -1.6 -0.5 2.9;
+0.001300000   anti-D_0*0  tau+  nu_tau                     LLSW 0.68 -0.2 0.3;
+0.002000000   anti-D'_10  tau+  nu_tau                     LLSW 0.68 -0.2 0.3;
+0.002000000   anti-D_2*0  tau+  nu_tau                     LLSW 0.71 -1.6 -0.5 2.9;
 
 # B -> cc= s          sum = 1.92%
 #
@@ -4273,46 +4273,46 @@ Decay B+
 # b -> u l nu
 #
 # pi0: FF values from HFLAV 2016.
-0.000078000   pi0  e+  nu_e                                PHOTOS  ISGW2; #BCL 0.419 -0.495 -0.43 0.22 0.510 -1.700 1.53 4.52;
-0.000078000   pi0  mu+  nu_mu                              PHOTOS  ISGW2; #BCL 0.419 -0.495 -0.43 0.22 0.510 -1.700 1.53 4.52;
+0.000078000   pi0  e+  nu_e                                BCL 0.419 -0.495 -0.43 0.22 0.510 -1.700 1.53 4.52;
+0.000078000   pi0  mu+  nu_mu                              BCL 0.419 -0.495 -0.43 0.22 0.510 -1.700 1.53 4.52;
 
-0.000038000   eta  e+  nu_e                                PHOTOS ISGW2; #[PDG2017]
-0.000038000   eta  mu+  nu_mu                              PHOTOS ISGW2; #[PDG2017]
+0.000038000   eta  e+  nu_e                                ISGW2; #[PDG2017]
+0.000038000   eta  mu+  nu_mu                              ISGW2; #[PDG2017]
 
 # rho0, omega: FF values from a combined fit on LCSR prediction (1203.1359) and measurements from Belle (1306.2781) and BaBar (1005.3288).
 # fit results for BCL expansion coefficients from (2104.05739) #[BCL model update - KMA 06/2022]
-0.000158000   rho0  e+  nu_e                               PHOTOS  ISGW2; #BCL -0.86 1.43 0.26 0.38 0.16 0.29 0.72 0.37 0.33 -0.87 1.88;
-0.000158000   rho0  mu+  nu_mu                             PHOTOS  ISGW2; #BCL -0.86 1.43 0.26 0.38 0.16 0.29 0.72 0.37 0.33 -0.87 1.88;
-0.000119000   omega  e+  nu_e                              PHOTOS  ISGW2; #BCL -0.94 1.78 0.24 0.30 0.00 0.25 0.54 -0.03 0.31 -0.89 1.81;
-0.000119000   omega  mu+  nu_mu                            PHOTOS  ISGW2; #BCL -0.94 1.78 0.24 0.30 0.00 0.25 0.54 -0.03 0.31 -0.89 1.81;
+0.000158000   rho0  e+  nu_e                               BCL -0.86 1.43 0.26 0.38 0.16 0.29 0.72 0.37 0.33 -0.87 1.88;
+0.000158000   rho0  mu+  nu_mu                             BCL -0.86 1.43 0.26 0.38 0.16 0.29 0.72 0.37 0.33 -0.87 1.88;
+0.000119000   omega  e+  nu_e                              BCL -0.94 1.78 0.24 0.30 0.00 0.25 0.54 -0.03 0.31 -0.89 1.81;
+0.000119000   omega  mu+  nu_mu                            BCL -0.94 1.78 0.24 0.30 0.00 0.25 0.54 -0.03 0.31 -0.89 1.81;
 
-0.000023000   eta'  e+  nu_e                               PHOTOS ISGW2; #[PDG2017]
-0.000023000   eta'  mu+  nu_mu                             PHOTOS ISGW2; #[PDG2017]
-0.000000000   anti-D(2S)0  e+  nu_e                        PHOTOS ISGW2;
-0.000000000   anti-D(2S)0  mu+  nu_mu                      PHOTOS ISGW2;
-0.000000000   anti-D*(2S)0  e+  nu_e                       PHOTOS ISGW2;
-0.000000000   anti-D*(2S)0  mu+  nu_mu                     PHOTOS ISGW2;
+0.000023000   eta'  e+  nu_e                               ISGW2; #[PDG2017]
+0.000023000   eta'  mu+  nu_mu                             ISGW2; #[PDG2017]
+0.000000000   anti-D(2S)0  e+  nu_e                        ISGW2;
+0.000000000   anti-D(2S)0  mu+  nu_mu                      ISGW2;
+0.000000000   anti-D*(2S)0  e+  nu_e                       ISGW2;
+0.000000000   anti-D*(2S)0  mu+  nu_mu                     ISGW2;
 0.001724000   Xu0  e+  nu_e                                VUB 4.8 1.29 0.22 20 0.30 0.54 1.20 0.95 1.26 0.78 1.34 0.98 1.41 0.91 1.48 1.23 1.55 1.36 1.61 1.39 1.67 1.38 1.73 1.43 1.79 1.41 1.84 1.42 1.90 1.45 1.95 1.40 2.00 1.42 2.50 1.31 3.00 1.36 3.50 1.15 4.00 1.01 4.50 1.51; #[PDG2017]
-0.001724000   Xu0  mu+  nu_mu                              PHOTOS VUB 4.8 1.29 0.22 20 0.30 0.54 1.20 0.95 1.26 0.78 1.34 0.98 1.41 0.91 1.48 1.23 1.55 1.36 1.61 1.39 1.67 1.38 1.73 1.43 1.79 1.41 1.84 1.42 1.90 1.45 1.95 1.40 2.00 1.42 2.50 1.31 3.00 1.36 3.50 1.15 4.00 1.01 4.50 1.51; #[PDG2017]
+0.001724000   Xu0  mu+  nu_mu                              VUB 4.8 1.29 0.22 20 0.30 0.54 1.20 0.95 1.26 0.78 1.34 0.98 1.41 0.91 1.48 1.23 1.55 1.36 1.61 1.39 1.67 1.38 1.73 1.43 1.79 1.41 1.84 1.42 1.90 1.45 1.95 1.40 2.00 1.42 2.50 1.31 3.00 1.36 3.50 1.15 4.00 1.01 4.50 1.51; #[PDG2017]
 
-0.000050804   pi0  tau+  nu_tau                            PHOTOS  ISGW2; #BCL 0.419 -0.495 -0.43 0.22 0.510 -1.700 1.53 4.52; #Assuming R_pi  = 0.641 (arXiv:1509.06938). #[BF update - PG 09/2020] #[BCL model update - KMA 06/2022]
-0.000084530   rho0  tau+  nu_tau                           PHOTOS  ISGW2; #BCL -0.86 1.43 0.26 0.38 0.16 0.29 0.72 0.37 0.33 -0.87 1.88; #Assuming R_rho = 0.535 (priv. comm. M. Prim). #[BF update - PG 09/2020] #[BCL model update - KMA 06/2022]
-0.000064974   omega  tau+  nu_tau                          PHOTOS  ISGW2; #BCL -0.94 1.78 0.24 0.30 0.00 0.25 0.54 -0.03 0.31 -0.89 1.81; #Assuming R_om  = 0.543 (priv. comm. M. Prim). #[BF update - PG 09/2020] #[BCL model update - KMA 06/2022]
-0.000012000   eta  tau+  nu_tau                            PHOTOS ISGW2;
-0.000018000   eta'  tau+  nu_tau                           PHOTOS ISGW2;
-0.000046000   a_10  tau+  nu_tau                           PHOTOS ISGW2;
-0.000027000   b_10  tau+  nu_tau                           PHOTOS ISGW2;
-0.000004000   a_00  tau+  nu_tau                           PHOTOS ISGW2;
-0.000002000   f_0  tau+  nu_tau                            PHOTOS ISGW2;
-0.000002000   f'_0  tau+  nu_tau                           PHOTOS ISGW2;
-0.000023000   f_1  tau+  nu_tau                            PHOTOS ISGW2;
-0.000023000   f'_1  tau+  nu_tau                           PHOTOS ISGW2;
-0.000013000   h_1  tau+  nu_tau                            PHOTOS ISGW2;
-0.000013000   h'_1  tau+  nu_tau                           PHOTOS ISGW2;
-0.000020000   f_2  tau+  nu_tau                            PHOTOS ISGW2;
-0.000020000   f'_2  tau+  nu_tau                           PHOTOS ISGW2;
-0.000000000   anti-D(2S)0  tau+  nu_tau                    PHOTOS ISGW2;
-0.000000000   anti-D*(2S)0  tau+  nu_tau                   PHOTOS ISGW2;
+0.000050804   pi0  tau+  nu_tau                            BCL 0.419 -0.495 -0.43 0.22 0.510 -1.700 1.53 4.52; #Assuming R_pi  = 0.641 (arXiv:1509.06938). #[BF update - PG 09/2020] #[BCL model update - KMA 06/2022]
+0.000084530   rho0  tau+  nu_tau                           BCL -0.86 1.43 0.26 0.38 0.16 0.29 0.72 0.37 0.33 -0.87 1.88; #Assuming R_rho = 0.535 (priv. comm. M. Prim). #[BF update - PG 09/2020] #[BCL model update - KMA 06/2022]
+0.000064974   omega  tau+  nu_tau                          BCL -0.94 1.78 0.24 0.30 0.00 0.25 0.54 -0.03 0.31 -0.89 1.81; #Assuming R_om  = 0.543 (priv. comm. M. Prim). #[BF update - PG 09/2020] #[BCL model update - KMA 06/2022]
+0.000012000   eta  tau+  nu_tau                            ISGW2;
+0.000018000   eta'  tau+  nu_tau                           ISGW2;
+0.000046000   a_10  tau+  nu_tau                           ISGW2;
+0.000027000   b_10  tau+  nu_tau                           ISGW2;
+0.000004000   a_00  tau+  nu_tau                           ISGW2;
+0.000002000   f_0  tau+  nu_tau                            ISGW2;
+0.000002000   f'_0  tau+  nu_tau                           ISGW2;
+0.000023000   f_1  tau+  nu_tau                            ISGW2;
+0.000023000   f'_1  tau+  nu_tau                           ISGW2;
+0.000013000   h_1  tau+  nu_tau                            ISGW2;
+0.000013000   h'_1  tau+  nu_tau                           ISGW2;
+0.000020000   f_2  tau+  nu_tau                            ISGW2;
+0.000020000   f'_2  tau+  nu_tau                           ISGW2;
+0.000000000   anti-D(2S)0  tau+  nu_tau                    ISGW2;
+0.000000000   anti-D*(2S)0  tau+  nu_tau                   ISGW2;
 
 # b -> u hadronic (Ref. [B1])
 #
@@ -4339,29 +4339,29 @@ Decay B+
 
 # b -> s l l
 #
-0.000000600   K+  e+  e-                                   PHOTOS BTOSLLBALL;               #Use FLAVIO predicted values. #[BF update - PG 09/2020]
-0.000001300   K*+  e+  e-                                  PHOTOS BTOSLLBALL;               #Use FLAVIO predicted values. #[BF update - PG 09/2020]
-0.000000018   pi+  e+  e-                                  PHOTOS BTOSLLBALL;               #[PDG2016]
-0.000000440   K+  pi+  pi-  e+  e-                         PHOTOS PHSP;                     #[PDG2016]
-0.000000293   K+  pi0  pi0  e+  e-                         PHOTOS PHSP;                     #Via Isospin from mu mu mode. #[PDG2016]
-0.000000079   K+  phi  e+  e-                              PHOTOS PHSP;                     #[PDG2016]
-0.000003838   Xsu  e+  e-                                  PHOTOS BTOXSLL 4.8 0.2 0.0 0.41; #BF = 6.7e-6 - Sum of exclusive b -> s e e modes. #[PDG2016]
-0.000000600   K+  mu+  mu-                                 PHOTOS BTOSLLBALL;               #Use FLAVIO predicted values. #[BF update - PG 09/2020]
-0.000001290   K*+  mu+  mu-                                PHOTOS BTOSLLBALL;               #Use FLAVIO predicted values. #[BF update - PG 09/2020]
-0.000000018   pi+  mu+  mu-                                PHOTOS BTOSLLBALL;               #[PDG2016]
-0.000000430   K+  pi+  pi-  mu+  mu-                       PHOTOS PHSP;                     #[BF update - PG 09/2020]
-0.000000293   K+  pi0  pi0  mu+  mu-                       PHOTOS PHSP;                     #Via isospin. #[PDG2016]
-0.000000079   K+  phi  mu+  mu-                            PHOTOS PHSP;                     #[PDG2016]
-0.000002135   Xsu  mu+  mu-                                PHOTOS BTOXSLL 4.8 0.2 0.0 0.41; #BF = 4.3e-6 - Sum of exclusive b -> s mu mu modes. #[PDG2016]
-0.000000100   K+  tau+  tau-                               PHOTOS BTOSLLBALL;
-0.000000200   K*+  tau+  tau-                              PHOTOS BTOSLLBALL;
-0.000000200   Xsu  tau+  tau-                              PHOTOS BTOXSLL 4.8 0.2 0.0 0.41;
+0.000000600   K+  e+  e-                                   BTOSLLBALL;               #Use FLAVIO predicted values. #[BF update - PG 09/2020]
+0.000001300   K*+  e+  e-                                  BTOSLLBALL;               #Use FLAVIO predicted values. #[BF update - PG 09/2020]
+0.000000018   pi+  e+  e-                                  BTOSLLBALL;               #[PDG2016]
+0.000000440   K+  pi+  pi-  e+  e-                         PHSP;                     #[PDG2016]
+0.000000293   K+  pi0  pi0  e+  e-                         PHSP;                     #Via Isospin from mu mu mode. #[PDG2016]
+0.000000079   K+  phi  e+  e-                              PHSP;                     #[PDG2016]
+0.000003838   Xsu  e+  e-                                  BTOXSLL 4.8 0.2 0.0 0.41; #BF = 6.7e-6 - Sum of exclusive b -> s e e modes. #[PDG2016]
+0.000000600   K+  mu+  mu-                                 BTOSLLBALL;               #Use FLAVIO predicted values. #[BF update - PG 09/2020]
+0.000001290   K*+  mu+  mu-                                BTOSLLBALL;               #Use FLAVIO predicted values. #[BF update - PG 09/2020]
+0.000000018   pi+  mu+  mu-                                BTOSLLBALL;               #[PDG2016]
+0.000000430   K+  pi+  pi-  mu+  mu-                       PHSP;                     #[BF update - PG 09/2020]
+0.000000293   K+  pi0  pi0  mu+  mu-                       PHSP;                     #Via isospin. #[PDG2016]
+0.000000079   K+  phi  mu+  mu-                            PHSP;                     #[PDG2016]
+0.000002135   Xsu  mu+  mu-                                BTOXSLL 4.8 0.2 0.0 0.41; #BF = 4.3e-6 - Sum of exclusive b -> s mu mu modes. #[PDG2016]
+0.000000100   K+  tau+  tau-                               BTOSLLBALL;
+0.000000200   K*+  tau+  tau-                              BTOSLLBALL;
+0.000000200   Xsu  tau+  tau-                              BTOXSLL 4.8 0.2 0.0 0.41;
 
 # b -> l nu
 #
-0.000109000   tau+  nu_tau                                 PHOTOS SLN;
-0.000000000   mu+  nu_mu                                   PHOTOS SLN;
-0.000000000   e+  nu_e                                     PHOTOS SLN;
+0.000109000   tau+  nu_tau                                 SLN;
+0.000000000   mu+  nu_mu                                   SLN;
+0.000000000   e+  nu_e                                     SLN;
 
 # Exclusive hadronic b -> u
 #
@@ -5450,70 +5450,70 @@ Decay B-
 #
 # Updated to PDG 2017: using the Isospin average between B+ and B0.
 #
-0.054900000   D*0  e-  anti-nu_e                           PHOTOS  HQET2 1.207 0.920 1.406 0.853; #BGL 0.02596 -0.06049 0.01311 0.01713 0.00753 -0.09346; #FF values taken from [arxiv:2008.09341]
-0.023100000   D0  e-  anti-nu_e                            PHOTOS  HQET2 1.185 1.081; #BGL 0.0126 -0.094 0.34 -0.1 0.0115 -0.057 0.12 0.4;    #[Belle measurement: 1510.03657]
-0.007570000   D_10  e-  anti-nu_e                          PHOTOS ISGW2; #LLSW 0.71 -1.6 -0.5 2.9;
-0.003890000   D_0*0  e-  anti-nu_e                         PHOTOS ISGW2; #LLSW 0.68 -0.2 0.3;;
-0.004310000   D'_10  e-  anti-nu_e                         PHOTOS ISGW2; #LLSW 0.68 -0.2 0.3;;
-0.003730000   D_2*0  e-  anti-nu_e                         PHOTOS ISGW2; #LLSW 0.71 -1.6 -0.5 2.9;
+0.054900000   D*0  e-  anti-nu_e                           BGL 0.02596 -0.06049 0.01311 0.01713 0.00753 -0.09346; #FF values taken from [arxiv:2008.09341]
+0.023100000   D0  e-  anti-nu_e                            BGL 0.0126 -0.094 0.34 -0.1 0.0115 -0.057 0.12 0.4;    #[Belle measurement: 1510.03657]
+0.007570000   D_10  e-  anti-nu_e                          LLSW 0.71 -1.6 -0.5 2.9;
+0.003890000   D_0*0  e-  anti-nu_e                         LLSW 0.68 -0.2 0.3;;
+0.004310000   D'_10  e-  anti-nu_e                         LLSW 0.68 -0.2 0.3;;
+0.003730000   D_2*0  e-  anti-nu_e                         LLSW 0.71 -1.6 -0.5 2.9;
 # The measured modes are already saturated by B->X_clnu; X_c->D(*)pi.
 # The values below give a rough estimate of max. allowed BF taking into uncertainties.
-0.001000000   D*+  pi-  e-  anti-nu_e                      PHOTOS GOITY_ROBERTS;
-0.000500000   D*0  pi0  e-  anti-nu_e                      PHOTOS GOITY_ROBERTS;
-0.001000000   D+  pi-  e-  anti-nu_e                       PHOTOS GOITY_ROBERTS;
-0.000500000   D0  pi0  e-  anti-nu_e                       PHOTOS GOITY_ROBERTS;
+0.001000000   D*+  pi-  e-  anti-nu_e                      GOITY_ROBERTS;
+0.000500000   D*0  pi0  e-  anti-nu_e                      GOITY_ROBERTS;
+0.001000000   D+  pi-  e-  anti-nu_e                       GOITY_ROBERTS;
+0.000500000   D0  pi0  e-  anti-nu_e                       GOITY_ROBERTS;
 # The B->Dpipilnu is the measured rate not covered by B->D_1lnu; D_1->Dpipi; modes with pi0 are inferred assuming Isospin symmetry.
-0.000230000   D0  pi+  pi-  e-  anti-nu_e                  PHOTOS PHSP;
-0.000150000   D+  pi-  pi0  e-  anti-nu_e                  PHOTOS PHSP;
-0.000150000   D0  pi0  pi0  e-  anti-nu_e                  PHOTOS PHSP;
+0.000230000   D0  pi+  pi-  e-  anti-nu_e                  PHSP;
+0.000150000   D+  pi-  pi0  e-  anti-nu_e                  PHSP;
+0.000150000   D0  pi0  pi0  e-  anti-nu_e                  PHSP;
 # The B->D*pipilnu modes with pi0 are inferred assuming Isospin symmetry.
-0.001130000   D*0  pi+  pi-  e-  anti-nu_e                 PHOTOS PHSP;
-0.000750000   D*+  pi-  pi0  e-  anti-nu_e                 PHOTOS PHSP;
-0.000750000   D*0  pi0  pi0  e-  anti-nu_e                 PHOTOS PHSP;
+0.001130000   D*0  pi+  pi-  e-  anti-nu_e                 PHSP;
+0.000750000   D*+  pi-  pi0  e-  anti-nu_e                 PHSP;
+0.000750000   D*0  pi0  pi0  e-  anti-nu_e                 PHSP;
 # D_s(*)K l nu taken from PDG 2017.
-0.000300000   D_s*+  K-  e-  anti-nu_e                     PHOTOS PHSP;
-0.000300000   D_s+  K-  e-  anti-nu_e                      PHOTOS PHSP;
+0.000300000   D_s*+  K-  e-  anti-nu_e                     PHSP;
+0.000300000   D_s+  K-  e-  anti-nu_e                      PHSP;
 # Fill the gap between inclusive B->X_clnu and sum of exclusive with hypothetical decay (unmeasured).
-0.002010000   D0  eta  e-  anti-nu_e                       PHOTOS PHSP;
-0.002010000   D*0  eta  e-  anti-nu_e                      PHOTOS PHSP;
+0.002010000   D0  eta  e-  anti-nu_e                       PHSP;
+0.002010000   D*0  eta  e-  anti-nu_e                      PHSP;
 
-0.054900000   D*0  mu-  anti-nu_mu                         PHOTOS   HQET2 1.207 0.920 1.406 0.853; #BGL 0.02596 -0.06049 0.01311 0.01713 0.00753 -0.09346; #FF values taken from [arxiv:2008.09341]
-0.023100000   D0  mu-  anti-nu_mu                          PHOTOS   HQET2 1.185 1.081;  #BGL 0.0126 -0.094 0.34 -0.1 0.0115 -0.057 0.12 0.4;    #[Belle measurement: 1510.03657]
-0.007570000   D_10  mu-  anti-nu_mu                        PHOTOS ISGW2; #LLSW 0.71 -1.6 -0.5 2.9;
-0.003890000   D_0*0  mu-  anti-nu_mu                       PHOTOS ISGW2; #LLSW 0.68 -0.2 0.3;
-0.004310000   D'_10  mu-  anti-nu_mu                       PHOTOS ISGW2; #LLSW 0.68 -0.2 0.3;
-0.003730000   D_2*0  mu-  anti-nu_mu                       PHOTOS ISGW2; #LLSW 0.71 -1.6 -0.5 2.9;
+0.054900000   D*0  mu-  anti-nu_mu                         BGL 0.02596 -0.06049 0.01311 0.01713 0.00753 -0.09346; #FF values taken from [arxiv:2008.09341]
+0.023100000   D0  mu-  anti-nu_mu                          BGL 0.0126 -0.094 0.34 -0.1 0.0115 -0.057 0.12 0.4;    #[Belle measurement: 1510.03657]
+0.007570000   D_10  mu-  anti-nu_mu                        LLSW 0.71 -1.6 -0.5 2.9;
+0.003890000   D_0*0  mu-  anti-nu_mu                       LLSW 0.68 -0.2 0.3;
+0.004310000   D'_10  mu-  anti-nu_mu                       LLSW 0.68 -0.2 0.3;
+0.003730000   D_2*0  mu-  anti-nu_mu                       LLSW 0.71 -1.6 -0.5 2.9;
 # The measured modes are already saturated by B->X_clnu; X_c->D(*)pi.
 # The values below give a rough estimate of max. allowed BF taking into uncertainties.
-0.001000000   D*+  pi-  mu-  anti-nu_mu                    PHOTOS GOITY_ROBERTS;
-0.000500000   D*0  pi0  mu-  anti-nu_mu                    PHOTOS GOITY_ROBERTS;
-0.001000000   D+  pi-  mu-  anti-nu_mu                     PHOTOS GOITY_ROBERTS;
-0.000500000   D0  pi0  mu-  anti-nu_mu                     PHOTOS GOITY_ROBERTS;
+0.001000000   D*+  pi-  mu-  anti-nu_mu                    GOITY_ROBERTS;
+0.000500000   D*0  pi0  mu-  anti-nu_mu                    GOITY_ROBERTS;
+0.001000000   D+  pi-  mu-  anti-nu_mu                     GOITY_ROBERTS;
+0.000500000   D0  pi0  mu-  anti-nu_mu                     GOITY_ROBERTS;
 # The B->Dpipilnu is the measured rate not covered by B->D_1lnu; D_1->Dpipi; modes with pi0 are inferred assuming Isospin symmetry.
-0.000230000   D0  pi+  pi-  mu-  anti-nu_mu                PHOTOS PHSP;
-0.000150000   D+  pi-  pi0  mu-  anti-nu_mu                PHOTOS PHSP;
-0.000150000   D0  pi0  pi0  mu-  anti-nu_mu                PHOTOS PHSP;
+0.000230000   D0  pi+  pi-  mu-  anti-nu_mu                PHSP;
+0.000150000   D+  pi-  pi0  mu-  anti-nu_mu                PHSP;
+0.000150000   D0  pi0  pi0  mu-  anti-nu_mu                PHSP;
 # The B->D*pipilnu modes with pi0 are inferred assuming Isospin symmetry.
-0.001130000   D*0  pi+  pi-  mu-  anti-nu_mu               PHOTOS PHSP;
-0.000750000   D*+  pi-  pi0  mu-  anti-nu_mu               PHOTOS PHSP;
-0.000750000   D*0  pi0  pi0  mu-  anti-nu_mu               PHOTOS PHSP;
+0.001130000   D*0  pi+  pi-  mu-  anti-nu_mu               PHSP;
+0.000750000   D*+  pi-  pi0  mu-  anti-nu_mu               PHSP;
+0.000750000   D*0  pi0  pi0  mu-  anti-nu_mu               PHSP;
 # D_s(*)K l nu taken from PDG 2017.
-0.000300000   D_s*+  K-  mu-  anti-nu_mu                   PHOTOS PHSP;
-0.000300000   D_s+  K-  mu-  anti-nu_mu                    PHOTOS PHSP;
+0.000300000   D_s*+  K-  mu-  anti-nu_mu                   PHSP;
+0.000300000   D_s+  K-  mu-  anti-nu_mu                    PHSP;
 # Fill the gap between inclusive B->X_clnu and sum of exclusive with hypothetical decay (unmeasured).
-0.002010000   D0  eta  mu-  anti-nu_mu                     PHOTOS PHSP;
-0.002010000   D*0  eta  mu-  anti-nu_mu                    PHOTOS PHSP;
+0.002010000   D0  eta  mu-  anti-nu_mu                     PHSP;
+0.002010000   D*0  eta  mu-  anti-nu_mu                    PHSP;
 
 # b -> c tau nu
 #
 # D(*)0 tau nu: FF values taken from HFLAV 2016 (1612.07233); BF based on the HFLAV theory average of R(D/D*) of 0.299 and 0.258 and our D/D* l nu BFs in the MC.
-0.014164200   D*0  tau-  anti-nu_tau                       PHOTOS HQET2 0.912 1.205 1.15 1.404 0.854; #[BF update - PG 09/2020]
-0.006906900   D0  tau-  anti-nu_tau                        PHOTOS HQET2 1.0541 1.128 1.0;             #[BF update - PG 09/2020]
+0.014164200   D*0  tau-  anti-nu_tau                       HQET3 0.912 1.205 1.15 1.404 0.854; #[BF update - PG 09/2020]
+0.006906900   D0  tau-  anti-nu_tau                        HQET3 1.0541 1.128 1.0;             #[BF update - PG 09/2020]
 
-0.001300000   D_10  tau-  anti-nu_tau                      PHOTOS ISGW2; #LLSW 0.71 -1.6 -0.5 2.9;
-0.001300000   D_0*0  tau-  anti-nu_tau                     PHOTOS ISGW2; #LLSW 0.68 -0.2 0.3;
-0.002000000   D'_10  tau-  anti-nu_tau                     PHOTOS ISGW2; #LLSW 0.68 -0.2 0.3;
-0.002000000   D_2*0  tau-  anti-nu_tau                     PHOTOS ISGW2; #LLSW 0.71 -1.6 -0.5 2.9;
+0.001300000   D_10  tau-  anti-nu_tau                      LLSW 0.71 -1.6 -0.5 2.9;
+0.001300000   D_0*0  tau-  anti-nu_tau                     LLSW 0.68 -0.2 0.3;
+0.002000000   D'_10  tau-  anti-nu_tau                     LLSW 0.68 -0.2 0.3;
+0.002000000   D_2*0  tau-  anti-nu_tau                     LLSW 0.71 -1.6 -0.5 2.9;
 
 # B -> cc= s          sum = 1.92%
 #
@@ -5773,46 +5773,46 @@ Decay B-
 # b -> u l nu
 #
 # pi: FF values from HFLAV 2016.
-0.000078000   pi0  e-  anti-nu_e                           PHOTOS  ISGW2; #BCL 0.419 -0.495 -0.43 0.22 0.510 -1.700 1.53 4.52;
-0.000078000   pi0  mu-  anti-nu_mu                         PHOTOS  ISGW2; #BCL 0.419 -0.495 -0.43 0.22 0.510 -1.700 1.53 4.52;
+0.000078000   pi0  e-  anti-nu_e                           BCL 0.419 -0.495 -0.43 0.22 0.510 -1.700 1.53 4.52;
+0.000078000   pi0  mu-  anti-nu_mu                         BCL 0.419 -0.495 -0.43 0.22 0.510 -1.700 1.53 4.52;
 
-0.000038000   eta  e-  anti-nu_e                           PHOTOS ISGW2; #[PDG2017]
-0.000038000   eta  mu-  anti-nu_mu                         PHOTOS ISGW2; #[PDG2017]
+0.000038000   eta  e-  anti-nu_e                           ISGW2; #[PDG2017]
+0.000038000   eta  mu-  anti-nu_mu                         ISGW2; #[PDG2017]
 
 # rho, omega: FF values from a combined fit on LCSR prediction (1203.1359) and measurements from Belle (1306.2781) and BaBar (1005.3288).
 # fit results for BCL expansion coefficients from (2104.05739) #[BCL model update - KMA 06/2022]
-0.000158000   rho0  e-  anti-nu_e                          PHOTOS  ISGW2; #BCL -0.86 1.43 0.26 0.38 0.16 0.29 0.72 0.37 0.33 -0.87 1.88;
-0.000158000   rho0  mu-  anti-nu_mu                        PHOTOS  ISGW2; #BCL -0.86 1.43 0.26 0.38 0.16 0.29 0.72 0.37 0.33 -0.87 1.88;
-0.000119000   omega  e-  anti-nu_e                         PHOTOS  ISGW2; #BCL -0.94 1.78 0.24 0.30 0.00 0.25 0.54 -0.03 0.31 -0.89 1.81;
-0.000119000   omega  mu-  anti-nu_mu                       PHOTOS  ISGW2; #BCL -0.94 1.78 0.24 0.30 0.00 0.25 0.54 -0.03 0.31 -0.89 1.81;
+0.000158000   rho0  e-  anti-nu_e                          BCL -0.86 1.43 0.26 0.38 0.16 0.29 0.72 0.37 0.33 -0.87 1.88;
+0.000158000   rho0  mu-  anti-nu_mu                        BCL -0.86 1.43 0.26 0.38 0.16 0.29 0.72 0.37 0.33 -0.87 1.88;
+0.000119000   omega  e-  anti-nu_e                         BCL -0.94 1.78 0.24 0.30 0.00 0.25 0.54 -0.03 0.31 -0.89 1.81;
+0.000119000   omega  mu-  anti-nu_mu                       BCL -0.94 1.78 0.24 0.30 0.00 0.25 0.54 -0.03 0.31 -0.89 1.81;
 
-0.000023000   eta'  e-  anti-nu_e                          PHOTOS ISGW2; #[PDG2017]
-0.000023000   eta'  mu-  anti-nu_mu                        PHOTOS ISGW2; #[PDG2017]
-0.000000000   D(2S)0  e-  anti-nu_e                        PHOTOS ISGW2;
-0.000000000   D(2S)0  mu-  anti-nu_mu                      PHOTOS ISGW2;
-0.000000000   D*(2S)0  e-  anti-nu_e                       PHOTOS ISGW2;
-0.000000000   D*(2S)0  mu-  anti-nu_mu                     PHOTOS ISGW2;
-0.001724000   Xu0  e-  anti-nu_e                           PHOTOS VUB 4.8 1.29 0.22 20 0.30 0.54 1.20 0.95 1.26 0.78 1.34 0.98 1.41 0.91 1.48 1.23 1.55 1.36 1.61 1.39 1.67 1.38 1.73 1.43 1.79 1.41 1.84 1.42 1.90 1.45 1.95 1.40 2.00 1.42 2.50 1.31 3.00 1.36 3.50 1.15 4.00 1.01 4.50 1.51; #[PDG2017]
-0.001724000   Xu0  mu-  anti-nu_mu                         PHOTOS VUB 4.8 1.29 0.22 20 0.30 0.54 1.20 0.95 1.26 0.78 1.34 0.98 1.41 0.91 1.48 1.23 1.55 1.36 1.61 1.39 1.67 1.38 1.73 1.43 1.79 1.41 1.84 1.42 1.90 1.45 1.95 1.40 2.00 1.42 2.50 1.31 3.00 1.36 3.50 1.15 4.00 1.01 4.50 1.51; #[PDG2017]
+0.000023000   eta'  e-  anti-nu_e                          ISGW2; #[PDG2017]
+0.000023000   eta'  mu-  anti-nu_mu                        ISGW2; #[PDG2017]
+0.000000000   D(2S)0  e-  anti-nu_e                        ISGW2;
+0.000000000   D(2S)0  mu-  anti-nu_mu                      ISGW2;
+0.000000000   D*(2S)0  e-  anti-nu_e                       ISGW2;
+0.000000000   D*(2S)0  mu-  anti-nu_mu                     ISGW2;
+0.001724000   Xu0  e-  anti-nu_e                           VUB 4.8 1.29 0.22 20 0.30 0.54 1.20 0.95 1.26 0.78 1.34 0.98 1.41 0.91 1.48 1.23 1.55 1.36 1.61 1.39 1.67 1.38 1.73 1.43 1.79 1.41 1.84 1.42 1.90 1.45 1.95 1.40 2.00 1.42 2.50 1.31 3.00 1.36 3.50 1.15 4.00 1.01 4.50 1.51; #[PDG2017]
+0.001724000   Xu0  mu-  anti-nu_mu                         VUB 4.8 1.29 0.22 20 0.30 0.54 1.20 0.95 1.26 0.78 1.34 0.98 1.41 0.91 1.48 1.23 1.55 1.36 1.61 1.39 1.67 1.38 1.73 1.43 1.79 1.41 1.84 1.42 1.90 1.45 1.95 1.40 2.00 1.42 2.50 1.31 3.00 1.36 3.50 1.15 4.00 1.01 4.50 1.51; #[PDG2017]
 
-0.000050804   pi0  tau-  anti-nu_tau                       PHOTOS  ISGW2; #BCL 0.419 -0.495 -0.43 0.22 0.510 -1.700 1.53 4.52; #Assuming R_pi  = 0.641 (arXiv:1509.06938). #[BF update - PG 09/2020] #[BCL model update - KMA 06/2022]
-0.000084530   rho0  tau-  anti-nu_tau                      PHOTOS  ISGW2; #BCL -0.86 1.43 0.26 0.38 0.16 0.29 0.72 0.37 0.33 -0.87 1.88; #Assuming R_rho = 0.535 (priv. comm. M. Prim). #[BF update - PG 09/2020] #[BCL model update - KMA 06/2022]
-0.000064974   omega  tau-  anti-nu_tau                     PHOTOS  ISGW2; #BCL -0.94 1.78 0.24 0.30 0.00 0.25 0.54 -0.03 0.31 -0.89 1.81; #Assuming R_om  = 0.543 (priv. comm. M. Prim). #[BF update - PG 09/2020] #[BCL model update - KMA 06/2022]
-0.000012000   eta  tau-  anti-nu_tau                       PHOTOS ISGW2;
-0.000018000   eta'  tau-  anti-nu_tau                      PHOTOS ISGW2;
-0.000046000   a_10  tau-  anti-nu_tau                      PHOTOS ISGW2;
-0.000027000   b_10  tau-  anti-nu_tau                      PHOTOS ISGW2;
-0.000004000   a_00  tau-  anti-nu_tau                      PHOTOS ISGW2;
-0.000002000   f_0  tau-  anti-nu_tau                       PHOTOS ISGW2;
-0.000002000   f'_0  tau-  anti-nu_tau                      PHOTOS ISGW2;
-0.000023000   f_1  tau-  anti-nu_tau                       PHOTOS ISGW2;
-0.000023000   f'_1  tau-  anti-nu_tau                      PHOTOS ISGW2;
-0.000013000   h_1  tau-  anti-nu_tau                       PHOTOS ISGW2;
-0.000013000   h'_1  tau-  anti-nu_tau                      PHOTOS ISGW2;
-0.000020000   f_2  tau-  anti-nu_tau                       PHOTOS ISGW2;
-0.000020000   f'_2  tau-  anti-nu_tau                      PHOTOS ISGW2;
-0.000000000   D(2S)0  tau-  anti-nu_tau                    PHOTOS ISGW2;
-0.000000000   D*(2S)0  tau-  anti-nu_tau                   PHOTOS ISGW2;
+0.000050804   pi0  tau-  anti-nu_tau                       BCL 0.419 -0.495 -0.43 0.22 0.510 -1.700 1.53 4.52; #Assuming R_pi  = 0.641 (arXiv:1509.06938). #[BF update - PG 09/2020] #[BCL model update - KMA 06/2022]
+0.000084530   rho0  tau-  anti-nu_tau                      BCL -0.86 1.43 0.26 0.38 0.16 0.29 0.72 0.37 0.33 -0.87 1.88; #Assuming R_rho = 0.535 (priv. comm. M. Prim). #[BF update - PG 09/2020] #[BCL model update - KMA 06/2022]
+0.000064974   omega  tau-  anti-nu_tau                     BCL -0.94 1.78 0.24 0.30 0.00 0.25 0.54 -0.03 0.31 -0.89 1.81; #Assuming R_om  = 0.543 (priv. comm. M. Prim). #[BF update - PG 09/2020] #[BCL model update - KMA 06/2022]
+0.000012000   eta  tau-  anti-nu_tau                       ISGW2;
+0.000018000   eta'  tau-  anti-nu_tau                      ISGW2;
+0.000046000   a_10  tau-  anti-nu_tau                      ISGW2;
+0.000027000   b_10  tau-  anti-nu_tau                      ISGW2;
+0.000004000   a_00  tau-  anti-nu_tau                      ISGW2;
+0.000002000   f_0  tau-  anti-nu_tau                       ISGW2;
+0.000002000   f'_0  tau-  anti-nu_tau                      ISGW2;
+0.000023000   f_1  tau-  anti-nu_tau                       ISGW2;
+0.000023000   f'_1  tau-  anti-nu_tau                      ISGW2;
+0.000013000   h_1  tau-  anti-nu_tau                       ISGW2;
+0.000013000   h'_1  tau-  anti-nu_tau                      ISGW2;
+0.000020000   f_2  tau-  anti-nu_tau                       ISGW2;
+0.000020000   f'_2  tau-  anti-nu_tau                      ISGW2;
+0.000000000   D(2S)0  tau-  anti-nu_tau                    ISGW2;
+0.000000000   D*(2S)0  tau-  anti-nu_tau                   ISGW2;
 
 # b -> u hadronic (Ref. [B1])
 #
@@ -5839,29 +5839,29 @@ Decay B-
 
 # b -> s l l
 #
-0.000000600   K-  e+  e-                                   PHOTOS BTOSLLBALL;               #Use FLAVIO predicted values. #[BF update - PG 09/2020]
-0.000001300   K*-  e+  e-                                  PHOTOS BTOSLLBALL;               #Use FLAVIO predicted values. #[BF update - PG 09/2020]
-0.000000018   pi-  e+  e-                                  PHOTOS BTOSLLBALL;               #[PDG2016]
-0.000000440   K-  pi+  pi-  e+  e-                         PHOTOS PHSP;                     #[PDG2016]
-0.000000293   K-  pi0  pi0  e+  e-                         PHOTOS PHSP;                     #Via Isospin from mu mu mode. #[PDG2016]
-0.000000079   K-  phi  e+  e-                              PHOTOS PHSP;                     #[PDG2016]
-0.000003838   anti-Xsu  e+  e-                             PHOTOS BTOXSLL 4.8 0.2 0.0 0.41; #BF = 6.7e-6 -Sum of exclusive b -> s e e modes. #[PDG2016]
-0.000000600   K-  mu+  mu-                                 PHOTOS BTOSLLBALL;               #Use FLAVIO predicted values. #[BF update - PG 09/2020]
-0.000001290   K*-  mu+  mu-                                PHOTOS BTOSLLBALL;               #Use FLAVIO predicted values. #[BF update - PG 09/2020]
-0.000000018   pi-  mu+  mu-                                PHOTOS BTOSLLBALL;               #[PDG2016]
-0.000000430   K-  pi+  pi-  mu+  mu-                       PHOTOS PHSP;                     #[BF update - PG 09/2020]
-0.000000293   K-  pi0  pi0  mu+  mu-                       PHOTOS PHSP;                     #Via isospin. #[PDG2016]
-0.000000079   K-  phi  mu+  mu-                            PHOTOS PHSP;                     #[PDG2016]
-0.000002135   anti-Xsu  mu+  mu-                           PHOTOS BTOXSLL 4.8 0.2 0.0 0.41; #BF = 4.3e-6 - Sum of exclusive b -> s mu mu modes. #[PDG2016]
-0.000000100   K-  tau+  tau-                               PHOTOS BTOSLLBALL;
-0.000000200   K*-  tau+  tau-                              PHOTOS BTOSLLBALL;
-0.000000200   anti-Xsu  tau+  tau-                         PHOTOS BTOXSLL 4.8 0.2 0.0 0.41;
+0.000000600   K-  e+  e-                                   BTOSLLBALL;               #Use FLAVIO predicted values. #[BF update - PG 09/2020]
+0.000001300   K*-  e+  e-                                  BTOSLLBALL;               #Use FLAVIO predicted values. #[BF update - PG 09/2020]
+0.000000018   pi-  e+  e-                                  BTOSLLBALL;               #[PDG2016]
+0.000000440   K-  pi+  pi-  e+  e-                         PHSP;                     #[PDG2016]
+0.000000293   K-  pi0  pi0  e+  e-                         PHSP;                     #Via Isospin from mu mu mode. #[PDG2016]
+0.000000079   K-  phi  e+  e-                              PHSP;                     #[PDG2016]
+0.000003838   anti-Xsu  e+  e-                             BTOXSLL 4.8 0.2 0.0 0.41; #BF = 6.7e-6 -Sum of exclusive b -> s e e modes. #[PDG2016]
+0.000000600   K-  mu+  mu-                                 BTOSLLBALL;               #Use FLAVIO predicted values. #[BF update - PG 09/2020]
+0.000001290   K*-  mu+  mu-                                BTOSLLBALL;               #Use FLAVIO predicted values. #[BF update - PG 09/2020]
+0.000000018   pi-  mu+  mu-                                BTOSLLBALL;               #[PDG2016]
+0.000000430   K-  pi+  pi-  mu+  mu-                       PHSP;                     #[BF update - PG 09/2020]
+0.000000293   K-  pi0  pi0  mu+  mu-                       PHSP;                     #Via isospin. #[PDG2016]
+0.000000079   K-  phi  mu+  mu-                            PHSP;                     #[PDG2016]
+0.000002135   anti-Xsu  mu+  mu-                           BTOXSLL 4.8 0.2 0.0 0.41; #BF = 4.3e-6 - Sum of exclusive b -> s mu mu modes. #[PDG2016]
+0.000000100   K-  tau+  tau-                               BTOSLLBALL;
+0.000000200   K*-  tau+  tau-                              BTOSLLBALL;
+0.000000200   anti-Xsu  tau+  tau-                         BTOXSLL 4.8 0.2 0.0 0.41;
 
 # b -> l nu
 #
-0.000109000   tau-  anti-nu_tau                            PHOTOS SLN;
-0.000000000   mu-  anti-nu_mu                              PHOTOS SLN;
-0.000000000   e-  anti-nu_e                                PHOTOS SLN;
+0.000109000   tau-  anti-nu_tau                            SLN;
+0.000000000   mu-  anti-nu_mu                              SLN;
+0.000000000   e-  anti-nu_e                                SLN;
 
 # Exclusive hadronic b -> u
 #
@@ -6998,42 +6998,42 @@ CDecay anti-B_s*0
 Decay B_s0
 #                                        b --> c  (l nu)
 #                                        Sum = 24.5%
-0.021000000   D_s-  e+  nu_e                               PHOTOS ISGW2;
-0.049000000   D_s*-  e+  nu_e                              PHOTOS ISGW2;
-0.004000000   D_s1-  e+  nu_e                              PHOTOS ISGW2;
-0.004000000   D_s0*-  e+  nu_e                             PHOTOS ISGW2;
-0.007000000   D'_s1-  e+  nu_e                             PHOTOS ISGW2;
-0.007000000   D_s2*-  e+  nu_e                             PHOTOS ISGW2;
-0.021000000   D_s-  mu+  nu_mu                             PHOTOS ISGW2;
-0.049000000   D_s*-  mu+  nu_mu                            PHOTOS ISGW2;
-0.004000000   D_s1-  mu+  nu_mu                            PHOTOS ISGW2;
-0.004000000   D_s0*-  mu+  nu_mu                           PHOTOS ISGW2;
-0.007000000   D'_s1-  mu+  nu_mu                           PHOTOS ISGW2;
-0.007000000   D_s2*-  mu+  nu_mu                           PHOTOS ISGW2;
-0.008000000   D_s-  tau+  nu_tau                           PHOTOS ISGW2;
-0.016000000   D_s*-  tau+  nu_tau                          PHOTOS ISGW2;
-0.001800000   D_s1-  tau+  nu_tau                          PHOTOS ISGW2;
-0.001800000   D_s0*-  tau+  nu_tau                         PHOTOS ISGW2;
-0.002800000   D'_s1-  tau+  nu_tau                         PHOTOS ISGW2;
-0.002800000   D_s2*-  tau+  nu_tau                         PHOTOS ISGW2;
+0.021000000   D_s-  e+  nu_e                               ISGW2;
+0.049000000   D_s*-  e+  nu_e                              ISGW2;
+0.004000000   D_s1-  e+  nu_e                              ISGW2;
+0.004000000   D_s0*-  e+  nu_e                             ISGW2;
+0.007000000   D'_s1-  e+  nu_e                             ISGW2;
+0.007000000   D_s2*-  e+  nu_e                             ISGW2;
+0.021000000   D_s-  mu+  nu_mu                             ISGW2;
+0.049000000   D_s*-  mu+  nu_mu                            ISGW2;
+0.004000000   D_s1-  mu+  nu_mu                            ISGW2;
+0.004000000   D_s0*-  mu+  nu_mu                           ISGW2;
+0.007000000   D'_s1-  mu+  nu_mu                           ISGW2;
+0.007000000   D_s2*-  mu+  nu_mu                           ISGW2;
+0.008000000   D_s-  tau+  nu_tau                           ISGW2;
+0.016000000   D_s*-  tau+  nu_tau                          ISGW2;
+0.001800000   D_s1-  tau+  nu_tau                          ISGW2;
+0.001800000   D_s0*-  tau+  nu_tau                         ISGW2;
+0.002800000   D'_s1-  tau+  nu_tau                         ISGW2;
+0.002800000   D_s2*-  tau+  nu_tau                         ISGW2;
 
 #fkw 5/04/01 changed these (above) to account for taking out non-res
-#0.0070   D_s-     tau+   nu_tau              PHOTOS ISGW2;
-#0.0150   D_s*-    tau+   nu_tau              PHOTOS ISGW2;
-#0.0013   D_s1-    tau+   nu_tau              PHOTOS ISGW2;
-#0.0013   D_s0*-   tau+   nu_tau              PHOTOS ISGW2;
-#0.0023   D'_s1-   tau+   nu_tau              PHOTOS ISGW2;
-#0.0023   D_s2*-   tau+   nu_tau              PHOTOS ISGW2;
+#0.0070   D_s-     tau+   nu_tau              ISGW2;
+#0.0150   D_s*-    tau+   nu_tau              ISGW2;
+#0.0013   D_s1-    tau+   nu_tau              ISGW2;
+#0.0013   D_s0*-   tau+   nu_tau              ISGW2;
+#0.0023   D'_s1-   tau+   nu_tau              ISGW2;
+#0.0023   D_s2*-   tau+   nu_tau              ISGW2;
 
 # fkw 4/28/00 the next few are decays where a u\bar u or d\bar d is popped
 #             between the charm quark and the spectator. I can thus not
 #             just replace a D by a Ds as above when going from Bd to Bs.
 #
 # fkw 5/04/01 Had to take non-res out because it crashed EvtGen.
-#0.0010      anti-D*0      K-         tau+    nu_tau           PHOTOS GOITY_ROBERTS;
-#0.0010      D*-           anti-K0    tau+    nu_tau           PHOTOS GOITY_ROBERTS;
-#0.0010      anti-D0       K-         tau+    nu_tau           PHOTOS GOITY_ROBERTS;
-#0.0010      D-            anti-K0    tau+    nu_tau           PHOTOS GOITY_ROBERTS;
+#0.0010      anti-D*0      K-         tau+    nu_tau           GOITY_ROBERTS;
+#0.0010      D*-           anti-K0    tau+    nu_tau           GOITY_ROBERTS;
+#0.0010      anti-D0       K-         tau+    nu_tau           GOITY_ROBERTS;
+#0.0010      D-            anti-K0    tau+    nu_tau           GOITY_ROBERTS;
 
 # fkw 4/28/00 B0 -> TAU D PI0 = 1/2 of TAU D PI- because of pi0 wave function
 #             However, the same factor of 1/2 doesn't apply to BS0 !!!
@@ -7337,15 +7337,15 @@ Decay B_s0
 0.004891245   anti-s  s                                    PYTHIA 91;
 
 # fkw 5/10/00 the b->ulnu decays are loosely modelled according to B0 in EvtGen
-0.000200000   K-  e+  nu_e                                 PHOTOS ISGW2;
-0.000300000   K*-  e+  nu_e                                PHOTOS ISGW2;
-0.000300000   K_1-  e+  nu_e                               PHOTOS ISGW2;
-0.000200000   K'_1-  e+  nu_e                              PHOTOS ISGW2;
+0.000200000   K-  e+  nu_e                                 ISGW2;
+0.000300000   K*-  e+  nu_e                                ISGW2;
+0.000300000   K_1-  e+  nu_e                               ISGW2;
+0.000200000   K'_1-  e+  nu_e                              ISGW2;
 #
-0.000200000   K-  mu+  nu_mu                               PHOTOS ISGW2;
-0.000300000   K*-  mu+  nu_mu                              PHOTOS ISGW2;
-0.000300000   K_1-  mu+  nu_mu                             PHOTOS ISGW2;
-0.000200000   K'_1-  mu+  nu_mu                            PHOTOS ISGW2;
+0.000200000   K-  mu+  nu_mu                               ISGW2;
+0.000300000   K*-  mu+  nu_mu                              ISGW2;
+0.000300000   K_1-  mu+  nu_mu                             ISGW2;
+0.000200000   K'_1-  mu+  nu_mu                            ISGW2;
 # -------------
 # 2e-3 for charmless semi-leptonic
 
@@ -7427,14 +7427,14 @@ Decay B_s0
 
 # decays that go via b->d penguins
 #PR LHCb add Bs -> mu+ mu-
-0.000000003   mu+  mu-                                     PHOTOS PHSP;
+0.000000003   mu+  mu-                                     PHSP;
 #PR LHCb 04/08/2004 add Bs -> tau+ tau- (BR not to take too seriously)
-0.000000002   tau+  tau-                                   PHOTOS PHSP;
+0.000000002   tau+  tau-                                   PHSP;
 # PR LHCb 04/05/2004 : add Bs -> phi gamma
 0.000057000   phi  gamma                                   SVP_HELAMP 1.0 0.0 1.0 0.0;
 # PR LHCb 04/08/2004 : add Bs -> phi mu mu, phi e e
-0.000002300   phi  e+  e-                                  PHOTOS BTOSLLALI;
-0.000002300   phi  mu+  mu-                                PHOTOS BTOSLLALI;
+0.000002300   phi  e+  e-                                  BTOSLLALI;
+0.000002300   phi  mu+  mu-                                BTOSLLALI;
 # PR LHCb 16 Apr 2004 : add Bs -> gamma gamma
 0.000000500   gamma  gamma                                 PHSP;
 #--------------
@@ -7453,42 +7453,42 @@ Enddecay
 Decay anti-B_s0
 #                                        b --> c  (l nu)
 #                                        Sum = 24.5%
-0.021000000   D_s+  e-  anti-nu_e                          PHOTOS ISGW2;
-0.049000000   D_s*+  e-  anti-nu_e                         PHOTOS ISGW2;
-0.004000000   D_s1+  e-  anti-nu_e                         PHOTOS ISGW2;
-0.004000000   D_s0*+  e-  anti-nu_e                        PHOTOS ISGW2;
-0.007000000   D'_s1+  e-  anti-nu_e                        PHOTOS ISGW2;
-0.007000000   D_s2*+  e-  anti-nu_e                        PHOTOS ISGW2;
-0.021000000   D_s+  mu-  anti-nu_mu                        PHOTOS ISGW2;
-0.049000000   D_s*+  mu-  anti-nu_mu                       PHOTOS ISGW2;
-0.004000000   D_s1+  mu-  anti-nu_mu                       PHOTOS ISGW2;
-0.004000000   D_s0*+  mu-  anti-nu_mu                      PHOTOS ISGW2;
-0.007000000   D'_s1+  mu-  anti-nu_mu                      PHOTOS ISGW2;
-0.007000000   D_s2*+  mu-  anti-nu_mu                      PHOTOS ISGW2;
-0.008000000   D_s+  tau-  anti-nu_tau                      PHOTOS ISGW2;
-0.016000000   D_s*+  tau-  anti-nu_tau                     PHOTOS ISGW2;
-0.001800000   D_s1+  tau-  anti-nu_tau                     PHOTOS ISGW2;
-0.001800000   D_s0*+  tau-  anti-nu_tau                    PHOTOS ISGW2;
-0.002800000   D'_s1+  tau-  anti-nu_tau                    PHOTOS ISGW2;
-0.002800000   D_s2*+  tau-  anti-nu_tau                    PHOTOS ISGW2;
+0.021000000   D_s+  e-  anti-nu_e                          ISGW2;
+0.049000000   D_s*+  e-  anti-nu_e                         ISGW2;
+0.004000000   D_s1+  e-  anti-nu_e                         ISGW2;
+0.004000000   D_s0*+  e-  anti-nu_e                        ISGW2;
+0.007000000   D'_s1+  e-  anti-nu_e                        ISGW2;
+0.007000000   D_s2*+  e-  anti-nu_e                        ISGW2;
+0.021000000   D_s+  mu-  anti-nu_mu                        ISGW2;
+0.049000000   D_s*+  mu-  anti-nu_mu                       ISGW2;
+0.004000000   D_s1+  mu-  anti-nu_mu                       ISGW2;
+0.004000000   D_s0*+  mu-  anti-nu_mu                      ISGW2;
+0.007000000   D'_s1+  mu-  anti-nu_mu                      ISGW2;
+0.007000000   D_s2*+  mu-  anti-nu_mu                      ISGW2;
+0.008000000   D_s+  tau-  anti-nu_tau                      ISGW2;
+0.016000000   D_s*+  tau-  anti-nu_tau                     ISGW2;
+0.001800000   D_s1+  tau-  anti-nu_tau                     ISGW2;
+0.001800000   D_s0*+  tau-  anti-nu_tau                    ISGW2;
+0.002800000   D'_s1+  tau-  anti-nu_tau                    ISGW2;
+0.002800000   D_s2*+  tau-  anti-nu_tau                    ISGW2;
 
 #fkw 5/04/01 changed these (above) to account for taking out non-res
-#0.0070   D_s+     tau-   anti-nu_tau         PHOTOS ISGW2;
-#0.0150   D_s*+    tau-   anti-nu_tau         PHOTOS ISGW2;
-#0.0013   D_s1+    tau-   anti-nu_tau         PHOTOS ISGW2;
-#0.0013   D_s0*+   tau-   anti-nu_tau         PHOTOS ISGW2;
-#0.0023   D'_s1+   tau-   anti-nu_tau         PHOTOS ISGW2;
-#0.0023   D_s2*+   tau-   anti-nu_tau         PHOTOS ISGW2;
+#0.0070   D_s+     tau-   anti-nu_tau         ISGW2;
+#0.0150   D_s*+    tau-   anti-nu_tau         ISGW2;
+#0.0013   D_s1+    tau-   anti-nu_tau         ISGW2;
+#0.0013   D_s0*+   tau-   anti-nu_tau         ISGW2;
+#0.0023   D'_s1+   tau-   anti-nu_tau         ISGW2;
+#0.0023   D_s2*+   tau-   anti-nu_tau         ISGW2;
 
 # fkw 4/28/00 the next few are decays where a u\bar u or d\bar d is popped
 #             between the charm quark and the spectator. I can thus not
 #             just replace a D by a Ds as above when going from Bd to Bs.
 #
 # fkw 5/04/01 Had to take these out because they crash EvtGen.
-#0.0010   D*0    K+  tau-   anti-nu_tau       PHOTOS GOITY_ROBERTS;
-#0.0010   D*+    K0  tau-   anti-nu_tau       PHOTOS GOITY_ROBERTS;
-#0.0010   D0     K+  tau-   anti-nu_tau       PHOTOS GOITY_ROBERTS;
-#0.0010   D+     K0  tau-   anti-nu_tau       PHOTOS GOITY_ROBERTS;
+#0.0010   D*0    K+  tau-   anti-nu_tau       GOITY_ROBERTS;
+#0.0010   D*+    K0  tau-   anti-nu_tau       GOITY_ROBERTS;
+#0.0010   D0     K+  tau-   anti-nu_tau       GOITY_ROBERTS;
+#0.0010   D+     K0  tau-   anti-nu_tau       GOITY_ROBERTS;
 
 # fkw 4/28/00 B0B -> TAU D PI0 = 1/2 of TAU D PI+ because of pi0 wave function
 #             However, the same factor of 1/2 doesn't apply to BSB !!!
@@ -7792,15 +7792,15 @@ Decay anti-B_s0
 0.004891245   s  anti-s                                    PYTHIA 91;
 
 # fkw 5/10/00 the b->ulnu decays are loosely modelled according to B0 in EvtGen
-0.000200000   K+  e-  anti-nu_e                            PHOTOS ISGW2;
-0.000300000   K*+  e-  anti-nu_e                           PHOTOS ISGW2;
-0.000300000   K_1+  e-  anti-nu_e                          PHOTOS ISGW2;
-0.000200000   K'_1+  e-  anti-nu_e                         PHOTOS ISGW2;
+0.000200000   K+  e-  anti-nu_e                            ISGW2;
+0.000300000   K*+  e-  anti-nu_e                           ISGW2;
+0.000300000   K_1+  e-  anti-nu_e                          ISGW2;
+0.000200000   K'_1+  e-  anti-nu_e                         ISGW2;
 #
-0.000200000   K+  mu-  anti-nu_mu                          PHOTOS ISGW2;
-0.000300000   K*+  mu-  anti-nu_mu                         PHOTOS ISGW2;
-0.000300000   K_1+  mu-  anti-nu_mu                        PHOTOS ISGW2;
-0.000200000   K'_1+  mu-  anti-nu_mu                       PHOTOS ISGW2;
+0.000200000   K+  mu-  anti-nu_mu                          ISGW2;
+0.000300000   K*+  mu-  anti-nu_mu                         ISGW2;
+0.000300000   K_1+  mu-  anti-nu_mu                        ISGW2;
+0.000200000   K'_1+  mu-  anti-nu_mu                       ISGW2;
 # -------------
 # 2e-3 for charmless semi-leptonic
 
@@ -7882,14 +7882,14 @@ Decay anti-B_s0
 
 # decays that go via b->d penguins
 # PR LHCb : add Bs -> mu+ mu-
-0.000000003   mu-  mu+                                     PHOTOS PHSP;
+0.000000003   mu-  mu+                                     PHSP;
 #PR LHCb 04/08/2004 add Bs -> tau+ tau- (BR not to take too seriously)
-0.000000002   tau-  tau+                                   PHOTOS PHSP;
+0.000000002   tau-  tau+                                   PHSP;
 # PR LHCb 04/05/2004 : add Bs -> phi gamma
 0.000057000   phi  gamma                                   SVP_HELAMP 1.0 0.0 1.0 0.0;
 # PR LHCb 04/08/2004 : add Bs -> phi mu mu, phi e e
-0.000002300   phi  e-  e+                                  PHOTOS BTOSLLALI;
-0.000002300   phi  mu-  mu+                                PHOTOS BTOSLLALI;
+0.000002300   phi  e-  e+                                  BTOSLLALI;
+0.000002300   phi  mu-  mu+                                BTOSLLALI;
 # PR LHCb 16 apr 2004 : add Bs -> gamma gamma
 0.000000500   gamma  gamma                                 PHSP;
 #--------------
@@ -7913,9 +7913,9 @@ Enddecay
 
 # tau-
 Decay tau-
-0.178175 e-           anti-nu_e      nu_tau PHOTOS TAULNUNU;
-0.000028 e-  e-   e+  anti-nu_e      nu_tau PHOTOS PYTHIA 21;
-0.173937 mu-          anti-nu_mu     nu_tau PHOTOS TAULNUNU;
+0.178175 e-           anti-nu_e      nu_tau TAULNUNU;
+0.000028 e-  e-   e+  anti-nu_e      nu_tau PYTHIA 21;
+0.173937 mu-          anti-nu_mu     nu_tau TAULNUNU;
 0.108164 pi-                         nu_tau TAUSCALARNU;
 0.000353 pi- gamma                   nu_tau PYTHIA 21;
 0.254941 rho-                        nu_tau TAUVECTORNU;
@@ -8020,16 +8020,16 @@ Decay phiR # Created by E. R. Oxford, 03/2020
 0.670337000   K_L0  K_S0                                   VSS;
 0.025651000   eta  gamma                                   VSP_PWAVE;
 0.001347000   pi0  gamma                                   VSP_PWAVE;
-0.000579000   e+  e-                                       PHOTOS VLL;
-0.000562000   mu+  mu-                                     PHOTOS VLL;
+0.000579000   e+  e-                                       VLL;
+0.000562000   mu+  mu-                                     VLL;
 0.000221000   pi0  pi0  gamma                              PHSP;
 0.000631000   f_0  gamma                                   PHSP;
 0.000092000   omega  pi0                                   PHSP;
 0.000008000   pi+  pi-  pi+  pi-                           PHSP;
 0.000142000   pi0  eta  gamma                              PHSP;
 0.000012000   eta'  gamma                                  PHSP;
-0.000225000   eta  e+  e-                                  PHOTOS PHSP;
-0.000022000   pi0  e+  e-                                  PHOTOS PHSP;
+0.000225000   eta  e+  e-                                  PHSP;
+0.000022000   pi0  e+  e-                                  PHSP;
 Enddecay
 
 # Remove K+ K- and pi+ pi- channels to avoid double counting in D Dalitz models
@@ -8089,37 +8089,37 @@ Decay D+
 ###############################################################
 # PDG2020: BF(X e+ nu_e) = (16.07 \pm 0.30)%
 # sum of next 11 lines: 16.250%
-0.054000000   anti-K*0  e+  nu_e                           PHOTOS SLPOLE_DtoKstarlnu; # [PDG2019]
-0.087300000   anti-K0  e+  nu_e                            PHOTOS SLBKPOLE_DtoKlnu; # [PDG2019]
-0.000000000   anti-K_10  e+  nu_e                          PHOTOS ISGW2; # Removed 02/2020
-0.000000000   anti-K_2*0  e+  nu_e                         PHOTOS ISGW2; # Removed 02/2020
-0.003720000   pi0  e+  nu_e                                PHOTOS SLBKPOLE_Dtopilnu; # [PDG2019]
-0.001110000   eta  e+  nu_e                                PHOTOS SLBKPOLE_Dtoetalnu; # [PDG2019]
-0.000200000   eta'  e+  nu_e                               PHOTOS SLBKPOLE_Dtoetaplnu; # [PDG2019]
-0.002180000   rho0  e+  nu_e                               PHOTOS SLPOLE_Dtorholnu; # [PDG2019]
-0.001690000   omega  e+  nu_e                              PHOTOS SLPOLE_Dtoomegalnu; # [PDG2019]
-0.007000000   K-  pi+  e+  nu_e                            PHOTOS PHSP; # [PDG2019]
-0.003500000   anti-K0  pi0  e+  nu_e                       PHOTOS PHSP; # half of K- pi+ e+ nu_e, best estimate
+0.054000000   anti-K*0  e+  nu_e                           SLPOLE_DtoKstarlnu; # [PDG2019]
+0.087300000   anti-K0  e+  nu_e                            SLBKPOLE_DtoKlnu; # [PDG2019]
+0.000000000   anti-K_10  e+  nu_e                          ISGW2; # Removed 02/2020
+0.000000000   anti-K_2*0  e+  nu_e                         ISGW2; # Removed 02/2020
+0.003720000   pi0  e+  nu_e                                SLBKPOLE_Dtopilnu; # [PDG2019]
+0.001110000   eta  e+  nu_e                                SLBKPOLE_Dtoetalnu; # [PDG2019]
+0.000200000   eta'  e+  nu_e                               SLBKPOLE_Dtoetaplnu; # [PDG2019]
+0.002180000   rho0  e+  nu_e                               SLPOLE_Dtorholnu; # [PDG2019]
+0.001690000   omega  e+  nu_e                              SLPOLE_Dtoomegalnu; # [PDG2019]
+0.007000000   K-  pi+  e+  nu_e                            PHSP; # [PDG2019]
+0.003500000   anti-K0  pi0  e+  nu_e                       PHSP; # half of K- pi+ e+ nu_e, best estimate
 
 # PDG2020: BF(X mu+ nu_mu) = (17.6 \pm 3.2)%
 # sum of next 11 lines: 15.385%
-0.052700000   anti-K*0  mu+  nu_mu                         PHOTOS SLPOLE_DtoKstarlnu; # [PDG2019]
-0.087600000   anti-K0  mu+  nu_mu                          PHOTOS SLBKPOLE_DtoKlnu; # [PDG2019]
-0.000000000   anti-K_10  mu+  nu_mu                        PHOTOS ISGW2; # Removed 02/2020
-0.000000000   anti-K_2*0  mu+  nu_mu                       PHOTOS ISGW2; # Removed 02/2020
-0.003500000   pi0  mu+  nu_mu                              PHOTOS SLBKPOLE_Dtopilnu; # [PDG2019]
-0.001110000   eta  mu+  nu_mu                              PHOTOS SLBKPOLE_Dtoetalnu; # set equal to eta e+ nu_e, best estimate
-0.000200000   eta'  mu+  nu_mu                             PHOTOS SLBKPOLE_Dtoetaplnu; # set equal to eta' e+ nu_e, best estimate
-0.002400000   rho0  mu+  nu_mu                             PHOTOS SLPOLE_Dtorholnu; # [PDG2019]
-0.001690000   omega  mu+  nu_mu                            PHOTOS SLPOLE_Dtoomegalnu; # set equal to omega e+ nu_e, best estimate
-0.001900000   K-  pi+  mu+  nu_mu                          PHOTOS PHSP; # [PDG2019]
-0.000950000   anti-K0  pi0  mu+  nu_mu                     PHOTOS PHSP; # half of K- pi+ mu+ nu_mu, best estimate
+0.052700000   anti-K*0  mu+  nu_mu                         SLPOLE_DtoKstarlnu; # [PDG2019]
+0.087600000   anti-K0  mu+  nu_mu                          SLBKPOLE_DtoKlnu; # [PDG2019]
+0.000000000   anti-K_10  mu+  nu_mu                        ISGW2; # Removed 02/2020
+0.000000000   anti-K_2*0  mu+  nu_mu                       ISGW2; # Removed 02/2020
+0.003500000   pi0  mu+  nu_mu                              SLBKPOLE_Dtopilnu; # [PDG2019]
+0.001110000   eta  mu+  nu_mu                              SLBKPOLE_Dtoetalnu; # set equal to eta e+ nu_e, best estimate
+0.000200000   eta'  mu+  nu_mu                             SLBKPOLE_Dtoetaplnu; # set equal to eta' e+ nu_e, best estimate
+0.002400000   rho0  mu+  nu_mu                             SLPOLE_Dtorholnu; # [PDG2019]
+0.001690000   omega  mu+  nu_mu                            SLPOLE_Dtoomegalnu; # set equal to omega e+ nu_e, best estimate
+0.001900000   K-  pi+  mu+  nu_mu                          PHSP; # [PDG2019]
+0.000950000   anti-K0  pi0  mu+  nu_mu                     PHSP; # half of K- pi+ mu+ nu_mu, best estimate
 
 ###############################################################
 # Leptonic modes
 ###############################################################
-0.000374000   mu+  nu_mu                                   PHOTOS SLN; # [PDG2019]
-0.001000000   tau+  nu_tau                                 PHOTOS SLN; # [PDG2019, < 0.0012; theory: 2.76*BF_(D -> mu nu_mu) = 2.67*0.00374=0.001]
+0.000374000   mu+  nu_mu                                   SLN; # [PDG2019]
+0.001000000   tau+  nu_tau                                 SLN; # [PDG2019, < 0.0012; theory: 2.76*BF_(D -> mu nu_mu) = 2.67*0.00374=0.001]
 
 ###############################################################
 # Hadronic modes with Kbar or Kbar K Kbar
@@ -8325,37 +8325,37 @@ Decay D-
 ###############################################################
 # PDG2020: BF(X e- anti-nu_e) = (16.07 \pm 0.30)%
 # sum of next 11 lines: 16.250%
-0.054000000   K*0  e-  anti-nu_e                           PHOTOS SLPOLE_DtoKstarlnu; # [PDG2019]
-0.087300000   K0   e-  anti-nu_e                           PHOTOS SLBKPOLE_DtoKlnu; # [PDG2019]
-0.000000000   K_10  e-  anti-nu_e                          PHOTOS ISGW2; # Removed 02/2020
-0.000000000   K_2*0  e-  anti-nu_e                         PHOTOS ISGW2; # Removed 02/2020
-0.003720000   pi0  e-  anti-nu_e                           PHOTOS SLBKPOLE_Dtopilnu; # [PDG2019]
-0.001110000   eta  e-  anti-nu_e                           PHOTOS SLBKPOLE_Dtoetalnu; # [PDG2019]
-0.000200000   eta'  e-  anti-nu_e                          PHOTOS SLBKPOLE_Dtoetaplnu; # [PDG2019]
-0.002180000   rho0  e-  anti-nu_e                          PHOTOS SLPOLE_Dtorholnu; # [PDG2019]
-0.001690000   omega  e-  anti-nu_e                         PHOTOS SLPOLE_Dtoomegalnu; # [PDG2019]
-0.007000000   K+  pi-  e-  anti-nu_e                       PHOTOS PHSP; # [PDG2019]
-0.003500000   K0  pi0  e-  anti-nu_e                       PHOTOS PHSP; # half of K+ pi- e- anti-nu_e, best estimate
+0.054000000   K*0  e-  anti-nu_e                           SLPOLE_DtoKstarlnu; # [PDG2019]
+0.087300000   K0   e-  anti-nu_e                           SLBKPOLE_DtoKlnu; # [PDG2019]
+0.000000000   K_10  e-  anti-nu_e                          ISGW2; # Removed 02/2020
+0.000000000   K_2*0  e-  anti-nu_e                         ISGW2; # Removed 02/2020
+0.003720000   pi0  e-  anti-nu_e                           SLBKPOLE_Dtopilnu; # [PDG2019]
+0.001110000   eta  e-  anti-nu_e                           SLBKPOLE_Dtoetalnu; # [PDG2019]
+0.000200000   eta'  e-  anti-nu_e                          SLBKPOLE_Dtoetaplnu; # [PDG2019]
+0.002180000   rho0  e-  anti-nu_e                          SLPOLE_Dtorholnu; # [PDG2019]
+0.001690000   omega  e-  anti-nu_e                         SLPOLE_Dtoomegalnu; # [PDG2019]
+0.007000000   K+  pi-  e-  anti-nu_e                       PHSP; # [PDG2019]
+0.003500000   K0  pi0  e-  anti-nu_e                       PHSP; # half of K+ pi- e- anti-nu_e, best estimate
 
 # PDG2020: BF(X mu- anti-nu_mu) = (17.6 \pm 3.2)%
 # sum of next 11 lines: 15.385%
-0.052700000   K*0  mu-  anti-nu_mu                         PHOTOS SLPOLE_DtoKstarlnu; # [PDG2019]
-0.087600000   K0   mu-  anti-nu_mu                         PHOTOS SLBKPOLE_DtoKlnu; # [PDG2019]
-0.000000000   K_10  mu-  anti-nu_mu                        PHOTOS ISGW2; # Removed 02/2020
-0.000000000   K_2*0  mu-  anti-nu_mu                       PHOTOS ISGW2; # Removed 02/2020
-0.003500000   pi0  mu-  anti-nu_mu                         PHOTOS SLBKPOLE_Dtopilnu; # [PDG2019]
-0.001110000   eta  mu-  anti-nu_mu                         PHOTOS SLBKPOLE_Dtoetalnu; # set equal to eta e- anti-nu_e, best estimate
-0.000200000   eta'  mu-  anti-nu_mu                        PHOTOS SLBKPOLE_Dtoetaplnu; # set equal to eta' e+ nu_e, best estimate
-0.002400000   rho0  mu-  anti-nu_mu                        PHOTOS SLPOLE_Dtorholnu; # [PDG2019]
-0.001690000   omega  mu-  anti-nu_mu                       PHOTOS SLPOLE_Dtoomegalnu; # set equal to omega e- anti-nu_e, best estimate
-0.001900000   K+  pi-  mu-  anti-nu_mu                     PHOTOS PHSP; # [PDG2019]
-0.000950000   K0  pi0  mu-  anti-nu_mu                     PHOTOS PHSP; # half of K+ pi- mu- anti-nu_e, best estimate
+0.052700000   K*0  mu-  anti-nu_mu                         SLPOLE_DtoKstarlnu; # [PDG2019]
+0.087600000   K0   mu-  anti-nu_mu                         SLBKPOLE_DtoKlnu; # [PDG2019]
+0.000000000   K_10  mu-  anti-nu_mu                        ISGW2; # Removed 02/2020
+0.000000000   K_2*0  mu-  anti-nu_mu                       ISGW2; # Removed 02/2020
+0.003500000   pi0  mu-  anti-nu_mu                         SLBKPOLE_Dtopilnu; # [PDG2019]
+0.001110000   eta  mu-  anti-nu_mu                         SLBKPOLE_Dtoetalnu; # set equal to eta e- anti-nu_e, best estimate
+0.000200000   eta'  mu-  anti-nu_mu                        SLBKPOLE_Dtoetaplnu; # set equal to eta' e+ nu_e, best estimate
+0.002400000   rho0  mu-  anti-nu_mu                        SLPOLE_Dtorholnu; # [PDG2019]
+0.001690000   omega  mu-  anti-nu_mu                       SLPOLE_Dtoomegalnu; # set equal to omega e- anti-nu_e, best estimate
+0.001900000   K+  pi-  mu-  anti-nu_mu                     PHSP; # [PDG2019]
+0.000950000   K0  pi0  mu-  anti-nu_mu                     PHSP; # half of K+ pi- mu- anti-nu_e, best estimate
 
 ###############################################################
 # Leptonic modes
 ###############################################################
-0.000374000   mu-  anti-nu_mu                              PHOTOS SLN; # [PDG2019]
-0.001000000   tau-  anti-nu_tau                            PHOTOS SLN; # [PDG2019, < 0.0012; theory: 2.76*BF_(D -> mu nu_mu) = 2.67*0.00374=0.001]
+0.000374000   mu-  anti-nu_mu                              SLN; # [PDG2019]
+0.001000000   tau-  anti-nu_tau                            SLN; # [PDG2019, < 0.0012; theory: 2.76*BF_(D -> mu nu_mu) = 2.67*0.00374=0.001]
 
 ###############################################################
 # Hadronic modes with K or K Kbar K
@@ -8437,7 +8437,7 @@ Decay D-
 #$ forbid_pythia()
 0.000000000   K0  K+  K-  pi-                              PHSP;
 
-0.009300000   K*0  a_1-                                    SVV_HELAMP  1.0 0.0 1.0 0.0 1.0 0.0; # TODO: fix 
+0.009300000   K*0  a_1-                                    PHSP;
 
 ###############################################################
 # Hadronic modes without K's
@@ -8570,31 +8570,31 @@ Decay D0
 ###############################################################
 # PDG2021: BF(X e+ nu_e) = (6.49 \pm 0.11)%
 # sum of next 9 lines: 6.476%
-0.021500000   K*-  e+  nu_e                                PHOTOS SLPOLE_DtoKstarlnu; # [PDG2019]
-0.001600000   anti-K0  pi-  e+  nu_e                       PHOTOS PHSP;
-0.000800000   K-  pi0  e+  nu_e                            PHOTOS PHSP;
-0.035420000   K-      e+      nu_e                         PHOTOS SLBKPOLE_DtoKlnu; # [PDG2019]
-0.000760000   K_1-  e+  nu_e                               PHOTOS ISGW2; # [PDG2019]
-0.000000000   K-  pi+  pi-  e+  nu_e                       PHOTOS PHSP; # Moved up from bottom of decay table 02/2020
-0.000000000   K_2*-  e+  nu_e                              PHOTOS ISGW2; # Removed 02/2020
-0.002910000   pi-  e+  nu_e                                PHOTOS SLBKPOLE_Dtopilnu; # [PDG2019]
-0.001770000   rho-  e+  nu_e                               PHOTOS SLPOLE_Dtorholnu; # [PDG2019]
+0.021500000   K*-  e+  nu_e                                SLPOLE_DtoKstarlnu; # [PDG2019]
+0.001600000   anti-K0  pi-  e+  nu_e                       PHSP;
+0.000800000   K-  pi0  e+  nu_e                            PHSP;
+0.035420000   K-      e+      nu_e                         SLBKPOLE_DtoKlnu; # [PDG2019]
+0.000760000   K_1-  e+  nu_e                               ISGW2; # [PDG2019]
+0.000000000   K-  pi+  pi-  e+  nu_e                       PHSP; # Moved up from bottom of decay table 02/2020
+0.000000000   K_2*-  e+  nu_e                              ISGW2; # Removed 02/2020
+0.002910000   pi-  e+  nu_e                                SLBKPOLE_Dtopilnu; # [PDG2019]
+0.001770000   rho-  e+  nu_e                               SLPOLE_Dtorholnu; # [PDG2019]
 
 # PDG2021: BF(X mu+ nu_mu) = (6.8 \pm 0.6)%
 # sum of next 9 lines: 6.270%
-0.018900000   K*-  mu+  nu_mu                              PHOTOS SLPOLE_DtoKstarlnu; # [PDG2019]
-0.003000000   anti-K0  pi-  mu+  nu_mu                     PHOTOS PHSP;
-0.001500000   K-  pi0  mu+  nu_mu                          PHOTOS PHSP;
-0.034100000   K-      mu+     nu_mu                        PHOTOS SLBKPOLE_DtoKlnu; # [PDG2019]
-0.000760000   K_1-  mu+  nu_mu                             PHOTOS ISGW2; # copied K_1- e+ nu_e, best estimate
-0.000000000   K-  pi+  pi-  mu+  nu_mu                     PHOTOS PHSP; # Added with BF=0 02/2020
-0.000000000   K_2*-  mu+  nu_mu                            PHOTOS ISGW2; # Removed 02/2020
-0.002670000   pi-  mu+  nu_mu                              PHOTOS SLBKPOLE_Dtopilnu; # [PDG2019]
-0.001770000   rho-  mu+  nu_mu                             PHOTOS SLPOLE_Dtorholnu; # copied rho- e+ nu_e, best estimate
+0.018900000   K*-  mu+  nu_mu                              SLPOLE_DtoKstarlnu; # [PDG2019]
+0.003000000   anti-K0  pi-  mu+  nu_mu                     PHSP;
+0.001500000   K-  pi0  mu+  nu_mu                          PHSP;
+0.034100000   K-      mu+     nu_mu                        SLBKPOLE_DtoKlnu; # [PDG2019]
+0.000760000   K_1-  mu+  nu_mu                             ISGW2; # copied K_1- e+ nu_e, best estimate
+0.000000000   K-  pi+  pi-  mu+  nu_mu                     PHSP; # Added with BF=0 02/2020
+0.000000000   K_2*-  mu+  nu_mu                            ISGW2; # Removed 02/2020
+0.002670000   pi-  mu+  nu_mu                              SLBKPOLE_Dtopilnu; # [PDG2019]
+0.001770000   rho-  mu+  nu_mu                             SLPOLE_Dtorholnu; # copied rho- e+ nu_e, best estimate
 
 # Should this be 0.0? [PG 05/02/2018]
 # PR LHCb - 19 Apr. 2004 Add D0 -> mu+ mu-
-0.000000000   mu+  mu-                                     PHOTOS PHSP;
+0.000000000   mu+  mu-                                     PHSP;
 
 ###############################################################
 # Hadronic modes with Kbar or Kbar K Kbar
@@ -8841,31 +8841,31 @@ Decay anti-D0
 ###############################################################
 # PDG2021: BF(X e- anti-nu_e) = (6.49 \pm 0.11)%
 # sum of next 9 lines: 6.476%
-0.021500000   K*+  e-  anti-nu_e                           PHOTOS SLPOLE_DtoKstarlnu; # [PDG2019]
-0.001600000   K0  pi+  e-  anti-nu_e                       PHOTOS PHSP;
-0.000800000   K+  pi0  e-  anti-nu_e                       PHOTOS PHSP;
-0.035420000   K+      e-      anti-nu_e                    PHOTOS SLBKPOLE_DtoKlnu; # [PDG2019]
-0.000760000   K_1+  e-  anti-nu_e                          PHOTOS ISGW2; # [PDG2019]
-0.000000000   K+  pi-  pi+  e-  anti-nu_e                  PHOTOS PHSP; # Moved up from bottom of decay table 02/2020
-0.000000000   K_2*+  e-  anti-nu_e                         PHOTOS ISGW2; # Removed 02/2020
-0.002910000   pi+  e-  anti-nu_e                           PHOTOS SLBKPOLE_Dtopilnu; # [PDG2019]
-0.001770000   rho+  e-  anti-nu_e                          PHOTOS SLPOLE_Dtorholnu; # [PDG2019]
+0.021500000   K*+  e-  anti-nu_e                           SLPOLE_DtoKstarlnu; # [PDG2019]
+0.001600000   K0  pi+  e-  anti-nu_e                       PHSP;
+0.000800000   K+  pi0  e-  anti-nu_e                       PHSP;
+0.035420000   K+      e-      anti-nu_e                    SLBKPOLE_DtoKlnu; # [PDG2019]
+0.000760000   K_1+  e-  anti-nu_e                          ISGW2; # [PDG2019]
+0.000000000   K+  pi-  pi+  e-  anti-nu_e                  PHSP; # Moved up from bottom of decay table 02/2020
+0.000000000   K_2*+  e-  anti-nu_e                         ISGW2; # Removed 02/2020
+0.002910000   pi+  e-  anti-nu_e                           SLBKPOLE_Dtopilnu; # [PDG2019]
+0.001770000   rho+  e-  anti-nu_e                          SLPOLE_Dtorholnu; # [PDG2019]
 
 # PDG2021: BF(X mu- anti-nu_mu) = (6.8 \pm 0.6)%
 # sum of next 9 lines: 6.270%
-0.018900000   K*+  mu-  anti-nu_mu                         PHOTOS SLPOLE_DtoKstarlnu; # [PDG2019]
-0.003000000   K0  pi+  mu-  anti-nu_mu                     PHOTOS PHSP;
-0.001500000   K+  pi0  mu-  anti-nu_mu                     PHOTOS PHSP;
-0.034100000   K+      mu-     anti-nu_mu                   PHOTOS SLBKPOLE_DtoKlnu; # [PDG2019]
-0.000760000   K_1+  mu-  anti-nu_mu                        PHOTOS ISGW2; # copied K_1+ e- anti-nu_e, best estimate
-0.000000000   K+  pi-  pi+  mu-  anti-nu_mu                PHOTOS PHSP; # Added with BF=0 02/2020
-0.000000000   K_2*+  mu-  anti-nu_mu                       PHOTOS ISGW2; # Removed 02/2020
-0.002670000   pi+  mu-  anti-nu_mu                         PHOTOS SLBKPOLE_Dtopilnu; # [PDG2019]
-0.001770000   rho+  mu-  anti-nu_mu                        PHOTOS SLPOLE_Dtorholnu; # copied rho+ e- anti-nu_e, best estimate
+0.018900000   K*+  mu-  anti-nu_mu                         SLPOLE_DtoKstarlnu; # [PDG2019]
+0.003000000   K0  pi+  mu-  anti-nu_mu                     PHSP;
+0.001500000   K+  pi0  mu-  anti-nu_mu                     PHSP;
+0.034100000   K+      mu-     anti-nu_mu                   SLBKPOLE_DtoKlnu; # [PDG2019]
+0.000760000   K_1+  mu-  anti-nu_mu                        ISGW2; # copied K_1+ e- anti-nu_e, best estimate
+0.000000000   K+  pi-  pi+  mu-  anti-nu_mu                PHSP; # Added with BF=0 02/2020
+0.000000000   K_2*+  mu-  anti-nu_mu                       ISGW2; # Removed 02/2020
+0.002670000   pi+  mu-  anti-nu_mu                         SLBKPOLE_Dtopilnu; # [PDG2019]
+0.001770000   rho+  mu-  anti-nu_mu                        SLPOLE_Dtorholnu; # copied rho+ e- anti-nu_e, best estimate
 
 # Should this be 0.0? [PG 05/02/2018]
 # PR LHCb - 19 Apr. 2004 Add anti-D0 -> mu+ mu-
-0.000000000   mu+  mu-                                     PHOTOS PHSP;
+0.000000000   mu+  mu-                                     PHSP;
 
 ###############################################################
 # Hadronic modes with K or K Kbar K
@@ -9121,27 +9121,27 @@ Decay D_s+
 ###############################################################
 # PDG2020: BF(X e+ nu_e) = (6.5 \pm 0.4)%
 # sum of next 6 lines: 6.14%
-0.023900000   phi  e+  nu_e                                PHOTOS ISGW2; # [PDG2019]
-0.022900000   eta  e+  nu_e                                PHOTOS ISGW2; # [PDG2019]
-0.007400000   eta'  e+  nu_e                               PHOTOS ISGW2; # [PDG2019]
-0.001500000   omega  e+  nu_e                              PHOTOS PHSP;  # [New mode added 03/2020 - PDG2020 says < 2.0e-3, ISGW2 not in EvtGen for this mode]
-0.003900000   K0  e+  nu_e                                 PHOTOS ISGW2; # [PDG2019] - moved up from bottom of decay table 03/2020
-0.001800000   K*0  e+  nu_e                                PHOTOS ISGW2; # [PDG2019] - moved up from bottom of decay table 03/2020
+0.023900000   phi  e+  nu_e                                ISGW2; # [PDG2019]
+0.022900000   eta  e+  nu_e                                ISGW2; # [PDG2019]
+0.007400000   eta'  e+  nu_e                               ISGW2; # [PDG2019]
+0.001500000   omega  e+  nu_e                              PHSP;  # [New mode added 03/2020 - PDG2020 says < 2.0e-3, ISGW2 not in EvtGen for this mode]
+0.003900000   K0  e+  nu_e                                 ISGW2; # [PDG2019] - moved up from bottom of decay table 03/2020
+0.001800000   K*0  e+  nu_e                                ISGW2; # [PDG2019] - moved up from bottom of decay table 03/2020
 
 # PDG2020: no BF given for X mu+ nu_mu inclusive
 # sum of next 6 lines: 5.832%
-0.019000000   phi  mu+  nu_mu                              PHOTOS ISGW2; # [PDG2019]
-0.024000000   eta  mu+  nu_mu                              PHOTOS ISGW2; # [PDG2019]
-0.011000000   eta'  mu+  nu_mu                             PHOTOS ISGW2; # [PDG2019]
-0.001500000   omega  mu+  nu_mu                            PHOTOS PHSP;  # [New mode added - set equal to omega e+ nu_e, best estimate]
-0.002058000   K0  mu+  nu_mu                               PHOTOS ISGW2; # Fixed wrong-sign kaon 03/2020
-0.000762000   K*0  mu+  nu_mu                              PHOTOS ISGW2; # Fixed wrong-sign kaon 03/2020
+0.019000000   phi  mu+  nu_mu                              ISGW2; # [PDG2019]
+0.024000000   eta  mu+  nu_mu                              ISGW2; # [PDG2019]
+0.011000000   eta'  mu+  nu_mu                             ISGW2; # [PDG2019]
+0.001500000   omega  mu+  nu_mu                            PHSP;  # [New mode added - set equal to omega e+ nu_e, best estimate]
+0.002058000   K0  mu+  nu_mu                               ISGW2; # Fixed wrong-sign kaon 03/2020
+0.000762000   K*0  mu+  nu_mu                              ISGW2; # Fixed wrong-sign kaon 03/2020
 
 ###############################################################
 # Leptonic modes
 ###############################################################
-0.005430000   mu+  nu_mu                                   PHOTOS SLN; # [PDG2019]
-0.053200000   tau+  nu_tau                                 PHOTOS SLN; # [PDG2019]
+0.005500000   mu+  nu_mu                                   SLN; # [PDG2019]
+0.054800000   tau+  nu_tau                                 SLN; # [PDG2019]
 
 ###############################################################
 # Hadronic modes with a KKbar pair
@@ -9287,27 +9287,27 @@ Decay D_s-
 ###############################################################
 # PDG2020: BF(X e- anti-nu_e) = (6.5 \pm 0.4)%
 # sum of next 6 lines: 6.14%
-0.023900000   phi  e-  anti-nu_e                           PHOTOS ISGW2; # [PDG2019]
-0.022900000   eta  e-  anti-nu_e                           PHOTOS ISGW2; # [PDG2019]
-0.007400000   eta'  e-  anti-nu_e                          PHOTOS ISGW2; # [PDG2019]
-0.001500000   omega  e-  anti-nu_e                         PHOTOS PHSP;  # [New mode added - PDG2019 says < 2.0e-3] - isgw2 not in EvtGen for this mode
-0.003900000   anti-K0  e-  anti-nu_e                       PHOTOS ISGW2; # [PDG2019] - moved up from bottom of decay table 03/2020
-0.001800000   anti-K*0  e-  anti-nu_e                      PHOTOS ISGW2; # [PDG2019] - moved up from bottom of decay table 03/2020
+0.023900000   phi  e-  anti-nu_e                           ISGW2; # [PDG2019]
+0.022900000   eta  e-  anti-nu_e                           ISGW2; # [PDG2019]
+0.007400000   eta'  e-  anti-nu_e                          ISGW2; # [PDG2019]
+0.001500000   omega  e-  anti-nu_e                         PHSP;  # [New mode added - PDG2019 says < 2.0e-3] - isgw2 not in EvtGen for this mode
+0.003900000   anti-K0  e-  anti-nu_e                       ISGW2; # [PDG2019] - moved up from bottom of decay table 03/2020
+0.001800000   anti-K*0  e-  anti-nu_e                      ISGW2; # [PDG2019] - moved up from bottom of decay table 03/2020
 
 # PDG2020: no BF given for X mu- anti-nu_mu inclusive
 # sum of next 6 lines: 5.832%
-0.019000000   phi  mu-  anti-nu_mu                         PHOTOS ISGW2; # [PDG2019]
-0.024000000   eta  mu-  anti-nu_mu                         PHOTOS ISGW2; # [PDG2019]
-0.011000000   eta'  mu-  anti-nu_mu                        PHOTOS ISGW2; # [PDG2019]
-0.001500000   omega  mu-  anti-nu_mu                       PHOTOS PHSP;  # [New mode added - set equal to omega e- anti-nu_e (best guess)]
-0.002058000   anti-K0  mu-  anti-nu_mu                     PHOTOS ISGW2; # Fixed wrong-sign kaon 03/2020
-0.000762000   anti-K*0  mu-  anti-nu_mu                    PHOTOS ISGW2; # Fixed wrong-sign kaon 03/2020
+0.019000000   phi  mu-  anti-nu_mu                         ISGW2; # [PDG2019]
+0.024000000   eta  mu-  anti-nu_mu                         ISGW2; # [PDG2019]
+0.011000000   eta'  mu-  anti-nu_mu                        ISGW2; # [PDG2019]
+0.001500000   omega  mu-  anti-nu_mu                       PHSP;  # [New mode added - set equal to omega e- anti-nu_e (best guess)]
+0.002058000   anti-K0  mu-  anti-nu_mu                     ISGW2; # Fixed wrong-sign kaon 03/2020
+0.000762000   anti-K*0  mu-  anti-nu_mu                    ISGW2; # Fixed wrong-sign kaon 03/2020
 
 ###############################################################
 # Leptonic modes
 ###############################################################
-0.005500000   mu-  anti-nu_mu                              PHOTOS SLN; # [PDG2019]
-0.054800000   tau-  anti-nu_tau                            PHOTOS SLN; # [PDG2019]
+0.005500000   mu-  anti-nu_mu                              SLN; # [PDG2019]
+0.054800000   tau-  anti-nu_tau                            SLN; # [PDG2019]
 
 ###############################################################
 # Hadronic modes with a KKbar pair
@@ -9666,11 +9666,11 @@ Decay K_S0
 0.306221852   pi0  pi0                                     PHSP;
 0.000000201   pi+  pi-  pi0                                PHSP;
 0.001722185   pi+  pi-  gamma                              PHSP;
-0.000042831   pi+  pi-  e+  e-                             PHOTOS PHSP;
+0.000042831   pi+  pi-  e+  e-                             PHSP;
 0.000000025   pi0  gamma  gamma                            PHSP;
 0.000002399   gamma  gamma                                 PHSP;
-0.000344328   pi+  e-  nu_e                                PHOTOS PHSP;
-0.000344328   pi-  e+  nu_e                                PHOTOS PHSP;
+0.000344328   pi+  e-  nu_e                                PHSP;
+0.000344328   pi-  e+  nu_e                                PHSP;
 Enddecay
 
 # K_L0 is decayed in GEANT
@@ -9916,21 +9916,21 @@ CDecay anti-Xss
 
 Decay pi0
 0.988228297   gamma  gamma                                 PHSP;
-0.011738247   e+  e-  gamma                                PHOTOS PI0_DALITZ;
-0.000033392   e+  e+  e-  e-                               PHOTOS PHSP;
-0.000000065   e+  e-                                       PHOTOS PHSP;
+0.011738247   e+  e-  gamma                                PI0_DALITZ;
+0.000033392   e+  e+  e-  e-                               PHSP;
+0.000000065   e+  e-                                       PHSP;
 Enddecay
 
 Decay eta # Edited by U. Tamponi, October 2016
 0.393100000   gamma  gamma                                 PHSP;
-0.325700000   pi0  pi0  pi0                                PHSP; #ETA_PI0DALITZ  -0.0135;  #New decay model
-0.227400000   pi-  pi+  pi0                                ETA_DALITZ; #ETA_FULLDALITZ  -1.128  0.153  0.0  0.085  0.0  0.173; # New decay model
+0.325700000   pi0  pi0  pi0                                ETA_PI0DALITZ  -0.0135;  #New decay model
+0.227400000   pi-  pi+  pi0                                ETA_FULLDALITZ  -1.128  0.153  0.0  0.085  0.0  0.173; # New decay model
 0.046000000   gamma  pi-  pi+                              PHSP;
-0.007000000   gamma  e+  e-                                PHOTOS PHSP;
-0.000310000   gamma  mu+  mu-                              PHOTOS PHSP;
+0.007000000   gamma  e+  e-                                PHSP;
+0.000310000   gamma  mu+  mu-                              PHSP;
 0.000270000   gamma  gamma  pi0                            PHSP;
-0.000214200   pi+  pi-  e+  e-                             PHOTOS PHSP;
-0.000005800   mu+  mu-                                     PHOTOS PHSP;
+0.000214200   pi+  pi-  e+  e-                             PHSP;
+0.000005800   mu+  mu-                                     PHSP;
 Enddecay
 
 Decay rho0 #  Edited by U. Tamponi, March 2016
@@ -9938,8 +9938,8 @@ Decay rho0 #  Edited by U. Tamponi, March 2016
 0.000610000   pi0  gamma                                   VSP_PWAVE;
 0.000300000   eta  gamma                                   VSP_PWAVE;
 0.000045000   pi0  pi0  gamma                              PHSP;
-0.000047000   mu+  mu-                                     PHOTOS VLL;
-0.000047000   e+  e-                                       PHOTOS VLL;
+0.000047000   mu+  mu-                                     VLL;
+0.000047000   e+  e-                                       VLL;
 Enddecay
 
 # rho(770)+
@@ -9956,23 +9956,23 @@ Decay omega # Edited by U. Tamponi, October 2016
 0.000066000   pi0  pi0  gamma                              PHSP;
 0.082800000   pi0  gamma                                   VSP_PWAVE;
 0.000460000   eta  gamma                                   VSP_PWAVE;
-0.000770000   pi0  e+  e-                                  PHOTOS PHSP;
-0.000130000   pi0  mu+  mu-                                PHOTOS PHSP;
+0.000770000   pi0  e+  e-                                  PHSP;
+0.000130000   pi0  mu+  mu-                                PHSP;
 0.000500000   pi+  pi-  pi+  pi-                           PHSP;
-0.000072800   e+  e-                                       PHOTOS VLL;
-0.000090000   mu+  mu-                                     PHOTOS VLL;
+0.000072800   e+  e-                                       VLL;
+0.000090000   mu+  mu-                                     VLL;
 Enddecay
 
 Decay eta' # Edited by U. Tamponi, October 2016
-0.432000000   pi+  pi-  eta                                ETA_DALITZ; #ETAPRIME_DALITZ  -0.047  -0.069  0.0    0.073; # New dalitz mode
-0.217000000   pi0  pi0  eta                                ETA_DALITZ; #ETAPRIME_DALITZ  -0.047  -0.069  0.0    0.073; # New dalitz mode
+0.432000000   pi+  pi-  eta                                ETAPRIME_DALITZ  -0.047  -0.069  0.0    0.073; # New dalitz mode
+0.217000000   pi0  pi0  eta                                ETAPRIME_DALITZ  -0.047  -0.069  0.0    0.073; # New dalitz mode
 0.293511000   rho0  gamma                                  SVP_HELAMP  1.0 0.0 1.0 0.0;
 0.027500000   omega  gamma                                 SVP_HELAMP  1.0 0.0 1.0 0.0;
 0.022200000   gamma  gamma                                 PHSP;
-0.001680000   pi0  pi0  pi0                                PHSP; #ETA_PI0DALITZ -0.5; # PDG reporst -0.61 +- 0.08, outside of the physical boudaries. Forced back to the closest maeningful value
-0.000109000   gamma  mu-  mu+                              PHOTOS PHSP;
+0.001680000   pi0  pi0  pi0                                ETA_PI0DALITZ -0.5; # PDG reporst -0.61 +- 0.08, outside of the physical boudaries. Forced back to the closest maeningful value
+0.000109000   gamma  mu-  mu+                              PHSP;
 0.003600000   pi+  pi-  pi0                                PHSP;
-0.002400000   pi+  pi-  e+  e-                             PHOTOS PHSP;
+0.002400000   pi+  pi-  e+  e-                             PHSP;
 Enddecay
 
 Decay eta(1405) # Based on Amsler et al., Eur. Phys. J.C33 (2004) 23, and Adams et al., Phys. Lett. B516 (2001) 264
@@ -9999,8 +9999,8 @@ Decay phi # Edited by U. Tamponi, October 2016
 0.342500000   K_L0  K_S0                                   VSS;
 0.013090000   eta  gamma                                   VSP_PWAVE;
 0.000687600   pi0  gamma                                   VSP_PWAVE;
-0.000295400   e+  e-                                       PHOTOS VLL;
-0.000287000   mu+  mu-                                     PHOTOS VLL;
+0.000295400   e+  e-                                       VLL;
+0.000287000   mu+  mu-                                     VLL;
 0.000113000   pi0  pi0  gamma                              PHSP; # further studies are needed for the pipigamma FV pipi modes
 0.000322000   f_0  gamma                                   PHSP;
 0.000105000   pi+  pi-                                     VSS;
@@ -10008,8 +10008,8 @@ Decay phi # Edited by U. Tamponi, October 2016
 0.000004000   pi+  pi-  pi+  pi-                           PHSP;
 0.000072700   pi0  eta  gamma                              PHSP;
 0.000062500   eta'  gamma                                  PHSP;
-0.000115000   eta  e+  e-                                  PHOTOS PHSP;
-0.000011200   pi0  e+  e-                                  PHOTOS PHSP;
+0.000115000   eta  e+  e-                                  PHSP;
+0.000011200   pi0  e+  e-                                  PHSP;
 Enddecay
 
 Decay sigma_0 # Added E. R. Oxford, March 2020
@@ -10462,8 +10462,8 @@ Enddecay
 
 
 Decay J/psi
-0.059400000   e+  e-                                       PHOTOS VLL;
-0.059300000   mu+  mu-                                     PHOTOS VLL;
+0.059400000   e+  e-                                       VLL;
+0.059300000   mu+  mu-                                     VLL;
 0.005600000   rho0  pi0                                    PARTWAVE 0.0 0.0 1.0 0.0 0.0 0.0;
 0.005630000   rho+  pi-                                    PARTWAVE 0.0 0.0 1.0 0.0 0.0 0.0;
 0.005630000   rho-  pi+                                    PARTWAVE 0.0 0.0 1.0 0.0 0.0 0.0;
@@ -10616,15 +10616,15 @@ Decay J/psi
 0.000400000   gamma  phi  phi                              PHSP;
 0.000380000   gamma  p+  anti-p-                           PHSP;
 0.000034900   gamma  pi0                                   PHSP;
-0.008800000   gamma  e+  e-                                PHOTOS PHSP;
+0.008800000   gamma  e+  e-                                PHSP;
 Enddecay
 
 
 
 Decay psi(2S)
-0.007720000   e+  e-                                       PHOTOS VLL;
-0.007700000   mu+  mu-                                     PHOTOS VLL;
-0.003000000   tau+  tau-                                   PHOTOS VLL;
+0.007720000   e+  e-                                       VLL;
+0.007700000   mu+  mu-                                     VLL;
+0.003000000   tau+  tau-                                   VLL;
 0.336000000   J/psi  pi+  pi-                              VVPIPI;
 0.177300000   J/psi  pi0  pi0                              VVPIPI;
 0.032800000   J/psi  eta                                   PARTWAVE 0.0 0.0 1.0 0.0 0.0 0.0;
@@ -10722,9 +10722,9 @@ Enddecay
 
 
 Decay psi(4040)
-0.000010700   e+  e-                                       PHOTOS VLL;
-0.000014000   mu+  mu-                                     PHOTOS VLL;
-0.000005000   tau+  tau-                                   PHOTOS VLL;
+0.000010700   e+  e-                                       VLL;
+0.000014000   mu+  mu-                                     VLL;
+0.000005000   tau+  tau-                                   VLL;
 0.002099938   D0  anti-D0                                  VSS;
 0.000899973   D+  D-                                       VSS;
 0.167895013   D*0  anti-D0                                 VVS_PWAVE 1.0 0.0 0.0 0.0 0.0 0.0;
@@ -10749,9 +10749,9 @@ Enddecay
 
 
 Decay psi(4160)
-0.000008100   e+  e-                                       PHOTOS VLL;
-0.000009999   mu+  mu-                                     PHOTOS VLL;
-0.000006000   tau+  tau-                                   PHOTOS VLL;
+0.000008100   e+  e-                                       VLL;
+0.000009999   mu+  mu-                                     VLL;
+0.000006000   tau+  tau-                                   VLL;
 0.039697852   D0  anti-D0                                  VSS;
 0.038697906   D+  D-                                       VSS;
 0.051997187   D*0  anti-D0                                 VVS_PWAVE 1.0 0.0 0.0 0.0 0.0 0.0;
@@ -10779,9 +10779,9 @@ Enddecay
 
 
 Decay psi(4415)
-0.000009400   e+  e-                                       PHOTOS VLL;
-0.000011000   mu+  mu-                                     PHOTOS VLL;
-0.000007000   tau+  tau-                                   PHOTOS VLL;
+0.000009400   e+  e-                                       VLL;
+0.000011000   mu+  mu-                                     VLL;
+0.000007000   tau+  tau-                                   VLL;
 0.024399331   D0  anti-D0                                  VSS;
 0.021899400   D+  D-                                       VSS;
 0.031999123   D*0  anti-D0                                 VVS_PWAVE 1.0 0.0 0.0 0.0 0.0 0.0;
@@ -11013,7 +11013,7 @@ Decay chi_c0
 # branching(M056, 7)
 0.000204000   gamma  gamma                                 PHSP;
 # branching(M056, 93)
-0.000133000   e+  e-  J/psi                                PHOTOS PHSP;
+0.000133000   e+  e-  J/psi                                PHSP;
 
 # Non-measured decays.
 
@@ -11204,7 +11204,7 @@ Decay psi(3770)
 0.002900000   gamma  chi_c1                                PHSP;
 0.055850300   rndmflav  anti-rndmflav                      PYTHIA 42;
 0.000900000   J/psi  eta                                   PHSP;
-0.000009700   e+  e-                                       PHOTOS PHSP;
+0.000009700   e+  e-                                       PHSP;
 0.000310000   phi  eta                                     PHSP;
 Enddecay
 
@@ -11256,9 +11256,9 @@ Decay eta_b
 Enddecay
 
 Decay  Upsilon
-0.023800000 e+      e-                                      PHOTOS VLL; #[Reconstructed PDG2021]
-0.024800000 mu+     mu-                                     PHOTOS VLL; #[Reconstructed PDG2021]
-0.026000000 tau+    tau-                                    PHOTOS VLL; #[Reconstructed PDG2021]
+0.023800000 e+      e-                                      VLL; #[Reconstructed PDG2021]
+0.024800000 mu+     mu-                                     VLL; #[Reconstructed PDG2021]
+0.026000000 tau+    tau-                                    VLL; #[Reconstructed PDG2021]
 0.008700000 d       anti-d                                  PYTHIA 91; #[Reconstructed PDG2021], all qqbar have been corrected to 1/4 ratio
 0.034900000 u       anti-u                                  PYTHIA 91; #[Reconstructed PDG2021]
 0.008700000 s       anti-s                                  PYTHIA 91; #[Reconstructed PDG2021]
@@ -11288,11 +11288,11 @@ Decay eta_b(2S)
 Enddecay
 
 Decay  Upsilon(2S)
-0.019100000 e+      e-                                      PHOTOS VLL; #[Reconstructed PDG2021]
-0.019300000 mu+     mu-                                     PHOTOS VLL; #[Reconstructed PDG2021]
-0.020000000 tau+    tau-                                    PHOTOS VLL; #[Reconstructed PDG2021]
-0.178500000 Upsilon pi+     pi-                             VVPIPI; #YMSTOYNSPIPICLEOBOOST -0.753 0.000; #[Reconstructed PDG2021]
-0.086000000 Upsilon pi0     pi0                             VVPIPI; #YMSTOYNSPIPICLEOBOOST -0.753 0.000; #[Reconstructed PDG2021]
+0.019100000 e+      e-                                      VLL; #[Reconstructed PDG2021]
+0.019300000 mu+     mu-                                     VLL; #[Reconstructed PDG2021]
+0.020000000 tau+    tau-                                    VLL; #[Reconstructed PDG2021]
+0.178500000 Upsilon pi+     pi-                             YMSTOYNSPIPICLEOBOOST -0.753 0.000; #[Reconstructed PDG2021]
+0.086000000 Upsilon pi0     pi0                             YMSTOYNSPIPICLEOBOOST -0.753 0.000; #[Reconstructed PDG2021]
 0.038000000 gamma   chi_b0                                  HELAMP 1. 0. +1. 0.; #[Reconstructed PDG2021]
 0.069000000 gamma   chi_b1                                  HELAMP 1. 0. 1. 0. -1. 0. -1. 0.; #[Reconstructed PDG2021]
 0.071500000 gamma   chi_b2                                  HELAMP 2.4494897 0. 1.7320508 0. 1. 0. 1. 0. 1.7320508 0. 2.4494897 0.; #[Reconstructed PDG2021]
@@ -11308,13 +11308,13 @@ Enddecay
 
 
 Decay  Upsilon(3S)
-0.021800000    e+    e-                                     PHOTOS VLL; #[Reconstructed PDG2021]
-0.021800000 mu+     mu-                                     PHOTOS VLL; #[Reconstructed PDG2014]
-0.022900000 tau+    tau-                                    PHOTOS VLL; #[Reconstructed PDG2014]
-0.043700000 Upsilon pi+     pi-                             VVPIPI; #YMSTOYNSPIPICLEOBOOST -2.523 1.189; #[Reconstructed PDG2014]
-0.022000000 Upsilon pi0     pi0                             VVPIPI; #YMSTOYNSPIPICLEOBOOST -2.523 1.189; #[Reconstructed PDG2014]
-0.028200000 Upsilon(2S) pi+     pi-                         VVPIPI; #YMSTOYNSPIPICLEOBOOST -0.395 0.001; #[Reconstructed PDG2014]
-0.018500000 Upsilon(2S) pi0     pi0                         VVPIPI; #YMSTOYNSPIPICLEOBOOST -0.395 0.001; #[Reconstructed PDG2014]
+0.021800000    e+    e-                                     VLL; #[Reconstructed PDG2021]
+0.021800000 mu+     mu-                                     VLL; #[Reconstructed PDG2014]
+0.022900000 tau+    tau-                                    VLL; #[Reconstructed PDG2014]
+0.043700000 Upsilon pi+     pi-                             YMSTOYNSPIPICLEOBOOST -2.523 1.189; #[Reconstructed PDG2014]
+0.022000000 Upsilon pi0     pi0                             YMSTOYNSPIPICLEOBOOST -2.523 1.189; #[Reconstructed PDG2014]
+0.028200000 Upsilon(2S) pi+     pi-                         YMSTOYNSPIPICLEOBOOST -0.395 0.001; #[Reconstructed PDG2014]
+0.018500000 Upsilon(2S) pi0     pi0                         YMSTOYNSPIPICLEOBOOST -0.395 0.001; #[Reconstructed PDG2014]
 #
 0.059000000 gamma   chi_b0(2P)                              HELAMP 1. 0. 1. 0.; #[Reconstructed PDG2014]
 0.126000000 gamma   chi_b1(2P)                              HELAMP 1. 0. 1. 0. -1. 0. -1. 0.; #[Reconstructed PDG2014]
@@ -11340,7 +11340,7 @@ Enddecay
 Decay Upsilon(5S)
 0.500000000   B+  B-                                       PHSP;
 0.481487200   g  g  g                                      PYTHIA 92; #[Reconstructed PDG2011]
-0.000002800   e+  e-                                       PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.000002800   e+  e-                                       PHSP;  #[New mode added] #[Reconstructed PDG2011]
 0.005300000   Upsilon  pi+  pi-                            PHSP;  #[New mode added] #[Reconstructed PDG2011]
 0.007800000   Upsilon(2S)  pi+  pi-                        PHSP;  #[New mode added] #[Reconstructed PDG2011]
 0.004800000   Upsilon(3S)  pi+  pi-                        PHSP;  #[New mode added] #[Reconstructed PDG2011]
@@ -11563,21 +11563,21 @@ Enddecay
 Decay Lambda_c+
 # Note that PDG 2021 numbers are normalized to a pKpi branching fraction of a guess of 0.0664
 # For isospin model, see Gronau and Rosner, Phys. Rev. D 98, 030001 and references therein
-0.038060000   e+  nu_e  Lambda0                            PHOTOS PYTHIA         22; # [PDG2021]
-0.000530000   e+  nu_e  Sigma0                             PHOTOS PYTHIA         22; # All other e modes are small PDG2021
-0.000530000   e+  nu_e  Sigma*0                            PHOTOS PYTHIA         22;
-0.000530000   e+  nu_e  n0                                 PHOTOS PYTHIA         22;
-0.000530000   e+  nu_e  Delta0                             PHOTOS PYTHIA         22;
-0.000530000   e+  nu_e  p+  pi-                            PHOTOS PYTHIA         22;
-0.000530000   e+  nu_e  n0  pi0                            PHOTOS PYTHIA         22;
-0.036989630   mu+  nu_mu  Lambda0                          PHOTOS PYTHIA         22; # [PDG2021]
-0.000530000   mu+  nu_mu  Sigma0                           PHOTOS PYTHIA         22; # All other mu modes are small PDG2021
-0.000530000   mu+  nu_mu  Sigma*0                          PHOTOS PYTHIA         22;
-0.000530000   mu+  nu_mu  n0                               PHOTOS PYTHIA         22;
-0.000530000   mu+  nu_mu  Delta0                           PHOTOS PYTHIA         22;
-0.000530000   mu+  nu_mu  p+  pi-                          PHOTOS PYTHIA         22;
-0.000530000   mu+  nu_mu  n0  pi0                          PHOTOS PYTHIA         22;
-0.011420000   Delta++  K-                                  PHOTOS PYTHIA         0; # [PDG2021]
+0.038060000   e+  nu_e  Lambda0                            PYTHIA         22; # [PDG2021]
+0.000530000   e+  nu_e  Sigma0                             PYTHIA         22; # All other e modes are small PDG2021
+0.000530000   e+  nu_e  Sigma*0                            PYTHIA         22;
+0.000530000   e+  nu_e  n0                                 PYTHIA         22;
+0.000530000   e+  nu_e  Delta0                             PYTHIA         22;
+0.000530000   e+  nu_e  p+  pi-                            PYTHIA         22;
+0.000530000   e+  nu_e  n0  pi0                            PYTHIA         22;
+0.036989630   mu+  nu_mu  Lambda0                          PYTHIA         22; # [PDG2021]
+0.000530000   mu+  nu_mu  Sigma0                           PYTHIA         22; # All other mu modes are small PDG2021
+0.000530000   mu+  nu_mu  Sigma*0                          PYTHIA         22;
+0.000530000   mu+  nu_mu  n0                               PYTHIA         22;
+0.000530000   mu+  nu_mu  Delta0                           PYTHIA         22;
+0.000530000   mu+  nu_mu  p+  pi-                          PYTHIA         22;
+0.000530000   mu+  nu_mu  n0  pi0                          PYTHIA         22;
+0.011420000   Delta++  K-                                  PYTHIA         0; # [PDG2021]
 # Contributes 0.01142 to pK-pi+
 0.026440000   Delta++  K*-                                 PYTHIA         0;
 # Contributes 0.025*0.66 = 0.0166 to pK0pi-pi+  and 0.0083 to pKpi0pi+
@@ -11693,8 +11693,8 @@ CDecay anti-Lambda_c-
 
 
 Decay c-hadron
-0.080000000   e+  nu_e  s  specflav                        PHOTOS PYTHIA 22;
-0.080000000   mu+  nu_mu  s  specflav                      PHOTOS PYTHIA 22;
+0.080000000   e+  nu_e  s  specflav                        PYTHIA 22;
+0.080000000   mu+  nu_mu  s  specflav                      PYTHIA 22;
 0.760000000   u  anti-d  s  specflav                       PYTHIA 42;
 0.080000000   u  anti-s  s  specflav                       PYTHIA 42;
 Enddecay
@@ -11737,7 +11737,7 @@ Decay Xi_c0
 0.014300000   Xi- pi+                                           PHSP;   # [New mode added] #[Reconstructed PDG2020]
 0.048000000   Xi- pi+ pi+ pi-                                   PHSP;   # [New mode added] #[Reconstructed PDG2020]
 0.004200000   Omega- K+                                         PHSP;   # [New mode added] #[Reconstructed PDG2020]
-0.018000000   Xi- e+ nu_e                                       PHOTOS PHSP;   # [New mode added] #[Reconstructed PDG2020]
+0.018000000   Xi- e+ nu_e                                       PHSP;   # [New mode added] #[Reconstructed PDG2020]
 
 #Cabibbo-suppressed decays
 0.000390000  Xi- K+                                            PHSP;    # [New mode added] #[Reconstructed PDG2020]
@@ -11761,7 +11761,7 @@ Decay Xi_c+
 0.079535513   Xi-  pi+  pi+                                PHSP;  #[New mode added] #[Reconstructed PDG2011]
 0.186113099   Xi0  pi+  pi0                                PHSP;  #[New mode added] #[Reconstructed PDG2011]
 0.138391792   Xi0  pi-  pi+  pi+                           PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.182931679   Xi0  e+  nu_e                                PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.182931679   Xi0  e+  nu_e                                PHSP;  #[New mode added] #[Reconstructed PDG2011]
 0.005567486   Omega-  K+  pi+                              PHSP;  #[New mode added] #[Reconstructed PDG2011]
 0.007158196   p+  K-  pi+                                  PHSP;  #[New mode added] #[Reconstructed PDG2011]
 0.009544262   p+  anti-K*0                                 PHSP;  #[New mode added] #[Reconstructed PDG2011]
@@ -11780,7 +11780,7 @@ Decay anti-Xi_c-
 0.079535513   anti-Xi+  pi-  pi-                           PHSP;  #[New mode added] #[Reconstructed PDG2011]
 0.186113099   anti-Xi0  pi-  pi0                           PHSP;  #[New mode added] #[Reconstructed PDG2011]
 0.138391792   anti-Xi0  pi+  pi-  pi-                      PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.182931679   anti-Xi0  e-  anti-nu_e                      PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.182931679   anti-Xi0  e-  anti-nu_e                      PHSP;  #[New mode added] #[Reconstructed PDG2011]
 0.005567486   anti-Omega+  K-  pi-                         PHSP;  #[New mode added] #[Reconstructed PDG2011]
 0.007158196   anti-p-  K+  pi-                             PHSP;  #[New mode added] #[Reconstructed PDG2011]
 0.009544262   anti-p-  K*0                                 PHSP;  #[New mode added] #[Reconstructed PDG2011]
@@ -11839,8 +11839,8 @@ Decay Lambda0
 0.357719992   n0  pi0                                      PHSP; #[Reconstructed PDG2011]
 0.001741600   n0  gamma                                    PHSP; #[Reconstructed PDG2011]
 0.000832160   p+  pi-  gamma                               PHSP; #[Reconstructed PDG2011]
-0.000831216   p+  e-  anti-nu_e                            PHOTOS PHSP; #[Reconstructed PDG2011]
-0.000155040   p+  mu-  anti-nu_mu                          PHOTOS PHSP; #[Reconstructed PDG2011]
+0.000831216   p+  e-  anti-nu_e                            PHSP; #[Reconstructed PDG2011]
+0.000155040   p+  mu-  anti-nu_mu                          PHSP; #[Reconstructed PDG2011]
 Enddecay
 
 CDecay anti-Lambda0
@@ -12019,14 +12019,14 @@ Decay Sigma+
 0.482854300   n0  pi+                                      PHSP; #[Reconstructed PDG2011]
 0.001225905   p+  gamma                                    PHSP; #[Reconstructed PDG2011]
 0.000445905   n0  pi+  gamma                               PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.000019590   Lambda0  e+  nu_e                            PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.000019590   Lambda0  e+  nu_e                            PHSP;  #[New mode added] #[Reconstructed PDG2011]
 Enddecay
 Decay anti-Sigma-
 0.515454300   anti-p-  pi0                                 PHSP; #[Reconstructed PDG2011]
 0.482854300   anti-n0  pi-                                 PHSP; #[Reconstructed PDG2011]
 0.001225905   anti-p-  gamma                               PHSP; #[Reconstructed PDG2011]
 0.000445905   anti-n0  pi-  gamma                          PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.000019590   anti-Lambda0  e-  anti-nu_e                  PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.000019590   anti-Lambda0  e-  anti-nu_e                  PHSP;  #[New mode added] #[Reconstructed PDG2011]
 Enddecay
 
 # Delta(1232)+
@@ -12073,21 +12073,21 @@ CDecay anti-Delta+
 Decay Sigma-
 0.998015700   n0  pi-                                      PHSP; #[Reconstructed PDG2011]
 0.000460000   n0  pi-  gamma                               PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.001017000   n0  e-  anti-nu_e                            PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.000450000   n0  mu-  anti-nu_mu                          PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.000057300   Lambda0  e-  anti-nu_e                       PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.001017000   n0  e-  anti-nu_e                            PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.000450000   n0  mu-  anti-nu_mu                          PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.000057300   Lambda0  e-  anti-nu_e                       PHSP;  #[New mode added] #[Reconstructed PDG2011]
 Enddecay
 Decay anti-Sigma+
 0.998015700   anti-n0  pi+                                 PHSP; #[Reconstructed PDG2011]
 0.000460000   anti-n0  pi+  gamma                          PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.001017000   anti-n0  e+  nu_e                            PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.000450000   anti-n0  mu+  nu_mu                          PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.000057300   anti-Lambda0  e+  nu_e                       PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.001017000   anti-n0  e+  nu_e                            PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.000450000   anti-n0  mu+  nu_mu                          PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.000057300   anti-Lambda0  e+  nu_e                       PHSP;  #[New mode added] #[Reconstructed PDG2011]
 Enddecay
 
 Decay Sigma0
 0.995024876   gamma  Lambda0                               PHSP; #[Reconstructed PDG2011]
-0.004975124   Lambda0  e+  e-                              PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.004975124   Lambda0  e+  e-                              PHSP;  #[New mode added] #[Reconstructed PDG2011]
 Enddecay
 
 CDecay anti-Sigma0
@@ -12123,34 +12123,34 @@ CDecay anti-Sigma*0
 Decay Xi0
 0.995242400   Lambda0  pi0                                 PHSP; #[Reconstructed PDG2011]
 0.001162400   Lambda0  gamma                               PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.000007600   Lambda0  e+  e-                              PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.000007600   Lambda0  e+  e-                              PHSP;  #[New mode added] #[Reconstructed PDG2011]
 0.003330000   Sigma0  gamma                                PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.000253000   Sigma+  e-  anti-nu_e                        PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.000004600   Sigma+  mu-  anti-nu_mu                      PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.000253000   Sigma+  e-  anti-nu_e                        PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.000004600   Sigma+  mu-  anti-nu_mu                      PHSP;  #[New mode added] #[Reconstructed PDG2011]
 Enddecay
 Decay anti-Xi0
 0.995242400   anti-Lambda0  pi0                            PHSP; #[Reconstructed PDG2011]
 0.001162400   anti-Lambda0  gamma                          PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.000007600   anti-Lambda0  e-  e+                         PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.000007600   anti-Lambda0  e-  e+                         PHSP;  #[New mode added] #[Reconstructed PDG2011]
 0.003330000   anti-Sigma0  gamma                           PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.000253000   anti-Sigma-  e+  nu_e                        PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.000004600   anti-Sigma-  mu+  nu_mu                      PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.000253000   anti-Sigma-  e+  nu_e                        PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.000004600   anti-Sigma-  mu+  nu_mu                      PHSP;  #[New mode added] #[Reconstructed PDG2011]
 Enddecay
 
 # Xi-
 Decay Xi-
 0.998870000   Lambda0  pi-                                 PHSP; #[Reconstructed PDG2011]
 0.000127000   Sigma-  gamma                                PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.000563000   Lambda0  e-  anti-nu_e                       PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.000350000   Lambda0  mu-  anti-nu_mu                     PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.000087000   Sigma0  e-  anti-nu_e                        PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.000563000   Lambda0  e-  anti-nu_e                       PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.000350000   Lambda0  mu-  anti-nu_mu                     PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.000087000   Sigma0  e-  anti-nu_e                        PHSP;  #[New mode added] #[Reconstructed PDG2011]
 Enddecay
 Decay anti-Xi+
 0.998870000   anti-Lambda0  pi+                            PHSP; #[Reconstructed PDG2011]
 0.000127000   anti-Sigma+  gamma                           PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.000563000   anti-Lambda0  e+  nu_e                       PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.000350000   anti-Lambda0  mu+  nu_mu                     PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.000087000   anti-Sigma0  e+  nu_e                        PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.000563000   anti-Lambda0  e+  nu_e                       PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.000350000   anti-Lambda0  mu+  nu_mu                     PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.000087000   anti-Sigma0  e+  nu_e                        PHSP;  #[New mode added] #[Reconstructed PDG2011]
 Enddecay
 
 # Xi*-
@@ -12168,7 +12168,7 @@ Decay Omega-
 0.084828169   Xi-  pi0                                     PHSP; #[Reconstructed PDG2011]
 0.000000000   Xi-  pi+  pi-                                PHSP;  #[New mode added] #[Reconstructed PDG2011]
 0.000493521   Xi*0  pi-                                    PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.004779718   Xi0  e-  anti-nu_e                           PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.004779718   Xi0  e-  anti-nu_e                           PHSP;  #[New mode added] #[Reconstructed PDG2011]
 Enddecay
 
 Decay anti-Omega+
@@ -12177,7 +12177,7 @@ Decay anti-Omega+
 0.084828169   anti-Xi+  pi0                                PHSP; #[Reconstructed PDG2011]
 0.000000000   anti-Xi+  pi-  pi+                           PHSP;  #[New mode added] #[Reconstructed PDG2011]
 0.000493521   anti-Xi*0  pi+                               PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.004779718   anti-Xi0  e+  nu_e                           PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.004779718   anti-Xi0  e+  nu_e                           PHSP;  #[New mode added] #[Reconstructed PDG2011]
 Enddecay
 
 # Sigma_c(2520)0
@@ -12255,35 +12255,35 @@ Enddecay
 # 12/08/03 RJT  Update b-baryon decays...
 Decay Lambda_b0
 #                  SemiLeptonic Decays (inclusive BR = 7.7 +/- 1.8%)
-0.050000000   Lambda_c+  e-  anti-nu_e                     PHOTOS PHSP; #[Reconstructed PDG2011]
-0.006300000   Lambda_c(2593)+  e-  anti-nu_e               PHOTOS PHSP; #[Reconstructed PDG2011]
-0.011000000   Lambda_c(2625)+  e-  anti-nu_e               PHOTOS PHSP; #[Reconstructed PDG2011]
-  0.00000    Sigma_c0    pi+  e-  anti-nu_e               PHOTOS PHSP;
-  0.00000    Sigma_c+    pi0  e-  anti-nu_e               PHOTOS PHSP;
-  0.00000    Sigma_c++   pi-  e-  anti-nu_e               PHOTOS PHSP;
-  0.00000    Sigma_c*0   pi+  e-  anti-nu_e               PHOTOS PHSP;
-  0.00000    Sigma_c*+   pi0  e-  anti-nu_e               PHOTOS PHSP;
-  0.00000    Sigma_c*++  pi-  e-  anti-nu_e               PHOTOS PHSP;
+0.050000000   Lambda_c+  e-  anti-nu_e                     PHSP; #[Reconstructed PDG2011]
+0.006300000   Lambda_c(2593)+  e-  anti-nu_e               PHSP; #[Reconstructed PDG2011]
+0.011000000   Lambda_c(2625)+  e-  anti-nu_e               PHSP; #[Reconstructed PDG2011]
+  0.00000    Sigma_c0    pi+  e-  anti-nu_e               PHSP;
+  0.00000    Sigma_c+    pi0  e-  anti-nu_e               PHSP;
+  0.00000    Sigma_c++   pi-  e-  anti-nu_e               PHSP;
+  0.00000    Sigma_c*0   pi+  e-  anti-nu_e               PHSP;
+  0.00000    Sigma_c*+   pi0  e-  anti-nu_e               PHSP;
+  0.00000    Sigma_c*++  pi-  e-  anti-nu_e               PHSP;
 #
-0.050000000   Lambda_c+  mu-  anti-nu_mu                   PHOTOS PHSP; #[Reconstructed PDG2011]
-0.006300000   Lambda_c(2593)+  mu-  anti-nu_mu             PHOTOS PHSP; #[Reconstructed PDG2011]
-0.011000000   Lambda_c(2625)+  mu-  anti-nu_mu             PHOTOS PHSP; #[Reconstructed PDG2011]
-  0.00000    Sigma_c0    pi+  mu-  anti-nu_mu             PHOTOS PHSP;
-  0.00000    Sigma_c+    pi0  mu-  anti-nu_mu             PHOTOS PHSP;
-  0.00000    Sigma_c++   pi-  mu-  anti-nu_mu             PHOTOS PHSP;
-  0.00000    Sigma_c*0   pi+  mu-  anti-nu_mu             PHOTOS PHSP;
-  0.00000    Sigma_c*+   pi0  mu-  anti-nu_mu             PHOTOS PHSP;
-  0.00000    Sigma_c*++  pi-  mu-  anti-nu_mu             PHOTOS PHSP;
+0.050000000   Lambda_c+  mu-  anti-nu_mu                   PHSP; #[Reconstructed PDG2011]
+0.006300000   Lambda_c(2593)+  mu-  anti-nu_mu             PHSP; #[Reconstructed PDG2011]
+0.011000000   Lambda_c(2625)+  mu-  anti-nu_mu             PHSP; #[Reconstructed PDG2011]
+  0.00000    Sigma_c0    pi+  mu-  anti-nu_mu             PHSP;
+  0.00000    Sigma_c+    pi0  mu-  anti-nu_mu             PHSP;
+  0.00000    Sigma_c++   pi-  mu-  anti-nu_mu             PHSP;
+  0.00000    Sigma_c*0   pi+  mu-  anti-nu_mu             PHSP;
+  0.00000    Sigma_c*+   pi0  mu-  anti-nu_mu             PHSP;
+  0.00000    Sigma_c*++  pi-  mu-  anti-nu_mu             PHSP;
 #
-  0.01720    Lambda_c+        tau- anti-nu_tau            PHOTOS PHSP;
-  0.00430    Lambda_c(2593)+  tau- anti-nu_tau            PHOTOS PHSP;
-  0.00320    Lambda_c(2625)+  tau- anti-nu_tau            PHOTOS PHSP;
-  0.00000    Sigma_c0    pi+  tau- anti-nu_tau            PHOTOS PHSP;
-  0.00000    Sigma_c+    pi0  tau- anti-nu_tau            PHOTOS PHSP;
-  0.00000    Sigma_c++   pi-  tau- anti-nu_tau            PHOTOS PHSP;
-  0.00000    Sigma_c*0   pi+  tau- anti-nu_tau            PHOTOS PHSP;
-  0.00000    Sigma_c*+   pi0  tau- anti-nu_tau            PHOTOS PHSP;
-  0.00000    Sigma_c*++  pi-  tau- anti-nu_tau            PHOTOS PHSP;
+  0.01720    Lambda_c+        tau- anti-nu_tau            PHSP;
+  0.00430    Lambda_c(2593)+  tau- anti-nu_tau            PHSP;
+  0.00320    Lambda_c(2625)+  tau- anti-nu_tau            PHSP;
+  0.00000    Sigma_c0    pi+  tau- anti-nu_tau            PHSP;
+  0.00000    Sigma_c+    pi0  tau- anti-nu_tau            PHSP;
+  0.00000    Sigma_c++   pi-  tau- anti-nu_tau            PHSP;
+  0.00000    Sigma_c*0   pi+  tau- anti-nu_tau            PHSP;
+  0.00000    Sigma_c*+   pi0  tau- anti-nu_tau            PHSP;
+  0.00000    Sigma_c*++  pi-  tau- anti-nu_tau            PHSP;
 #                  Hadronic Decays with Lambda_c+
 0.008800000   Lambda_c+  pi-                               PHSP; #[Reconstructed PDG2011]
   0.02200    Lambda_c+       pi-     pi+       pi-        PHSP;
@@ -12325,41 +12325,41 @@ Decay Lambda_b0
   0.000059   Lambda(1520)0 gamma   PHSP ;
   0.000056   Lambda(1670)0 gamma   HELAMP 1. 0. 0. 0. ;
   0.000057   Lambda(1600)0 gamma   HELAMP 1. 0. 0. 0. ;
-0.056000000   Lambda_c+  pi+  pi-  mu-  anti-nu_mu         PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.056000000   Lambda_c+  pi+  pi-  e-  anti-nu_e           PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.056000000   Lambda_c+  pi+  pi-  mu-  anti-nu_mu         PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.056000000   Lambda_c+  pi+  pi-  e-  anti-nu_e           PHSP;  #[New mode added] #[Reconstructed PDG2011]
 Enddecay
 
 Decay anti-Lambda_b0
 #                  SemiLeptonic Decays (inclusive BR = 7.7 +/- 1.8%)
-0.050000000   anti-Lambda_c-  e+  nu_e                     PHOTOS PHSP; #[Reconstructed PDG2011]
-0.006300000   anti-Lambda_c(2593)-  e+  nu_e               PHOTOS PHSP; #[Reconstructed PDG2011]
-0.011000000   anti-Lambda_c(2625)-  e+  nu_e               PHOTOS PHSP; #[Reconstructed PDG2011]
-  0.00000    anti-Sigma_c0    pi-  e+  nu_e               PHOTOS PHSP;
-  0.00000    anti-Sigma_c-    pi0  e+  nu_e               PHOTOS PHSP;
-  0.00000    anti-Sigma_c--   pi+  e+  nu_e               PHOTOS PHSP;
-  0.00000    anti-Sigma_c*0   pi-  e+  nu_e               PHOTOS PHSP;
-  0.00000    anti-Sigma_c*-   pi0  e+  nu_e               PHOTOS PHSP;
-  0.00000    anti-Sigma_c*--  pi+  e+  nu_e               PHOTOS PHSP;
+0.050000000   anti-Lambda_c-  e+  nu_e                     PHSP; #[Reconstructed PDG2011]
+0.006300000   anti-Lambda_c(2593)-  e+  nu_e               PHSP; #[Reconstructed PDG2011]
+0.011000000   anti-Lambda_c(2625)-  e+  nu_e               PHSP; #[Reconstructed PDG2011]
+  0.00000    anti-Sigma_c0    pi-  e+  nu_e               PHSP;
+  0.00000    anti-Sigma_c-    pi0  e+  nu_e               PHSP;
+  0.00000    anti-Sigma_c--   pi+  e+  nu_e               PHSP;
+  0.00000    anti-Sigma_c*0   pi-  e+  nu_e               PHSP;
+  0.00000    anti-Sigma_c*-   pi0  e+  nu_e               PHSP;
+  0.00000    anti-Sigma_c*--  pi+  e+  nu_e               PHSP;
 #
-0.050000000   anti-Lambda_c-  mu+  nu_mu                   PHOTOS PHSP; #[Reconstructed PDG2011]
-0.006300000   anti-Lambda_c(2593)-  mu+  nu_mu             PHOTOS PHSP; #[Reconstructed PDG2011]
-0.011000000   anti-Lambda_c(2625)-  mu+  nu_mu             PHOTOS PHSP; #[Reconstructed PDG2011]
-  0.00000    anti-Sigma_c0    pi-  mu+  nu_mu             PHOTOS PHSP;
-  0.00000    anti-Sigma_c-    pi0  mu+  nu_mu             PHOTOS PHSP;
-  0.00000    anti-Sigma_c--   pi+  mu+  nu_mu             PHOTOS PHSP;
-  0.00000    anti-Sigma_c*0   pi-  mu+  nu_mu             PHOTOS PHSP;
-  0.00000    anti-Sigma_c*-   pi0  mu+  nu_mu             PHOTOS PHSP;
-  0.00000    anti-Sigma_c*--  pi+  mu+  nu_mu             PHOTOS PHSP;
+0.050000000   anti-Lambda_c-  mu+  nu_mu                   PHSP; #[Reconstructed PDG2011]
+0.006300000   anti-Lambda_c(2593)-  mu+  nu_mu             PHSP; #[Reconstructed PDG2011]
+0.011000000   anti-Lambda_c(2625)-  mu+  nu_mu             PHSP; #[Reconstructed PDG2011]
+  0.00000    anti-Sigma_c0    pi-  mu+  nu_mu             PHSP;
+  0.00000    anti-Sigma_c-    pi0  mu+  nu_mu             PHSP;
+  0.00000    anti-Sigma_c--   pi+  mu+  nu_mu             PHSP;
+  0.00000    anti-Sigma_c*0   pi-  mu+  nu_mu             PHSP;
+  0.00000    anti-Sigma_c*-   pi0  mu+  nu_mu             PHSP;
+  0.00000    anti-Sigma_c*--  pi+  mu+  nu_mu             PHSP;
 #
-  0.01720    anti-Lambda_c-        tau+ nu_tau            PHOTOS PHSP;
-  0.00430    anti-Lambda_c(2593)-  tau+ nu_tau            PHOTOS PHSP;
-  0.00320    anti-Lambda_c(2625)-  tau+ nu_tau            PHOTOS PHSP;
-  0.00000    anti-Sigma_c0    pi-  tau+ nu_tau            PHOTOS PHSP;
-  0.00000    anti-Sigma_c-    pi0  tau+ nu_tau            PHOTOS PHSP;
-  0.00000    anti-Sigma_c--   pi+  tau+ nu_tau            PHOTOS PHSP;
-  0.00000    anti-Sigma_c*0   pi-  tau+ nu_tau            PHOTOS PHSP;
-  0.00000    anti-Sigma_c*-   pi0  tau+ nu_tau            PHOTOS PHSP;
-  0.00000    anti-Sigma_c*--  pi+  tau+ nu_tau            PHOTOS PHSP;
+  0.01720    anti-Lambda_c-        tau+ nu_tau            PHSP;
+  0.00430    anti-Lambda_c(2593)-  tau+ nu_tau            PHSP;
+  0.00320    anti-Lambda_c(2625)-  tau+ nu_tau            PHSP;
+  0.00000    anti-Sigma_c0    pi-  tau+ nu_tau            PHSP;
+  0.00000    anti-Sigma_c-    pi0  tau+ nu_tau            PHSP;
+  0.00000    anti-Sigma_c--   pi+  tau+ nu_tau            PHSP;
+  0.00000    anti-Sigma_c*0   pi-  tau+ nu_tau            PHSP;
+  0.00000    anti-Sigma_c*-   pi0  tau+ nu_tau            PHSP;
+  0.00000    anti-Sigma_c*--  pi+  tau+ nu_tau            PHSP;
 #                  Hadronic Decays with anti-Lambda_c-
 0.008800000   anti-Lambda_c-  pi+                          PHSP; #[Reconstructed PDG2011]
   0.02200    anti-Lambda_c-  pi+     pi+       pi-        PHSP;
@@ -12401,15 +12401,15 @@ Decay anti-Lambda_b0
   0.000059   anti-Lambda(1520)0 gamma   PHSP ;
   0.000056   anti-Lambda(1670)0 gamma   HELAMP 0. 0. 1. 0. ;
   0.000057   anti-Lambda(1600)0 gamma   HELAMP 0. 0. 1. 0. ;
-0.056000000   anti-Lambda_c-  pi-  pi+  mu+  nu_mu         PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.056000000   anti-Lambda_c-  pi-  pi+  e+  nu_e           PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.056000000   anti-Lambda_c-  pi-  pi+  mu+  nu_mu         PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.056000000   anti-Lambda_c-  pi-  pi+  e+  nu_e           PHSP;  #[New mode added] #[Reconstructed PDG2011]
 Enddecay
 
 Decay Xi_b-
 #                  SemiLeptonic Decays
-  0.05460    Xi_c0      e-    anti-nu_e                   PHOTOS PHSP;
-  0.05460    Xi_c0      mu-   anti-nu_mu                  PHOTOS PHSP;
-  0.02000    Xi_c0      tau-  anti-nu_tau                 PHOTOS PHSP;
+  0.05460    Xi_c0      e-    anti-nu_e                   PHSP;
+  0.05460    Xi_c0      mu-   anti-nu_mu                  PHSP;
+  0.02000    Xi_c0      tau-  anti-nu_tau                 PHSP;
 #                  Hadronic Decays with Xi_c0
   0.00600    Xi_c0      pi-                               PHSP;
   0.02200    Xi_c0      pi-     pi+       pi-             PHSP;
@@ -12436,9 +12436,9 @@ Enddecay
 
 Decay anti-Xi_b+
 #                  SemiLeptonic Decays
-  0.05460    anti-Xi_c0      e+    nu_e                   PHOTOS PHSP;
-  0.05460    anti-Xi_c0      mu+   nu_mu                  PHOTOS PHSP;
-  0.02000    anti-Xi_c0      tau+  nu_tau                 PHOTOS PHSP;
+  0.05460    anti-Xi_c0      e+    nu_e                   PHSP;
+  0.05460    anti-Xi_c0      mu+   nu_mu                  PHSP;
+  0.02000    anti-Xi_c0      tau+  nu_tau                 PHSP;
 #                  Hadronic Decays with anti-Xi_c0
   0.00600    anti-Xi_c0      pi+                          PHSP;
   0.02200    anti-Xi_c0      pi+     pi+       pi-        PHSP;
@@ -12465,9 +12465,9 @@ Enddecay
 
 Decay Xi_b0
 #                  SemiLeptonic Decays
-  0.05460    Xi_c+      e-    anti-nu_e                   PHOTOS PHSP;
-  0.05460    Xi_c+      mu-   anti-nu_mu                  PHOTOS PHSP;
-  0.02000    Xi_c+      tau-  anti-nu_tau                 PHOTOS PHSP;
+  0.05460    Xi_c+      e-    anti-nu_e                   PHSP;
+  0.05460    Xi_c+      mu-   anti-nu_mu                  PHSP;
+  0.02000    Xi_c+      tau-  anti-nu_tau                 PHSP;
 #                  Hadronic Decays with Xi_c+
   0.00600    Xi_c+      pi-                               PHSP;
   0.02200    Xi_c+      pi-     pi+       pi-             PHSP;
@@ -12499,9 +12499,9 @@ Enddecay
 
 Decay anti-Xi_b0
 #                  SemiLeptonic Decays
-  0.05460    anti-Xi_c-      e+    nu_e                   PHOTOS PHSP;
-  0.05460    anti-Xi_c-      mu+   nu_mu                  PHOTOS PHSP;
-  0.02000    anti-Xi_c-      tau+  nu_tau                 PHOTOS PHSP;
+  0.05460    anti-Xi_c-      e+    nu_e                   PHSP;
+  0.05460    anti-Xi_c-      mu+   nu_mu                  PHSP;
+  0.02000    anti-Xi_c-      tau+  nu_tau                 PHSP;
 #                  Hadronic Decays with anti-Xi_c-
   0.00600    anti-Xi_c-      pi+                          PHSP;
   0.02200    anti-Xi_c-      pi+     pi+       pi-        PHSP;
@@ -12534,9 +12534,9 @@ Enddecay
 # added by D.Litvintsev 12/8/03:
 Decay Omega_b-
 #                  SemiLeptonic Decays
-  0.05460    Omega_c0      e-    anti-nu_e                PHOTOS PHSP;
-  0.05460    Omega_c0      mu-   anti-nu_mu               PHOTOS PHSP;
-  0.02000    Omega_c0      tau-  anti-nu_tau              PHOTOS PHSP;
+  0.05460    Omega_c0      e-    anti-nu_e                PHSP;
+  0.05460    Omega_c0      mu-   anti-nu_mu               PHSP;
+  0.02000    Omega_c0      tau-  anti-nu_tau              PHSP;
 #                  Hadronic Decays with Xi_c+
   0.00600    Omega_c0      pi-                            PHSP;
   0.02200    Omega_c0      pi-     pi+       pi-          PHSP;
@@ -12554,9 +12554,9 @@ Enddecay
 
 Decay anti-Omega_b+
 #                  SemiLeptonic Decays
-  0.05460    anti-Omega_c0      e+    nu_e                PHOTOS PHSP;
-  0.05460    anti-Omega_c0      mu+   nu_mu               PHOTOS PHSP;
-  0.02000    anti-Omega_c0      tau+  nu_tau              PHOTOS PHSP;
+  0.05460    anti-Omega_c0      e+    nu_e                PHSP;
+  0.05460    anti-Omega_c0      mu+   nu_mu               PHSP;
+  0.02000    anti-Omega_c0      tau+  nu_tau              PHSP;
 #                  Hadronic Decays with Xi_c+
   0.00600    anti-Omega_c0      pi+                       PHSP;
   0.02200    anti-Omega_c0      pi+     pi+       pi-     PHSP;
@@ -12603,37 +12603,37 @@ Enddecay
 #
 
 Decay B_c-
-0.016000000   tau-  anti-nu_tau                            PHOTOS SLN;
+0.016000000   tau-  anti-nu_tau                            SLN;
 #
 #                  SemiLeptonic Decays
-0.019000000   J/psi  e-  anti-nu_e                         PHOTOS PHSP;
-0.000940000   psi(2S)  e-  anti-nu_e                       PHOTOS PHSP;
-0.007500000   eta_c  e-  anti-nu_e                         PHOTOS PHSP;
-0.000200000   eta_c(2S)  e-  anti-nu_e                     PHOTOS PHSP;
-0.000040000   anti-D0  e-  anti-nu_e                       PHOTOS PHSP;
-0.000180000   anti-D*0  e-  anti-nu_e                      PHOTOS PHSP;
-0.040300000   anti-B_s0  e-  anti-nu_e                     PHOTOS PHSP;
-0.050600000   anti-B_s*0  e-  anti-nu_e                    PHOTOS PHSP;
-0.003400000   anti-B0  e-  anti-nu_e                       PHOTOS PHSP;
-0.005800000   anti-B*0  e-  anti-nu_e                      PHOTOS PHSP;
+0.019000000   J/psi  e-  anti-nu_e                         PHSP;
+0.000940000   psi(2S)  e-  anti-nu_e                       PHSP;
+0.007500000   eta_c  e-  anti-nu_e                         PHSP;
+0.000200000   eta_c(2S)  e-  anti-nu_e                     PHSP;
+0.000040000   anti-D0  e-  anti-nu_e                       PHSP;
+0.000180000   anti-D*0  e-  anti-nu_e                      PHSP;
+0.040300000   anti-B_s0  e-  anti-nu_e                     PHSP;
+0.050600000   anti-B_s*0  e-  anti-nu_e                    PHSP;
+0.003400000   anti-B0  e-  anti-nu_e                       PHSP;
+0.005800000   anti-B*0  e-  anti-nu_e                      PHSP;
 #
-0.019000000   J/psi  mu-  anti-nu_mu                       PHOTOS PHSP;
-0.000940000   psi(2S)  mu-  anti-nu_mu                     PHOTOS PHSP;
-0.007500000   eta_c  mu-  anti-nu_mu                       PHOTOS PHSP;
-0.000200000   eta_c(2S)  mu-  anti-nu_mu                   PHOTOS PHSP;
-0.000040000   anti-D0  mu-  anti-nu_mu                     PHOTOS PHSP;
-0.000180000   anti-D*0  mu-  anti-nu_mu                    PHOTOS PHSP;
-0.040300000   anti-B_s0  mu-  anti-nu_mu                   PHOTOS PHSP;
-0.050600000   anti-B_s*0  mu-  anti-nu_mu                  PHOTOS PHSP;
-0.003400000   anti-B0  mu-  anti-nu_mu                     PHOTOS PHSP;
-0.005800000   anti-B*0  mu-  anti-nu_mu                    PHOTOS PHSP;
+0.019000000   J/psi  mu-  anti-nu_mu                       PHSP;
+0.000940000   psi(2S)  mu-  anti-nu_mu                     PHSP;
+0.007500000   eta_c  mu-  anti-nu_mu                       PHSP;
+0.000200000   eta_c(2S)  mu-  anti-nu_mu                   PHSP;
+0.000040000   anti-D0  mu-  anti-nu_mu                     PHSP;
+0.000180000   anti-D*0  mu-  anti-nu_mu                    PHSP;
+0.040300000   anti-B_s0  mu-  anti-nu_mu                   PHSP;
+0.050600000   anti-B_s*0  mu-  anti-nu_mu                  PHSP;
+0.003400000   anti-B0  mu-  anti-nu_mu                     PHSP;
+0.005800000   anti-B*0  mu-  anti-nu_mu                    PHSP;
 #
-0.004800000   J/psi  tau-  anti-nu_tau                     PHOTOS PHSP;
-0.000080000   psi(2S)  tau-  anti-nu_tau                   PHOTOS PHSP;
-0.002300000   eta_c  tau-  anti-nu_tau                     PHOTOS PHSP;
-0.000016000   eta_c(2S)  tau-  anti-nu_tau                 PHOTOS PHSP;
-0.000020000   anti-D0  tau-  anti-nu_tau                   PHOTOS PHSP;
-0.000080000   anti-D*0  tau-  anti-nu_tau                  PHOTOS PHSP;
+0.004800000   J/psi  tau-  anti-nu_tau                     PHSP;
+0.000080000   psi(2S)  tau-  anti-nu_tau                   PHSP;
+0.002300000   eta_c  tau-  anti-nu_tau                     PHSP;
+0.000016000   eta_c(2S)  tau-  anti-nu_tau                 PHSP;
+0.000020000   anti-D0  tau-  anti-nu_tau                   PHSP;
+0.000080000   anti-D*0  tau-  anti-nu_tau                  PHSP;
 #
 #                  Hadronic Decays
 0.002000000   eta_c  pi-                                   PHSP;
@@ -12711,37 +12711,37 @@ Enddecay
 #
 # Total Br = 0.939865 + .06135 cs
 Decay B_c+
-0.016000000   tau+  nu_tau                                 PHOTOS SLN;
+0.016000000   tau+  nu_tau                                 SLN;
 #
 #                  SemiLeptonic Decays
-0.019000000   J/psi  e+  nu_e                              PHOTOS PHSP;
-0.000940000   psi(2S)  e+  nu_e                            PHOTOS PHSP;
-0.007500000   eta_c  e+  nu_e                              PHOTOS PHSP;
-0.000200000   eta_c(2S)  e+  nu_e                          PHOTOS PHSP;
-0.000040000   D0  e+  nu_e                                 PHOTOS PHSP;
-0.000180000   D*0  e+  nu_e                                PHOTOS PHSP;
-0.040300000   B_s0  e+  nu_e                               PHOTOS PHSP;
-0.050600000   B_s*0  e+  nu_e                              PHOTOS PHSP;
-0.003400000   B0  e+  nu_e                                 PHOTOS PHSP;
-0.005800000   B*0  e+  nu_e                                PHOTOS PHSP;
+0.019000000   J/psi  e+  nu_e                              PHSP;
+0.000940000   psi(2S)  e+  nu_e                            PHSP;
+0.007500000   eta_c  e+  nu_e                              PHSP;
+0.000200000   eta_c(2S)  e+  nu_e                          PHSP;
+0.000040000   D0  e+  nu_e                                 PHSP;
+0.000180000   D*0  e+  nu_e                                PHSP;
+0.040300000   B_s0  e+  nu_e                               PHSP;
+0.050600000   B_s*0  e+  nu_e                              PHSP;
+0.003400000   B0  e+  nu_e                                 PHSP;
+0.005800000   B*0  e+  nu_e                                PHSP;
 #
-0.019000000   J/psi  mu+  nu_mu                            PHOTOS PHSP;
-0.000940000   psi(2S)  mu+  nu_mu                          PHOTOS PHSP;
-0.007500000   eta_c  mu+  nu_mu                            PHOTOS PHSP;
-0.000200000   eta_c(2S)  mu+  nu_mu                        PHOTOS PHSP;
-0.000040000   D0  mu+  nu_mu                               PHOTOS PHSP;
-0.000180000   D*0  mu+  nu_mu                              PHOTOS PHSP;
-0.040300000   B_s0  mu+  nu_mu                             PHOTOS PHSP;
-0.050600000   B_s*0  mu+  nu_mu                            PHOTOS PHSP;
-0.003400000   B0  mu+  nu_mu                               PHOTOS PHSP;
-0.005800000   B*0  mu+  nu_mu                              PHOTOS PHSP;
+0.019000000   J/psi  mu+  nu_mu                            PHSP;
+0.000940000   psi(2S)  mu+  nu_mu                          PHSP;
+0.007500000   eta_c  mu+  nu_mu                            PHSP;
+0.000200000   eta_c(2S)  mu+  nu_mu                        PHSP;
+0.000040000   D0  mu+  nu_mu                               PHSP;
+0.000180000   D*0  mu+  nu_mu                              PHSP;
+0.040300000   B_s0  mu+  nu_mu                             PHSP;
+0.050600000   B_s*0  mu+  nu_mu                            PHSP;
+0.003400000   B0  mu+  nu_mu                               PHSP;
+0.005800000   B*0  mu+  nu_mu                              PHSP;
 #
-0.004800000   J/psi  tau+  nu_tau                          PHOTOS PHSP;
-0.000080000   psi(2S)  tau+  nu_tau                        PHOTOS PHSP;
-0.002300000   eta_c  tau+  nu_tau                          PHOTOS PHSP;
-0.000016000   eta_c(2S)  tau+  nu_tau                      PHOTOS PHSP;
-0.000020000   D0  tau+  nu_tau                             PHOTOS PHSP;
-0.000080000   D*0  tau+  nu_tau                            PHOTOS PHSP;
+0.004800000   J/psi  tau+  nu_tau                          PHSP;
+0.000080000   psi(2S)  tau+  nu_tau                        PHSP;
+0.002300000   eta_c  tau+  nu_tau                          PHSP;
+0.000016000   eta_c(2S)  tau+  nu_tau                      PHSP;
+0.000020000   D0  tau+  nu_tau                             PHSP;
+0.000080000   D*0  tau+  nu_tau                            PHSP;
 #
 #                  Hadronic Decays
 0.002000000   eta_c  pi+                                   PHSP;
@@ -13060,8 +13060,8 @@ Enddecay
 
 # Excited charmed Baryons   LHCb PR 3-05-2006
 Decay Xi_cc*++
-  0.08 e+  nu_e     Xi_c+   PHOTOS PHSP ;
-  0.08 mu+ nu_mu    Xi_c+   PHOTOS PHSP ;
+  0.08 e+  nu_e     Xi_c+   PHSP ;
+  0.08 mu+ nu_mu    Xi_c+   PHSP ;
   0.51  u   anti-d  s  cu_0  PYTHIA 42 ;
   0.25  u   anti-d  s  cu_1  PYTHIA 42 ;
   0.05 u   anti-s  s  cu_0 PYTHIA 42 ;
@@ -13069,8 +13069,8 @@ Decay Xi_cc*++
 Enddecay
 
 Decay anti-Xi_cc*--
-  0.08 e-  anti-nu_e  anti-Xi_c-   PHOTOS PHSP;
-  0.08 mu- anti-nu_mu anti-Xi_c-   PHOTOS PHSP;
+  0.08 e-  anti-nu_e  anti-Xi_c-   PHSP;
+  0.08 mu- anti-nu_mu anti-Xi_c-   PHSP;
   0.51 anti-u  d   anti-s  anti-cu_0  PYTHIA 42 ;
   0.25 anti-u  d   anti-s  anti-cu_0  PYTHIA 42 ;
   0.05 anti-u  s   anti-s  anti-cu_1  PYTHIA 42 ;
@@ -13078,8 +13078,8 @@ Decay anti-Xi_cc*--
 Enddecay
 
 Decay Xi_cc++
-  0.08 e+  nu_e     Xi_c+   PHOTOS PHSP ;
-  0.08 mu+ nu_mu    Xi_c+   PHOTOS PHSP ;
+  0.08 e+  nu_e     Xi_c+   PHSP ;
+  0.08 mu+ nu_mu    Xi_c+   PHSP ;
   0.51  u   anti-d  s  cu_0  PYTHIA 42 ;
   0.25  u   anti-d  s  cu_1  PYTHIA 42 ;
   0.05 u   anti-s  s  cu_0 PYTHIA 42 ;
@@ -13087,8 +13087,8 @@ Decay Xi_cc++
 Enddecay
 
 Decay anti-Xi_cc--
-  0.08 e-  anti-nu_e  anti-Xi_c-   PHOTOS PHSP;
-  0.08 mu- anti-nu_mu anti-Xi_c-   PHOTOS PHSP;
+  0.08 e-  anti-nu_e  anti-Xi_c-   PHSP;
+  0.08 mu- anti-nu_mu anti-Xi_c-   PHSP;
   0.51 anti-u  d   anti-s  anti-cu_0  PYTHIA 42 ;
   0.25 anti-u  d   anti-s  anti-cu_0  PYTHIA 42 ;
   0.05 anti-u  s   anti-s  anti-cu_1  PYTHIA 42 ;
@@ -13096,8 +13096,8 @@ Decay anti-Xi_cc--
 Enddecay
 
 Decay Xi_cc*+
-  0.08 e+  nu_e    Xi_c0    PHOTOS PHSP;
-  0.08 mu+ nu_mu   Xi_c0    PHOTOS PHSP;
+  0.08 e+  nu_e    Xi_c0    PHSP;
+  0.08 mu+ nu_mu   Xi_c0    PHSP;
   0.51 u anti-d  s   cd_0   PYTHIA 42 ;
   0.25 u anti-d  s   cd_1   PYTHIA 42 ;
   0.05 u anti-s  s   cd_0   PYTHIA 42 ;
@@ -13105,8 +13105,8 @@ Decay Xi_cc*+
 Enddecay
 
 Decay anti-Xi_cc*-
-  0.08 e-  anti-nu_e    anti-Xi_c0    PHOTOS PHSP;
-  0.08 mu- anti-nu_mu   anti-Xi_c0    PHOTOS PHSP;
+  0.08 e-  anti-nu_e    anti-Xi_c0    PHSP;
+  0.08 mu- anti-nu_mu   anti-Xi_c0    PHSP;
   0.51 anti-u d  anti-s  anti-cd_0   PYTHIA 42 ;
   0.25 anti-u d  anti-s  anti-cd_1   PYTHIA 42 ;
   0.05 anti-u s  anti-s  anti-cd_0   PYTHIA 42 ;
@@ -13114,8 +13114,8 @@ Decay anti-Xi_cc*-
 Enddecay
 
 Decay Xi_cc+
-  0.08 e+  nu_e    Xi_c0    PHOTOS PHSP;
-  0.08 mu+ nu_mu   Xi_c0    PHOTOS PHSP;
+  0.08 e+  nu_e    Xi_c0    PHSP;
+  0.08 mu+ nu_mu   Xi_c0    PHSP;
   0.51 u anti-d  s   cd_0   PYTHIA 42 ;
   0.25 u anti-d  s   cd_1   PYTHIA 42 ;
   0.05 u anti-s  s   cd_0   PYTHIA 42 ;
@@ -13123,8 +13123,8 @@ Decay Xi_cc+
 Enddecay
 
 Decay anti-Xi_cc-
-  0.08 e-  anti-nu_e    anti-Xi_c0    PHOTOS PHSP;
-  0.08 mu- anti-nu_mu   anti-Xi_c0    PHOTOS PHSP;
+  0.08 e-  anti-nu_e    anti-Xi_c0    PHSP;
+  0.08 mu- anti-nu_mu   anti-Xi_c0    PHSP;
   0.51 anti-u d  anti-s  anti-cd_0   PYTHIA 42 ;
   0.25 anti-u d  anti-s  anti-cd_1   PYTHIA 42 ;
   0.05 anti-u s  anti-s  anti-cd_0   PYTHIA 42 ;
@@ -13132,8 +13132,8 @@ Decay anti-Xi_cc-
 Enddecay
 
 Decay Omega_cc+
-  0.08 e+  nu_e   Omega_c0   PHOTOS PHSP;
-  0.08 mu+ nu_mu  Omega_c0   PHOTOS PHSP;
+  0.08 e+  nu_e   Omega_c0   PHSP;
+  0.08 mu+ nu_mu  Omega_c0   PHSP;
   0.51 u   anti-d   s     cs_0    PYTHIA 42;
   0.25 u   anti-d   s     cs_1    PYTHIA 42;
   0.05 u   anti-s   s     cs_0    PYTHIA 42;
@@ -13141,8 +13141,8 @@ Decay Omega_cc+
 Enddecay
 
 Decay anti-Omega_cc-
-  0.08 e-  anti-nu_e   anti-Omega_c0   PHOTOS PHSP;
-  0.08 mu- anti-nu_mu  anti-Omega_c0   PHOTOS PHSP;
+  0.08 e-  anti-nu_e   anti-Omega_c0   PHSP;
+  0.08 mu- anti-nu_mu  anti-Omega_c0   PHSP;
   0.51 anti-u   d   anti-s     anti-cs_0    PYTHIA 42;
   0.25 anti-u   d   anti-s     anti-cs_1    PYTHIA 42;
   0.05 anti-u   s   anti-s     anti-cs_0    PYTHIA 42;
@@ -13150,8 +13150,8 @@ Decay anti-Omega_cc-
 Enddecay
 
 Decay Omega_cc*+
-  0.08 e+  nu_e   Omega_c0   PHOTOS PHSP;
-  0.08 mu+ nu_mu  Omega_c0   PHOTOS PHSP;
+  0.08 e+  nu_e   Omega_c0   PHSP;
+  0.08 mu+ nu_mu  Omega_c0   PHSP;
   0.51 u   anti-d   s     cs_0    PYTHIA 42;
   0.25 u   anti-d   s     cs_1    PYTHIA 42;
   0.05 u   anti-s   s     cs_0    PYTHIA 42;
@@ -13159,8 +13159,8 @@ Decay Omega_cc*+
 Enddecay
 
 Decay anti-Omega_cc*-
-  0.08 e-  anti-nu_e   anti-Omega_c0   PHOTOS PHSP;
-  0.08 mu- anti-nu_mu  anti-Omega_c0   PHOTOS PHSP;
+  0.08 e-  anti-nu_e   anti-Omega_c0   PHSP;
+  0.08 mu- anti-nu_mu  anti-Omega_c0   PHSP;
   0.51 anti-u   d   anti-s     anti-cs_0    PYTHIA 42;
   0.25 anti-u   d   anti-s     anti-cs_1    PYTHIA 42;
   0.05 anti-u   s   anti-s     anti-cs_0    PYTHIA 42;
@@ -13168,28 +13168,28 @@ Decay anti-Omega_cc*-
 Enddecay
 
 Decay K_L0
-0.202464226   pi+  e-  nu_e                                PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.202464226   pi-  e+  nu_e                                PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.135033299   pi+  mu-  nu_mu                              PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.135033299   pi-  mu+  nu_mu                              PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.000025738   pi0  pi+  e-  nu_e                           PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.000025738   pi0  pi-  e+  nu_e                           PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.000006205   pi+  e-  nu_e  e+  e-                        PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.000006205   pi-  e+  nu_e  e+  e-                        PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.202464226   pi+  e-  nu_e                                PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.202464226   pi-  e+  nu_e                                PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.135033299   pi+  mu-  nu_mu                              PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.135033299   pi-  mu+  nu_mu                              PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.000025738   pi0  pi+  e-  nu_e                           PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.000025738   pi0  pi-  e+  nu_e                           PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.000006205   pi+  e-  nu_e  e+  e-                        PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.000006205   pi-  e+  nu_e  e+  e-                        PHSP;  #[New mode added] #[Reconstructed PDG2011]
 0.194795855   pi0  pi0  pi0                                PHSP;  #[New mode added] #[Reconstructed PDG2011]
 0.125231606   pi+  pi-  pi0                                PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.001880711   pi+  e-  nu_e  gamma                         PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.001880711   pi-  e+  nu_e  gamma                         PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.000277023   pi+  mu-  nu_mu  gamma                       PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.000277023   pi-  mu+  nu_mu  gamma                       PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.001880711   pi+  e-  nu_e  gamma                         PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.001880711   pi-  e+  nu_e  gamma                         PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.000277023   pi+  mu-  nu_mu  gamma                       PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.000277023   pi-  mu+  nu_mu  gamma                       PHSP;  #[New mode added] #[Reconstructed PDG2011]
 0.000040995   pi+  pi-  gamma                              PHSP;  #[New mode added] #[Reconstructed PDG2011]
 0.000001262   pi0  gamma  gamma                            PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.000000016   pi0  gamma  e+  e-                           PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.000000016   pi0  gamma  e+  e-                           PHSP;  #[New mode added] #[Reconstructed PDG2011]
 0.000545653   gamma  gamma                                 PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.000009265   e+  e-  gamma                                PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.000000355   mu+  mu-  gamma                              PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.000000584   e+  e-  gamma  gamma                         PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
-0.000000007   mu+  mu-  gamma  gamma                       PHOTOS PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.000009265   e+  e-  gamma                                PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.000000355   mu+  mu-  gamma                              PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.000000584   e+  e-  gamma  gamma                         PHSP;  #[New mode added] #[Reconstructed PDG2011]
+0.000000007   mu+  mu-  gamma  gamma                       PHSP;  #[New mode added] #[Reconstructed PDG2011]
 Enddecay
 
 End
