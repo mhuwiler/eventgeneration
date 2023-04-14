@@ -372,7 +372,7 @@ End
 """
             )
         ),
-        parameterSets = cms.vstring('EvtGen130')
+        parameterSets = cms.vstring('EvtGen2') #EvtGen130
     ),
     PythiaParameters = cms.PSet(
         pythia8CommonSettingsBlock,
