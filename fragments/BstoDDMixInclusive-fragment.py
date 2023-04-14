@@ -79,52 +79,12 @@ CDecay MyAntiD0
 Decay MyB_s0
 #                                        b --> c  (l nu)
 #                                        Sum = 24.5%
-0.021000000   D_s-  e+  nu_e                               ISGW2;
-0.049000000   D_s*-  e+  nu_e                              ISGW2;
-0.004000000   D_s1-  e+  nu_e                              ISGW2;
-0.004000000   D_s0*-  e+  nu_e                             ISGW2;
-0.007000000   D'_s1-  e+  nu_e                             ISGW2;
-0.007000000   D_s2*-  e+  nu_e                             ISGW2;
-0.021000000   D_s-  mu+  nu_mu                             ISGW2;
-0.049000000   D_s*-  mu+  nu_mu                            ISGW2;
-0.004000000   D_s1-  mu+  nu_mu                            ISGW2;
-0.004000000   D_s0*-  mu+  nu_mu                           ISGW2;
-0.007000000   D'_s1-  mu+  nu_mu                           ISGW2;
-0.007000000   D_s2*-  mu+  nu_mu                           ISGW2;
 0.008000000   D_s-  tau+  nu_tau                           ISGW2;
 0.016000000   D_s*-  tau+  nu_tau                          ISGW2;
 0.001800000   D_s1-  tau+  nu_tau                          ISGW2;
 0.001800000   D_s0*-  tau+  nu_tau                         ISGW2;
 0.002800000   D'_s1-  tau+  nu_tau                         ISGW2;
 0.002800000   D_s2*-  tau+  nu_tau                         ISGW2;
-
-#fkw 5/04/01 changed these (above) to account for taking out non-res
-#0.0070   D_s-     tau+   nu_tau              ISGW2;
-#0.0150   D_s*-    tau+   nu_tau              ISGW2;
-#0.0013   D_s1-    tau+   nu_tau              ISGW2;
-#0.0013   D_s0*-   tau+   nu_tau              ISGW2;
-#0.0023   D'_s1-   tau+   nu_tau              ISGW2;
-#0.0023   D_s2*-   tau+   nu_tau              ISGW2;
-
-# fkw 4/28/00 the next few are decays where a u\bar u or d\bar d is popped
-#             between the charm quark and the spectator. I can thus not
-#             just replace a D by a Ds as above when going from Bd to Bs.
-#
-# fkw 5/04/01 Had to take non-res out because it crashed EvtGen.
-#0.0010      anti-D*0      K-         tau+    nu_tau           GOITY_ROBERTS;
-#0.0010      D*-           anti-K0    tau+    nu_tau           GOITY_ROBERTS;
-#0.0010      anti-D0       K-         tau+    nu_tau           GOITY_ROBERTS;
-#0.0010      D-            anti-K0    tau+    nu_tau           GOITY_ROBERTS;
-
-# fkw 4/28/00 B0 -> TAU D PI0 = 1/2 of TAU D PI- because of pi0 wave function
-#             However, the same factor of 1/2 doesn't apply to BS0 !!!
-
-# fkw 3/28/01 There seem to be no semi-leptonic B to baryon decays in nature.
-#             I don't pretend to understand why. PDG 2000 has a limit of
-#             < 3.2e-3 where one might naively expect
-#             10% * BR(B->/\c) = 0.1 * (6.4+-1.1)%
-#0.0050      nu_e        e+          B-Baryon
-#0.0050      nu_mu       mu+         B-Baryon
 
 # b --> c  (s c=)D
 #                Sum = 11.44%
