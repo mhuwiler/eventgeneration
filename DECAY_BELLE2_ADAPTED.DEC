@@ -9580,19 +9580,28 @@ Enddecay
 CDecay D_s0*-
 
 # D_s1(2536)
+# Updated from LHCb Bs_DstDsX,Ds2Xa1=TightCut.dec and from PDG in April 2023 # TODO: fix
 Decay D'_s1+
-0.500000000   D*+  K0                                      VVS_PWAVE  0.0 0.0 0.0 0.0 1.0 0.0;
-0.500000000   D*0  K+                                      VVS_PWAVE  0.0 0.0 0.0 0.0 1.0 0.0;
-0.000000000   gamma  D_s*+                                 PHSP;
-0.000000000   gamma  D_s+                                  PHSP;
+0.850000000   D*+  K0                                      VVS_PWAVE  0.0 0.0 0.0 0.0 1.0 0.0;
+0.028 		  D+ K- pi+ 			PHSP; 
+#0.500000000   D*0  K+                                      VVS_PWAVE  0.0 0.0 0.0 0.0 1.0 0.0;
+#0.000000000   gamma  D_s*+                                 PHSP;
+#0.000000000   gamma  D_s+                                  PHSP;
+0.25           D_s+          pi+     pi-     PHSP;
+0.125          D_s+          pi0     pi0     PHSP;
+0.1            D_s*+         gamma           PHSP;
 Enddecay
 
 CDecay D'_s1-
 
-# D_s1(2460)
+# D_s1(2460) (aka 2457)
+# Updated from LHCb Bs_DstDsX,Ds2Xa1=TightCut.dec
 Decay D_s1+
-0.800000000   D_s*+  pi0                                   PARTWAVE 1.0 0.0 0.0 0.0 0.0 0.0;
-0.200000000   D_s+  gamma                                  VSP_PWAVE;
+0.18           D_s+          gamma           VSP_PWAVE;
+0.48           D_s*+         pi0             PHSP;
+0.043          D_s+          pi+     pi-     PHSP;
+0.022          D_s+          pi0     pi0     PHSP;
+0.04           D_s*(2317)+   gamma           VSP_PWAVE;
 Enddecay
 
 CDecay D_s1-
