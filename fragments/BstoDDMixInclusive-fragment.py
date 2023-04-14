@@ -402,7 +402,7 @@ triggerfilter = cms.EDFilter("MCSingleParticleFilter",
 
 D0daughterfilter = cms.EDFilter("PythiaFilterMultiAncestor", 
     ParticleID      = cms.untracked.int32(421), #413 421 # The D0bar 
-    MotherIDs       = cms.untracked.vint32([531]), 
+    MotherIDs       = cms.untracked.vint32([531, -531]), 
     DaughterIDs     = cms.untracked.vint32([-321, 211]), # K+ pi-
     MinPt           = cms.untracked.double(0.5),
     MinEta          = cms.untracked.double(-3.),
@@ -415,7 +415,7 @@ D0daughterfilter = cms.EDFilter("PythiaFilterMultiAncestor",
 
 Dstardaughterfilter = cms.EDFilter("PythiaFilterMultiAncestor", 
     ParticleID      = cms.untracked.int32(413), # Dstar 
-    MotherIDs       = cms.untracked.vint32([531]), 
+    MotherIDs       = cms.untracked.vint32([531, -531]), 
     DaughterIDs     = cms.untracked.vint32([421, 211]), # D0bar pi+  
     MinPt           = cms.untracked.double(0.5),
     MinEta          = cms.untracked.double(-3.),
