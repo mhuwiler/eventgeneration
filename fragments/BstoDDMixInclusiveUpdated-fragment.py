@@ -52,10 +52,10 @@ CDecay MyAntiD0
 #
 # Updated from Belle II dec file (Mar. 2023)
 Decay MyB_s0
-0.015000000   D_s*-  MyDstar+  anti-K0                               PHSP; # LHCb uses K0bar 
-0.005000000   D_s-  MyDstar+  anti-K0                                PHSP;
-0.003000000   D_s*-  MyDstar+  anti-K*0                              PHSP;
-0.002500000   D_s-  MyDstar+  anti-K*0                               PHSP;
+0.015000000   D_s*-  MyDstar+  K0                               PHSP; # LHCb uses K0bar 
+0.005000000   D_s-  MyDstar+  K0                                PHSP;
+0.003000000   D_s*-  MyDstar+  K*0                              PHSP;
+0.002500000   D_s-  MyDstar+  K*0                               PHSP;
 
 # b --> c  (d c=)
 #                Sum = 1.36%
@@ -70,7 +70,7 @@ Decay MyB_s0
 0.000700000   MyDstar+  anti-D0  pi-  anti-K0                   PHSP;
 0.000300000   MyDstar+  D-  pi+  K-                             PHSP;
 0.000700000   MyDstar+  anti-D0  pi0  K-                        PHSP;
-#Added from LHCb fragment Bs_DstDsX,Ds2Xa1=TightCut.dec
+# Added from LHCb fragment Bs_DstDsX,Ds2Xa1=TightCut.dec
 0.005           D_s0*+   MyDstar-       anti-K0         PHSP;
 0.005           D_s1+    MyDstar-       anti-K0         PHSP;
 0.001           D'_s+    MyDstar-       anti-K0         PHSP;
