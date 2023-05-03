@@ -9146,14 +9146,14 @@ Decay D_s+
 ###############################################################
 # Hadronic modes with a KKbar pair
 ###############################################################
-0.015000000   K_S0  K+                                     PHSP; # [PDG2019]
-0.015000000   K_L0  K+                                     PHSP; # [PDG2019]
+0.014300000   K_S0  K+                                     PHSP; # [PDG2023]
+0.014900000   K_L0  K+                                     PHSP; # [PDG2023]
 #$ forbid_pythia()
 0.000000000   anti-K0  K+                                  PHSP;
 
 # the Dalitz model below includes anti-K*0 K+, anti-K_0*(1430)0 K+,
 #  f_0 pi+, phi pi+, f_0(1370) pi+, and f_0(1780) pi+ (BaBar PRD 83, 052001 (2011))
-0.053900000   K+  K-  pi+                                  D_DALITZ; # [PDG2021]
+0.053800000   K+  K-  pi+                                  D_DALITZ; # [PDG2021]
 
 0.000000000   K+  K-  pi+  pi0                             PHSP;
 0.002287000   anti-K0  K+  pi0                             PHSP;
@@ -9167,7 +9167,7 @@ Decay D_s+
 0.000915000   K*+  anti-K0  pi0                            PHSP;
 0.003049000   anti-K*0  K*+  pi0                           PHSP;
 
-0.009600000   K_S0  K+  pi+  pi-                           PHSP;
+0.009500000   K_S0  K+  pi+  pi-                           PHSP; # Updated 2023
 0.009600000   K_L0  K+  pi+  pi-                           PHSP;
 #$ forbid_pythia()
 0.000000000   anti-K0  K+  pi+  pi-                        PHSP;
@@ -9210,6 +9210,7 @@ Decay D_s+
 
 0.039400000   eta'  pi+                                    PHSP; # [PDG2019]
 0.058000000   rho+  eta'                                   SVS; # [PDG2019]
+0.056000000   eta' pi+ pi0 								   PHSP; # Added 2023
 
 0.002400000   omega  pi+                                   SVS; # [PDG2019]
 0.028000000   omega  pi+  pi0                              PHSP; # [PDG2019]
@@ -9224,8 +9225,8 @@ Decay D_s+
 ###############################################################
 0.000740000   K+  pi0                                      PHSP; # [PDG2021]
 
-0.001220000   K_S0  pi+                                    PHSP; # [PDG2019]
-0.001220000   K_L0  pi+                                    PHSP; # copied K_S0 pi+, best estimate
+0.001100000   K_S0  pi+                                    PHSP; # [PDG2023]
+0.001100000   K_L0  pi+                                    PHSP; # copied K_S0 pi+, best estimate
 #$ forbid_pythia()
 0.000000000   K0  pi+                                      PHSP;
 
@@ -9236,7 +9237,7 @@ Decay D_s+
 0.000000000   K0  pi+  pi0                                 PHSP;
 
 0.000182000   phi  K+                                      SVS; # [PDG2019] - calculated to give correct K+ K+ K- contribution
-0.001600000   eta  K+                                      PHSP; # [PDG2021]
+0.001730000   eta  K+                                      PHSP; # [PDG2021]
 0.000152000   eta  K+  pi0                                 PHSP;
 0.000152000   eta  K+  pi+  pi-                            PHSP;
 
@@ -9306,20 +9307,20 @@ Decay D_s-
 ###############################################################
 # Leptonic modes
 ###############################################################
-0.005500000   mu-  anti-nu_mu                              PHOTOS SLN; # [PDG2019]
-0.054800000   tau-  anti-nu_tau                            PHOTOS SLN; # [PDG2019]
+0.005500000   mu-  anti-nu_mu                              PHOTOS SLN; # [PDG2023]
+0.054800000   tau-  anti-nu_tau                            PHOTOS SLN; # [PDG2023]
 
 ###############################################################
 # Hadronic modes with a KKbar pair
 ###############################################################
-0.015000000   K_S0  K-                                     PHSP; # [PDG2019]
-0.015000000   K_L0  K-                                     PHSP;
+0.014300000   K_S0  K-                                     PHSP; # [PDG2019]
+0.014900000   K_L0  K-                                     PHSP;
 #$ forbid_pythia()
 0.000000000   K0  K-                                       PHSP;
 
 # the Dalitz model below includes K*0 K-, K_0*(1430)0 K-,
 #  f_0 pi-, phi pi-, f_0(1370) pi-, and f_0(1780) pi- (BaBar PRD 83, 052001 (2011))
-0.053900000   K+  K-  pi-                                  D_DALITZ; # [PDG2021]
+0.053800000   K+  K-  pi-                                  D_DALITZ; # [PDG2023]
 
 0.000000000   K+  K-  pi-  pi0                             PHSP;
 0.002287000   K0  K-  pi0                                  PHSP;
@@ -9333,7 +9334,7 @@ Decay D_s-
 0.000915000   K*-  K0  pi0                                 PHSP;
 0.003049000   K*0  K*-  pi0                                PHSP;
 
-0.009600000   K_S0  K-  pi+  pi-                           PHSP;
+0.009500000   K_S0  K-  pi+  pi-                           PHSP; #Updated 2023
 0.009600000   K_L0  K-  pi+  pi-                           PHSP;
 #$ forbid_pythia()
 0.000000000   K0  K-  pi+  pi-                             PHSP;
@@ -9376,6 +9377,7 @@ Decay D_s-
 
 0.039400000   eta'  pi-                                    PHSP; # [PDG2019]
 0.058000000   rho-  eta'                                   SVS; # [PDG2019]
+0.056000000   eta' pi+ pi0                                 PHSP; # Added 2023
 
 0.002400000   omega  pi-                                   SVS; # [PDG2019]
 0.028000000   omega  pi-  pi0                              PHSP; # [PDG2019]
@@ -9390,8 +9392,8 @@ Decay D_s-
 ###############################################################
 0.000740000   K-  pi0                                      PHSP; # [PDG2021]
 
-0.001220000   K_S0  pi-                                    PHSP; # [PDG2019]
-0.001220000   K_L0  pi-                                    PHSP; # copied K_S0 pi-, best estimate
+0.001100000   K_S0  pi-                                    PHSP; # [PDG2023]
+0.0011 0000   K_L0  pi-                                    PHSP; # copied K_S0 pi-, best estimate
 #$ forbid_pythia()
 0.000000000   anti-K0  pi-                                 PHSP;
 
