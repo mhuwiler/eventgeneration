@@ -432,8 +432,8 @@ add  p Particle  D_s*-                           -433      2112.2e-3  6.5821023e
 add  p Particle  D_s0*+                         10431      2317.8e-3  1.0000033e-03           6e-3     3     0              0      10431
 add  p Particle  D_s0*-                        -10431      2317.8e-3  1.0000033e-03           6e-3    -3     0              0     -10431
 * D_s1(2460). The D_s1(2460) width upper limit is Gamma < 3.5 MeV (95% C. L.).
-add  p Particle  D_s1+                          20433      2459.5e-3  1.0000033e-03           6e-3     3     2              0      20433
-add  p Particle  D_s1-                         -20433      2459.5e-3  1.0000033e-03           6e-3    -3     2              0     -20433
+add  p Particle  D_s1+                          20433      2457e-3    1.0000033e-03           6e-3     3     2              0      20433
+add  p Particle  D_s1-                         -20433      2457e-3    1.0000033e-03           6e-3    -3     2              0     -20433
 * D_s1(2536)
 add  p Particle  D'_s1+                         10433     2535.11e-3        0.92e-3           6e-3     3     2              0      10433
 add  p Particle  D'_s1-                        -10433     2535.11e-3        0.92e-3           6e-3    -3     2              0     -10433
