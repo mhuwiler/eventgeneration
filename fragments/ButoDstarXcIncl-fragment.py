@@ -29,10 +29,6 @@ Alias             MyD0        D0
 ChargeConj        MyD0        Myanti-D0
 
 
-Alias             MyD_s+      D_s+
-Alias             MyD_s-      D_s-
-ChargeConj        MyD_s+      MyD_s-
-
 Alias             MyD_s*+      D_s*+
 Alias             MyD_s*-      D_s*-
 ChargeConj        MyD_s*+      MyD_s*-
@@ -61,19 +57,15 @@ Alias      MyAntiD_2*0     anti-D_2*0
 ChargeConj MyD_2*0         MyAntiD_2*0
 
 
-Alias      Mytau+         tau+
-Alias      Mytau-         tau-
-ChargeConj Mytau+         Mytau-
-
 # ---------------
 # DECAY OF THE B+
 # ---------------
 Decay B+sig
-0.0006   MyAntiD'_10  MyD_s+                     SVS;
+0.0006   MyAntiD'_10  D_s+                     SVS;
 0.0012   MyAntiD'_10  MyD_s*+                    SVV_HELAMP 0.48 0.0 0.734 0.0 0.48 0.0;
-0.0012   MyAntiD_10   MyD_s+                     SVS;
+0.0012   MyAntiD_10   D_s+                     SVS;
 0.0024   MyAntiD_10   MyD_s*+                    SVV_HELAMP 0.48 0.0 0.734 0.0 0.48 0.0;
-0.0042   MyAntiD_2*0  MyD_s+                     STS;
+0.0042   MyAntiD_2*0  D_s+                     STS;
 0.0040   MyAntiD_2*0  MyD_s*+                    PHSP;
 Enddecay
 CDecay B-sig
@@ -96,15 +88,9 @@ CDecay MyD0
 # DECAY OF THE DS+-
 # -----------------
 
-Decay MyD_s+
- 1 Mytau+      nu_tau                              PHOTOS   SLN; 
-Enddecay
-CDecay MyD_s-
-
-
 Decay MyD_s*+
-0.942000000 MyD_s+    gamma                                   VSP_PWAVE; #[Reconstructed PDG2011]
-0.058000000 MyD_s+    pi0                                     VSS; #[Reconstructed PDG2011]
+0.942000000 D_s+    gamma                                   VSP_PWAVE; #[Reconstructed PDG2011]
+0.058000000 D_s+    pi0                                     VSS; #[Reconstructed PDG2011]
 Enddecay
 CDecay MyD_s*-
 
@@ -138,12 +124,6 @@ Decay MyD_2*0
 0.008     MyD*+ pi- pi0                    PHOTOS PHSP;
 Enddecay
 CDecay MyAntiD_2*0
-
-
-Decay Mytau-
-  1.00      mu-    anti-nu_mu nu_tau        PHOTOS TAULNUNU;
-Enddecay
-CDecay Mytau+
 
 #
 End
