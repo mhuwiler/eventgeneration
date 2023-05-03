@@ -9454,6 +9454,8 @@ Enddecay
 Decay D_0*+
 0.333300000   D+  pi0                                      PHSP;
 0.666700000   D0  pi+                                      PHSP;
+0.04     	  D*+ pi0 pi0                     			   PHOTOS PHSP;
+0.08     	  D*+ pi+ pi-                     			   PHOTOS PHSP;
 Enddecay
 
 CDecay D_0*-
@@ -9462,6 +9464,7 @@ CDecay D_0*-
 Decay D_0*0
 0.333300000   D0  pi0                                      PHSP;
 0.666700000   D+  pi-                                      PHSP;
+0.08    	  D*+ pi- pi0                      			   PHOTOS PHSP;
 Enddecay
 
 CDecay anti-D_0*0
@@ -9488,11 +9491,13 @@ SetLineshapePW anti-D_10 D*- pi+ 2
 # The modes with neutral pions are inferred from assuming isospin invariance. The latter may strongly
 # vary if intermediate resonances are present, which is unknown up to now.
 Decay D_1+
-0.199700000   D*+  pi0                                     VVS_PWAVE  0.0 0.0 0.0 0.0 1.0 0.0;
-0.399400000   D*0  pi+                                     VVS_PWAVE  0.0 0.0 0.0 0.0 1.0 0.0;
+0.199700000   D*+  pi0                                     PHOTOS VVS_PWAVE  0.0 0.0 0.0 0.0 1.0 0.0;
+0.399400000   D*0  pi+                                     PHOTOS VVS_PWAVE  0.0 0.0 0.0 0.0 1.0 0.0;
 0.171900000   D+  pi+  pi-                                 PHSP;
 0.114500000   D+  pi0  pi0                                 PHSP;
 0.114500000   D0  pi+  pi0                                 PHSP;
+0.0208    	  D_0*0 pi+                      			   PHOTOS PHSP;
+0.0156    	  D_0*+ pi0                      			   PHOTOS PHSP;
 Enddecay
 
 CDecay D_1-
@@ -9544,20 +9549,25 @@ SetLineshapePW anti-D_2*0 D*- pi+ 2
 # D_2*(2460)+
 # March 2018: Updated the ratio of DPi/D*Pi decays to PDG 2017, it is now 1.498
 Decay D_2*+
-0.133400000   D*+  pi0                                     TVS_PWAVE  0.0 0.0 1.0 0.0 0.0 0.0;
-0.266900000   D*0  pi+                                     TVS_PWAVE  0.0 0.0 1.0 0.0 0.0 0.0;
+0.133400000   D*+  pi0                                     PHOTOS TVS_PWAVE  0.0 0.0 1.0 0.0 0.0 0.0;
+0.266900000   D*0  pi+                                     PHOTOS TVS_PWAVE  0.0 0.0 1.0 0.0 0.0 0.0;
 0.199900000   D+  pi0                                      TSS;
 0.399800000   D0  pi+                                      TSS;
+0.0117    	  D_0*0 pi+                      			   PHOTOS PHSP;
+0.0088     	  D_0*+ pi0                      			   PHOTOS PHSP;
+0.004     	  D*+ pi0 pi0                    			   PHOTOS PHSP;
+0.008     	  D*+ pi+ pi-                    			   PHOTOS PHSP;
 Enddecay
 
 CDecay D_2*-
 
 # D_2*(2460)0
 Decay D_2*0
-0.133400000   D*0  pi0                                     TVS_PWAVE  0.0 0.0 1.0 0.0 0.0 0.0;
-0.266900000   D*+  pi-                                     TVS_PWAVE  0.0 0.0 1.0 0.0 0.0 0.0;
+0.133400000   D*0  pi0                                     PHOTOS TVS_PWAVE  0.0 0.0 1.0 0.0 0.0 0.0;
+0.266900000   D*+  pi-                                     PHOTOS TVS_PWAVE  0.0 0.0 1.0 0.0 0.0 0.0;
 0.199900000   D0  pi0                                      TSS;
 0.399800000   D+  pi-                                      TSS;
+0.008     	  D*+ pi- pi0                    			   PHOTOS PHSP;
 Enddecay
 
 CDecay anti-D_2*0
