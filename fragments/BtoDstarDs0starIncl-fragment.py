@@ -11,34 +11,14 @@ generator = cms.EDFilter("Pythia8GeneratorFilter",
     maxEventsToPrint = cms.untracked.int32(0),
     comEnergy = cms.double(13000.0),
     ExternalDecays = cms.PSet(
-        EvtGen130 = cms.untracked.PSet(
-            decay_table = cms.string('GeneratorInterface/EvtGenInterface/data/DECAY_2014_NOLONGLIFE.DEC'),
-            particle_property_file = cms.FileInPath('GeneratorInterface/EvtGenInterface/data/evt_2014.pdl'),
+        EvtGen2 = cms.untracked.PSet(
+            decay_table = cms.string('DECAY_BELLE2_ADAPTED.DEC'),
+            particle_property_file = cms.FileInPath('evt.pdl'),
             list_forced_decays = cms.vstring('MyB0','MyAnti-B0'),        
             operates_on_particles = cms.vint32(),    
             convertPythiaCodes = cms.untracked.bool(False),
             user_decay_embedded= cms.vstring(
 """
-#
-# Particles updated from PDG2018 https://journals.aps.org/prd/abstract/10.1103/PhysRevD.98.030001
-Particle   pi+         1.3957061e-01   0.0000000e+00
-Particle   pi-         1.3957061e-01   0.0000000e+00
-Particle   K_S0        4.9761100e-01   0.0000000e+00
-Particle   B-          5.2793200e+00   0.0000000e+00
-Particle   B+          5.2793200e+00   0.0000000e+00
-Particle   B0          5.2796300e+00   0.0000000e+00
-Particle   anti-B0     5.2796300e+00   0.0000000e+00
-Particle   B_s0        5.3668900e+00   0.0000000e+00
-Particle   anti-B_s0   5.3668900e+00   0.0000000e+00
-Particle   phi         1.0194610e+00   4.2490000e-03
-Particle   D+          1.8696500e+00   0.0000000e+00
-Particle   D-          1.8696500e+00   0.0000000e+00
-Particle   D0          1.8648300e+00   0.0000000e+00
-Particle   D*+         2.0102600e+00   0.0000834e-05
-Particle   D*-         2.0102600e+00   0.0000834e-05
-Particle   K+          4.9367700e-01   0.0000000e+00
-Particle   K-          4.9367700e-01   0.0000000e+00
-# D_s*+ no need to update
 #
 Alias      MyB0        B0
 Alias      MyAnti-B0   anti-B0
@@ -71,7 +51,7 @@ End
 """
             )
         ),
-        parameterSets = cms.vstring('EvtGen130')
+        parameterSets = cms.vstring('EvtGen2') #EvtGen2 #EvtGen130
     ),
     PythiaParameters = cms.PSet(
         pythia8CommonSettingsBlock,
@@ -91,18 +71,6 @@ End
 # gen, sim, digi-reco 
 
 ###### Filters ##########
-decayfilter = cms.EDFilter(
-    "PythiaDauVFilter",
-    verbose         = cms.untracked.int32(1),
-    NumberDaughters = cms.untracked.int32(2),
-    ParticleID      = cms.untracked.int32(511),  
-    ChargeConjugation  = cms.untracked.bool(True),
-    DaughterIDs     = cms.untracked.vint32(-413, 10431), ## D0 and pi+
-    MinPt           = cms.untracked.vdouble(0.5, 0.5), ## cuts based on data
-    MinEta          = cms.untracked.vdouble(-2.8, -2.8), ## cuts based on data
-    MaxEta          = cms.untracked.vdouble(2.8, 2.8) ## cuts based on data
-)
-
 triggerfilter = cms.EDFilter("MCSingleParticleFilter",
     ParticleID = cms.untracked.vint32(13, -13),
     MinPt = cms.untracked.vdouble(6.5, 6.5),
@@ -138,4 +106,4 @@ Dstardaughterfilter = cms.EDFilter("PythiaFilterMultiAncestor",
 )
     
 
-ProductionFilterSequence = cms.Sequence(generator*decayfilter*triggerfilter*D0daughterfilter*Dstardaughterfilter)
+ProductionFilterSequence = cms.Sequence(generator*triggerfilter*D0daughterfilter*Dstardaughterfilter)
