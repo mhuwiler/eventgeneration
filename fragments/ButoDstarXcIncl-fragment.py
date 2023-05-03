@@ -61,12 +61,12 @@ ChargeConj MyD_2*0         MyAntiD_2*0
 # DECAY OF THE B+
 # ---------------
 Decay B+sig
-0.0006   MyAntiD'_10  D_s+                     SVS;
-0.0012   MyAntiD'_10  MyD_s*+                    SVV_HELAMP 0.48 0.0 0.734 0.0 0.48 0.0;
-0.0012   MyAntiD_10   D_s+                     SVS;
-0.0024   MyAntiD_10   MyD_s*+                    SVV_HELAMP 0.48 0.0 0.734 0.0 0.48 0.0;
-0.0042   MyAntiD_2*0  D_s+                     STS;
-0.0040   MyAntiD_2*0  MyD_s*+                    PHSP;
+0.0006   anti-D'_10  D_s+                     SVS;
+0.0012   anti-D'_10  MyD_s*+                    SVV_HELAMP 0.48 0.0 0.734 0.0 0.48 0.0;
+0.0012   anti-D_10   D_s+                     SVS;
+0.0024   anti-D_10   MyD_s*+                    SVV_HELAMP 0.48 0.0 0.734 0.0 0.48 0.0;
+0.0042   anti-D_2*0  D_s+                     STS;
+0.0040   anti-D_2*0  MyD_s*+                    PHSP;
 Enddecay
 CDecay B-sig
 
@@ -94,6 +94,7 @@ Decay MyD_s*+
 Enddecay
 CDecay MyD_s*-
 
+# Delete from here (ported to DECAY_BELLE2_ADAPTED.DEC)
 Decay MyD_0*+ 
 0.04     MyD*+ pi0 pi0                     PHOTOS PHSP;
 0.08     MyD*+ pi+ pi-                     PHOTOS PHSP;
@@ -135,7 +136,7 @@ End
     PythiaParameters = cms.PSet(
         pythia8CommonSettingsBlock,
         pythia8CP5SettingsBlock,
-        processParameters = cms.vstring(#'HardQCD:hardbbbar = on',
+        processParameters = cms.vstring(#'HardQCD:hardbbbar = on',22
                                         'SoftQCD:nonDiffractive = on',
                                         'PTFilter:filter = on', # this turn on the filter
                                         'PTFilter:quarkToFilter = 5', # PDG id of q quark
