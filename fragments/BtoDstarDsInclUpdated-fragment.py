@@ -75,7 +75,7 @@ End
 ###### Filters ##########
 triggerfilter = cms.EDFilter("MCSingleParticleFilter",
     ParticleID = cms.untracked.vint32(13, -13),
-    MinPt = cms.untracked.vdouble(6.5, 6.5),
+    MinPt = cms.untracked.vdouble(8., 8.),
     MinEta = cms.untracked.vdouble(-1.6, -1.6), # put 1.5
     MaxEta = cms.untracked.vdouble(1.6, 1.6),  
     Status = cms.untracked.vint32(1, 1)
