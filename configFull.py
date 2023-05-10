@@ -3,7 +3,7 @@ from CRABClient.UserUtilities import config
 #config = Configuration()
 config = config()
 
-import datetime, time
+import datetime, time, os
 ts = time.time()
 st = datetime.datetime.fromtimestamp(ts).strftime('%Y%m%d_%H%M%S')
 
@@ -43,7 +43,7 @@ config.JobType.allowUndistributedCMSSW = True
 #config.section_('Data')
 config.Data.outputPrimaryDataset = SAMPLE
 config.Data.outputDatasetTag = PRODNAME #'ThirdTestGENSIM' #'FirstProduction'
-config.Data.outLFNDirBase = '/store/user/mhuwiler/production/Analysis/' #'/store/user/mhuwiler/production/Analysis/Signal/FirstProd'
+config.Data.outLFNDirBase = os.path.expandvars('/store/user/${USER}/production/Analysis/') #'/store/user/mhuwiler/production/Analysis/Signal/FirstProd'
 #config.Data.inputDataset = '/ggTauTau_TuneCUEP_5p02TeV_MG5_aMCatNLO_pythia8-pLHE/gkrintir-ggTauTau_TuneCUEP_5p02TeV_MG5_aMCatNLO_pythia8-DR-09004f09e31b60d3ff47e1198da54a30/USER'
 #config.Data.inputDataset = '/ggTauTau_TuneCUEP_5p02TeV_MG5_aMCatNLO_pythia8-pLHE/ajofrehe-ggTauTau_TuneCUEP_5p02TeV_MG5_aMCatNLO_pythia8-DR-09004f09e31b60d3ff47e1198da54a30/USER'
 config.Data.totalUnits = NUMEVENTS*NUMJOBS
