@@ -7,7 +7,7 @@ import datetime, time
 ts = time.time()
 st = datetime.datetime.fromtimestamp(ts).strftime('%Y%m%d_%H%M%S')
 
-SAMPLE='BtoDstarDs1Incl'
+SAMPLE='ButoDstarXcIncl'
 PRODNAME = SAMPLE+'_firstprod'+'_'+st
 NUMEVENTS=100000
 NUMJOBS=10000
