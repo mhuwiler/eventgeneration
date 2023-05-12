@@ -88,7 +88,7 @@ decayfilter = cms.EDFilter(
     ParticleID      = cms.untracked.int32(511),  
     ChargeConjugation  = cms.untracked.bool(True),
     DaughterIDs     = cms.untracked.vint32(-413, 431), ## D0 and pi+
-    MinPt           = cms.untracked.vdouble(0.5, 0.5), ## cuts based on data
+    MinPt           = cms.untracked.vdouble(4.5, 1.), ## cuts based on data
     MinEta          = cms.untracked.vdouble(-2.8, -2.8), ## cuts based on data
     MaxEta          = cms.untracked.vdouble(2.8, 2.8) ## cuts based on data
 )
@@ -120,4 +120,4 @@ Dstardaughterfilter = cms.EDFilter("PythiaFilterMultiAncestor",
 )
     
 
-ProductionFilterSequence = cms.Sequence(generator*decayfilter*triggerfilter*D0daughterfilter*Dstardaughterfilter)
+ProductionFilterSequence = cms.Sequence(generator*triggerfilter*decayfilter*D0daughterfilter*Dstardaughterfilter)
