@@ -9,7 +9,7 @@ st = datetime.datetime.fromtimestamp(ts).strftime('%Y%m%d_%H%M%S')
 
 SAMPLE='BtoDstarDsIncl'
 PRODNAME = SAMPLE+'_firstprod'+'_'+st
-NUMEVENTS=100000
+NUMEVENTS=2500000
 NUMJOBS=10000
 STAGEGEN=True
 FRAGMENT = 'Generation-'+SAMPLE+'_cfg.py' #'BPH-RunIIFall18GS-BtoDstarTauNuSigB0bar_cfg.py'
