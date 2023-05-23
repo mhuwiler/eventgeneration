@@ -9,9 +9,10 @@ st = datetime.datetime.fromtimestamp(ts).strftime('%Y%m%d_%H%M%S')
 
 SAMPLE='BtoDstarDsIncl'
 PRODNAME = SAMPLE+'_firstprod'+'_'+st
-NUMEVENTS=2500000
+NUMEVENTS=1000000
 NUMJOBS=10000
 STAGEGEN=True
+GENONLY=False
 FRAGMENT = 'Generation-'+SAMPLE+'_cfg.py' #'BPH-RunIIFall18GS-BtoDstarTauNuSigB0bar_cfg.py'
 #config.section_('General')
 config.General.requestName = PRODNAME
@@ -24,14 +25,21 @@ mempecore = 2500 #3000 #2200
 #config.section_('JobType')
 config.JobType.pluginName = 'PrivateMC'
 config.JobType.psetName = FRAGMENT
-config.JobType.inputFiles = [FRAGMENT, 'processhltstep.sh', 'simstep.py', 'hltstep.py', 'step2.py', 'step3.py', 'step4.py']
+if GENONLY: 
+	config.JobType.inputFiles = [FRAGMENT, "convertGENSIM.py", "stepdummy.py", "stepverydummy.py"]
+else:
+	config.JobType.inputFiles = [FRAGMENT, 'processhltstep.sh', 'simstep.py', 'hltstep.py', 'step2.py', 'step3.py', 'step4.py']
 config.JobType.inputFiles += ['DECAY_BELLE2_ADAPTED.DEC', 'evt.pdl']
 config.JobType.outputFiles = ['gensim.log', 'MINIAOD.root']
-if STAGEGEN: 
+if GENONLY: 
+	config.JobType.outputFiles += ["CONVERTEDGEN.root", "conversion.log"]
+elif STAGEGEN: 
 	config.JobType.outputFiles.append('GEN.root')
 #print config.JobType.outputFiles
 config.JobType.scriptExe = 'production.sh'
 config.JobType.scriptArgs = ["config="+FRAGMENT, "nevents={}".format(NUMEVENTS)]
+if GENONLY: 
+	config.JobType.scriptArgs += ["genonly=1"]
 config.JobType.disableAutomaticOutputCollection = True
 config.JobType.maxJobRuntimeMin = 2700 # 45h 7200 5 days 
 config.JobType.eventsPerLumi = NUMEVENTS # This is the number that determines the num of events per job
