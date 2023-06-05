@@ -11,7 +11,7 @@ generator = cms.EDFilter("Pythia8GeneratorFilter",
     maxEventsToPrint = cms.untracked.int32(0),
     comEnergy = cms.double(13000.0),
     ExternalDecays = cms.PSet(
-        EvtGen130 = cms.untracked.PSet(
+        EvtGen2 = cms.untracked.PSet(
             decay_table = cms.string('DECAY_BELLE2_ADAPTED.DEC'),
             particle_property_file = cms.FileInPath('evt.pdl'),
             list_forced_decays = cms.vstring('MyB0','MyAnti-B0'),        
@@ -296,7 +296,7 @@ End
 """
             )
         ),
-        parameterSets = cms.vstring('EvtGen130')
+        parameterSets = cms.vstring('EvtGen2')
     ),
     PythiaParameters = cms.PSet(
         pythia8CommonSettingsBlock,
