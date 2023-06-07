@@ -11,90 +11,148 @@ generator = cms.EDFilter("Pythia8GeneratorFilter",
     maxEventsToPrint = cms.untracked.int32(0),
     comEnergy = cms.double(13000.0),
     ExternalDecays = cms.PSet(
-        EvtGen2 = cms.untracked.PSet(
-            decay_table = cms.string('DECAY_BELLE2_ADAPTED.DEC'),
-            particle_property_file = cms.FileInPath('evt.pdl'),
+        EvtGen130 = cms.untracked.PSet(
+            decay_table = cms.string('GeneratorInterface/EvtGenInterface/data/DECAY_2014_NOLONGLIFE.DEC'),
+            particle_property_file = cms.FileInPath('GeneratorInterface/EvtGenInterface/data/evt_2014.pdl'),
             list_forced_decays = cms.vstring('MyB_s0','MyAnti-B_s0'),        
             operates_on_particles = cms.vint32(),    
             convertPythiaCodes = cms.untracked.bool(False),
             user_decay_embedded= cms.vstring(
 """
 #
-Alias      MyB_s0        B_s0
-Alias      MyAnti-B_s0   anti-B_s0
-ChargeConj MyB_s0        MyAnti-B_s0 
 #
-Alias      MyDStar+    D*+
-Alias      MyDStar-    D*-
-ChargeConj MyDStar-    MyDStar+
+Alias           Myf0            f_0
+ChargeConj      Myf0            Myf0
 #
-Alias      MyD0        D0
-Alias      MyAntiD0    anti-D0
-ChargeConj MyAntiD0    MyD0
+Alias           Mya1+           a_1+
+Alias           Mya1-           a_1-
+ChargeConj      Mya1+           Mya1-
 #
-Alias      MyD_s+      D_s+
-Alias      MyD_s-      D_s- 
-ChargeConj MyD_s-      MyD_s+
+Alias           MyD_s+          D_s+
+Alias           MyD_s-          D_s-
+ChargeConj      MyD_s+          MyD_s-
+#
+Alias           MyD_s*(2317)+   D_s0*+
+Alias           MyD_s*(2317)-   D_s0*-
+ChargeConj      MyD_s*(2317)+   MyD_s*(2317)-
+#
+Alias           MyD_s*+         D_s*+
+Alias           MyD_s*-         D_s*-
+ChargeConj      MyD_s*+         MyD_s*-
+#
+#
+Alias           MyD_s*(2457)+   D_s1+
+Alias           MyD_s*(2457)-   D_s1-
+ChargeConj      MyD_s*(2457)+   MyD_s*(2457)-
+#
+Alias           MyD_s*(2536)+   D'_s1+
+Alias           MyD_s*(2536)-   D'_s1-
+ChargeConj      MyD_s*(2536)+   MyD_s*(2536)-
+#
+Alias           MyMainD*+       D*+
+Alias           MyMainD*-       D*-
+ChargeConj      MyMainD*+       MyMainD*-
+#
+Alias           MyD0            D0
+Alias           anti-MyD0       anti-D0
+ChargeConj      MyD0            anti-MyD0
+#
+Alias           MyK*0           K*0
+Alias           Myanti-K*0      anti-K*0
+ChargeConj      MyK*0           Myanti-K*0
 #
 Alias           MyD_1-          D_1-
 Alias           MyD_1+          D_1+
 ChargeConj      MyD_1-          MyD_1+
 #
-Decay MyDStar+
-1.000  MyD0  pi+    VSS;
-Enddecay
-CDecay MyDStar-
+Alias      MyB_s0        B_s0
+Alias      MyAnti-B_s0   anti-B_s0
+ChargeConj MyB_s0        MyAnti-B_s0 
 #
-Decay MyD0
-1.000      K-  pi+                PHSP; #D_DALITZ
-Enddecay
-CDecay MyAntiD0
 #
-# Updated from Belle II dec file (Mar. 2023)
 Decay MyB_s0
-0.015000000   D_s*-  MyDstar+  K0                               PHSP; # LHCb uses K0bar 
-0.005000000   D_s-  MyDstar+  K0                                PHSP;
-0.003000000   D_s*-  MyDstar+  K*0                              PHSP;
-0.002500000   D_s-  MyDstar+  K*0                               PHSP;
-
-# b --> c  (d c=)
-#                Sum = 1.36%
-0.001700000   MyDstar-  D_s+                                    SVS; # check from where it comes
-0.001700000   D_s*+  MyDstar-                                   SVV_HELAMP  1.0 0.0 1.0 0.0 1.0 0.0;
-
-# fkw 4/38/00 more popping at the lower vertex
-#             but with upper vertex cabbibo suppressed.
-0.000700000   MyDstar+  D-  anti-K0                             PHSP;
-0.000700000   MyDstar+  anti-D0  K-                             PHSP;
-0.000300000   MyDstar+  D-  pi0  anti-K0                        PHSP;
-0.000700000   MyDstar+  anti-D0  pi-  anti-K0                   PHSP;
-0.000300000   MyDstar+  D-  pi+  K-                             PHSP;
-0.000700000   MyDstar+  anti-D0  pi0  K-                        PHSP;
-# Added from LHCb fragment Bs_DstDsX,Ds2Xa1=TightCut.dec
-0.005           D_s0*+   MyDstar-       anti-K0         PHSP;
-0.005           D_s1+    MyDstar-       anti-K0         PHSP;
-0.001           D'_s+    MyDstar-       anti-K0         PHSP;
-0.002           D_s0*+   MyDstar-       Myanti-K*0      PHSP;
-0.002           D_s1+    MyDstar-       Myanti-K*0      PHSP;
-0.0005          D'_s+    MyDstar-       Myanti-K*0      PHSP;
-0.006           D_s+          MyD_1-          anti-K0         PHSP;
-0.003           D_s+          MyD_1-          Myanti-K*0      PHSP;
-0.015           D_s*+         MyD_1-          anti-K0         PHSP;
-0.004           D_s*+         MyD_1-          Myanti-K*0      PHSP;
+0.0150          MyD_s*+         MyMainD*-       anti-K0         PHSP;
+0.0050          MyD_s+          MyMainD*-       anti-K0         PHSP;
+0.0030          MyD_s*+         MyMainD*-       Myanti-K*0      PHSP;
+0.0025          MyD_s+          MyMainD*-       Myanti-K*0      PHSP;
+0.0017          MyD_s*+         MyMainD*-                       SVV_HELAMP  1.0 0.0 1.0 0.0 1.0 0.0;
+0.005           MyD_s*(2317)+   MyMainD*-       anti-K0         PHSP;
+0.005           MyD_s*(2457)+   MyMainD*-       anti-K0         PHSP;
+0.001           MyD_s*(2536)+   MyMainD*-       anti-K0         PHSP;
+0.002           MyD_s*(2317)+   MyMainD*-       Myanti-K*0      PHSP;
+0.002           MyD_s*(2457)+   MyMainD*-       Myanti-K*0      PHSP;
+0.0005          MyD_s*(2536)+   MyMainD*-       Myanti-K*0      PHSP;
+0.006           MyD_s+          MyD_1-          anti-K0         PHSP;
+0.003           MyD_s+          MyD_1-          Myanti-K*0      PHSP;
+0.015           MyD_s*+         MyD_1-          anti-K0         PHSP;
+0.004           MyD_s*+         MyD_1-          Myanti-K*0      PHSP;
 Enddecay
 CDecay MyAnti-B_s0
-Decay MyDStar+
-1.000  MyD0  pi+    VSS;
+#
+Decay MyD_s+
+ 0.02           Mya1+           eta             SVS;
+ 0.02           Mya1+           eta'            SVS;
+ 0.016          Mya1+           omega           SVV_HELAMP 1.0 0.0 1.0 0.0 1.0 0.0;
+ 0.012          Mya1+           phi             SVV_HELAMP 1.0 0.0 1.0 0.0 1.0 0.0;
+ 0.006          Mya1+           K0              SVS;
+ 0.007          Mya1+           Myf0            SVS;
+ 0.001          pi+  pi-  pi+  pi-  pi+         PHSP;
 Enddecay
-CDecay MyDStar-
+CDecay MyD_s-
+#
+Decay MyD_s*+
+ 0.942          MyD_s+  gamma                   VSP_PWAVE;
+ 0.058          MyD_s+  pi0                     PHSP;
+Enddecay
+CDecay MyD_s*-
+#
+Decay MyD_s*(2317)+
+ 1.000          MyD_s+  pi0                     PHSP;
+Enddecay
+CDecay MyD_s*(2317)-
+#
+Decay MyD_s*(2457)+
+ 0.18           MyD_s+          gamma           VSP_PWAVE;
+ 0.48           MyD_s*+         pi0             PHSP;
+ 0.043          MyD_s+          pi+     pi-     PHSP;
+ 0.022          MyD_s+          pi0     pi0     PHSP;
+ 0.04           MyD_s*(2317)+   gamma           VSP_PWAVE;
+Enddecay
+CDecay MyD_s*(2457)-
+#
+Decay MyD_s*(2536)+
+ 0.25           MyD_s+          pi+     pi-     PHSP;
+ 0.125          MyD_s+          pi0     pi0     PHSP;
+ 0.1            MyD_s*+         gamma           PHSP;
+Enddecay
+CDecay MyD_s*(2536)-
+#
+Decay MyMainD*+
+ 1.000          MyD0    pi+                     VSS;
+Enddecay
+CDecay MyMainD*-
 #
 Decay MyD0
-1.000      K-  pi+                PHSP; #D_DALITZ
+ 1.000          K-      pi+                     PHSP;
 Enddecay
-CDecay MyAntiD0
+CDecay anti-MyD0
 #
-ecay MyD_1-
- 1.000          MyDstar-       pi0             VVS_PWAVE  0.0 0.0 0.0 0.0 1.0 0.0;
+Decay MyK*0
+ 0.6657         K+      pi-                     VSS;
+Enddecay
+CDecay Myanti-K*0
+#
+Decay Mya1+
+ 1.00           rho0    pi+                     VVS_PWAVE 1.0 0.0 0.0 0.0 0.0 0.0;
+Enddecay
+CDecay Mya1-
+#
+Decay Myf0
+ 1.000          pi+     pi-                     PHSP;
+Enddecay
+#
+Decay MyD_1-
+ 1.000          MyMainD*-       pi0             VVS_PWAVE  0.0 0.0 0.0 0.0 1.0 0.0;
 Enddecay
 CDecay MyD_1+
 #
@@ -102,7 +160,7 @@ End
 """
             )
         ),
-        parameterSets = cms.vstring('EvtGen2') #EvtGen130
+        parameterSets = cms.vstring('EvtGen130') #EvtGen130
     ),
     PythiaParameters = cms.PSet(
         pythia8CommonSettingsBlock,
