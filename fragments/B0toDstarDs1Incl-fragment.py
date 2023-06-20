@@ -38,6 +38,10 @@ Alias       MyD_s1+       D_s1+
 Alias       MyD_s1-       D_s1-
 ChargeConj       MyD_s1+       MyD_s1-
 #
+Alias      MyD_s0*+      D_s0*+
+Alias      MyD_s0*-      D_s0*- 
+ChargeConj MyD_s0*-      MyD_s0*+
+#
 Alias      MyD_s*+     D_s*+
 Alias      MyD_s*-     D_s*-
 ChargeConj MyD_s*+     MyD_s*-
@@ -52,10 +56,18 @@ Enddecay
 CDecay MyAnti-B0
 #
 Decay MyD_s1+
-0.8    MyD_s*+  pi0     PARTWAVE   1.0   0.0   0.0   0.0   0.0   0.0;
-0.2    MyD_s+  gamma     VSP_PWAVE   ;
+0.48    MyD_s*+  pi0     PARTWAVE   1.0   0.0   0.0   0.0   0.0   0.0;
+0.18    MyD_s+  gamma     VSP_PWAVE   ;
+0.043    MyD_s+  pi+ pi-     PHSP;
+0.05    MyD_s*+  gamma     VSP_PWAVE; 
+0.037    MyD_s0*+  gamma     VSP_PWAVE;    
 Enddecay
 CDecay MyD_s1-
+#
+Decay MyD_s0*+
+1.0    MyD_s+  pi0     PHSP   ;
+Enddecay
+CDecay MyD_s0*-
 #
 Decay MyD_s*+
 0.942000000   MyD_s+  gamma                                  VSP_PWAVE;
