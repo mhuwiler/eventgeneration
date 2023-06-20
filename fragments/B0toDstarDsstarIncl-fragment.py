@@ -80,8 +80,8 @@ Enddecay
 CDecay MyAntiD0
 #
 Decay MyD_s*+
-0.942000000   D_s+  gamma                                  VSP_PWAVE;
-0.058000000   D_s+  pi0                                    VSS;
+0.942000000   MyD_s+  gamma                                  VSP_PWAVE;
+0.058000000   MyD_s+  pi0                                    VSS;
 Enddecay
 CDecay MyD_s*-
 #
@@ -291,6 +291,7 @@ Decay phiR # Created by E. R. Oxford, 03/2020
 0.000225000   eta  e+  e-                                  PHSP;
 0.000022000   pi0  e+  e-                                  PHSP;
 Enddecay
+CDecay MyDs-
 #
 End
 """
