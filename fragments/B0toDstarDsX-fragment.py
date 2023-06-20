@@ -20,6 +20,25 @@ generator = cms.EDFilter("Pythia8GeneratorFilter",
             user_decay_embedded= cms.vstring(
 """
 #
+# Particles updated from PDG2018 https://journals.aps.org/prd/abstract/10.1103/PhysRevD.98.030001
+Particle   pi+         1.3957061e-01   0.0000000e+00
+Particle   pi-         1.3957061e-01   0.0000000e+00
+Particle   K_S0        4.9761100e-01   0.0000000e+00
+Particle   B-          5.2793200e+00   0.0000000e+00
+Particle   B+          5.2793200e+00   0.0000000e+00
+Particle   B0          5.2796300e+00   0.0000000e+00
+Particle   anti-B0     5.2796300e+00   0.0000000e+00
+Particle   B_s0        5.3668900e+00   0.0000000e+00
+Particle   anti-B_s0   5.3668900e+00   0.0000000e+00
+Particle   phi         1.0194610e+00   4.2490000e-03
+Particle   D+          1.8696500e+00   0.0000000e+00
+Particle   D-          1.8696500e+00   0.0000000e+00
+Particle   D0          1.8648300e+00   0.0000000e+00
+Particle   D*+         2.0102600e+00   0.0000834e-05
+Particle   D*-         2.0102600e+00   0.0000834e-05
+Particle   K+          4.9367700e-01   0.0000000e+00
+Particle   K-          4.9367700e-01   0.0000000e+00
+#
 Alias           Myf0            f_0
 ChargeConj      Myf0            Myf0
 #
