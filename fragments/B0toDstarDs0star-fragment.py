@@ -11,9 +11,9 @@ generator = cms.EDFilter("Pythia8GeneratorFilter",
     maxEventsToPrint = cms.untracked.int32(0),
     comEnergy = cms.double(13000.0),
     ExternalDecays = cms.PSet(
-        EvtGen2 = cms.untracked.PSet(
-            decay_table = cms.string('DECAY_BELLE2_ADAPTED.DEC'),
-            particle_property_file = cms.FileInPath('evt.pdl'),
+        EvtGen130 = cms.untracked.PSet(
+            decay_table = cms.string('GeneratorInterface/EvtGenInterface/data/DECAY_2014_NOLONGLIFE.DEC'),
+            particle_property_file = cms.FileInPath('GeneratorInterface/EvtGenInterface/data/evt_2014.pdl'),
             list_forced_decays = cms.vstring('MyB0','MyAnti-B0'),        
             operates_on_particles = cms.vint32(),    
             convertPythiaCodes = cms.untracked.bool(False),
@@ -43,6 +43,10 @@ ChargeConj MyD_s-      MyD_s+
 Alias      MyD_s0*+      D_s0*+
 Alias      MyD_s0*-      D_s0*- 
 ChargeConj MyD_s0*-      MyD_s0*+
+#
+Alias      phiR        phi
+#
+Alias f_2R        f_2
 #
 Decay MyB0
 1.000   MyDStar-  MyD_s0*+     SVS; #PHOTOS   PHSP
@@ -282,7 +286,7 @@ End
 """
             )
         ),
-        parameterSets = cms.vstring('EvtGen2') #EvtGen2 #EvtGen130
+        parameterSets = cms.vstring('EvtGen130') #EvtGen2 #EvtGen130
     ),
     PythiaParameters = cms.PSet(
         pythia8CommonSettingsBlock,
@@ -308,6 +312,18 @@ triggerfilter = cms.EDFilter("MCSingleParticleFilter",
     MinEta = cms.untracked.vdouble(-1.6, -1.6), # put 1.5
     MaxEta = cms.untracked.vdouble(1.6, 1.6),  
     Status = cms.untracked.vint32(1, 1)
+)
+
+decayfilter = cms.EDFilter(
+    "PythiaDauVFilter",
+    verbose         = cms.untracked.int32(1),
+    NumberDaughters = cms.untracked.int32(2),
+    ParticleID      = cms.untracked.int32(511),  
+    ChargeConjugation  = cms.untracked.bool(True),
+    DaughterIDs     = cms.untracked.vint32(-413, 10431), ## D0 and pi+
+    MinPt           = cms.untracked.vdouble(4.5, 1.), ## cuts based on data
+    MinEta          = cms.untracked.vdouble(-2.8, -2.8), ## cuts based on data
+    MaxEta          = cms.untracked.vdouble(2.8, 2.8) ## cuts based on data
 )
 
 D0daughterfilter = cms.EDFilter("PythiaFilterMultiAncestor", 
@@ -337,4 +353,4 @@ Dstardaughterfilter = cms.EDFilter("PythiaFilterMultiAncestor",
 )
     
 
-ProductionFilterSequence = cms.Sequence(generator*triggerfilter*D0daughterfilter*Dstardaughterfilter)
+ProductionFilterSequence = cms.Sequence(generator*triggerfilter*decayfilter*D0daughterfilter*Dstardaughterfilter)

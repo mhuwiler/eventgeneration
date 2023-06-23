@@ -11,9 +11,9 @@ generator = cms.EDFilter("Pythia8GeneratorFilter",
     maxEventsToPrint = cms.untracked.int32(0),
     comEnergy = cms.double(13000.0),
     ExternalDecays = cms.PSet(
-        EvtGen2 = cms.untracked.PSet(
-            decay_table = cms.string('DECAY_BELLE2_ADAPTED.DEC'),
-            particle_property_file = cms.FileInPath('evt.pdl'),
+        EvtGen130 = cms.untracked.PSet(
+            decay_table = cms.string('GeneratorInterface/EvtGenInterface/data/DECAY_2014_NOLONGLIFE.DEC'),
+            particle_property_file = cms.FileInPath('GeneratorInterface/EvtGenInterface/data/evt_2014.pdl'),
             list_forced_decays = cms.vstring('MyB0','MyAnti-B0'),        
             operates_on_particles = cms.vint32(),    
             convertPythiaCodes = cms.untracked.bool(False),
@@ -50,16 +50,21 @@ Alias      MyD_s+      D_s+
 Alias      MyD_s-      D_s- 
 ChargeConj MyD_s-      MyD_s+
 #
+Alias      phiR        phi
+#
+Alias f_2R        f_2
+#
 Decay MyB0
-1.000   MyDstar-  MyD_s1+                                    SVV_HELAMP   0.4904   0.0   0.7204   0.0   0.4904   0.0; #[BF update - PG 09/2020]
+1.000   MyDStar-  MyD_s1+                                    SVV_HELAMP   0.4904   0.0   0.7204   0.0   0.4904   0.0; #[BF update - PG 09/2020]
 Enddecay
 CDecay MyAnti-B0
 #
 Decay MyD_s1+
-0.48    MyD_s*+  pi0     PARTWAVE   1.0   0.0   0.0   0.0   0.0   0.0;
-0.18    MyD_s+  gamma     VSP_PWAVE   ;
-0.043    MyD_s+  pi+ pi-     PHSP;
-0.05    MyD_s*+  gamma     VSP_PWAVE; 
+0.18           MyD_s+          gamma           VSP_PWAVE;
+0.48           MyD_s*+         pi0             PARTWAVE   1.0   0.0   0.0   0.0   0.0   0.;
+0.043          MyD_s+          pi+     pi-     PHSP;
+0.022          MyD_s+          pi0     pi0     PHSP;
+0.05    MyD_s*+  gamma     PHSP; 
 0.037    MyD_s0*+  gamma     VSP_PWAVE;    
 Enddecay
 CDecay MyD_s1-
@@ -272,6 +277,18 @@ Decay f_2R # Created by E. R. Oxford, 03/2020
 Enddecay
 #
 # Remove K+ K- and pi+ pi- channels to avoid double counting in D Dalitz models
+Decay f_2R # Created by E. R. Oxford, 03/2020
+0.686876000   pi0  pi0                                     TSS;
+0.067956000   pi+  pi-  pi+  pi-                           PHSP;
+0.172317000   pi+  pi-  pi0  pi0                           PHSP;
+0.007281000   pi0  pi0  pi0  pi0                           PHSP;
+0.027911000   K_S0  K_S0                                   TSS;
+0.027911000   K_L0  K_L0                                   TSS;
+0.009708000   eta  eta                                     TSS;
+0.000040000   gamma  gamma                                 PHSP;
+Enddecay
+#
+# Remove K+ K- and pi+ pi- channels to avoid double counting in D Dalitz models
 Decay phiR # Created by E. R. Oxford, 03/2020
 0.094374000   rho+  pi-                                    PARTWAVE 0.0 0.0 1.0 0.0 0.0 0.0;
 0.094374000   rho0  pi0                                    PARTWAVE 0.0 0.0 1.0 0.0 0.0 0.0;
@@ -297,7 +314,7 @@ End
 """
             )
         ),
-        parameterSets = cms.vstring('EvtGen2') #EvtGen2 #EvtGen130
+        parameterSets = cms.vstring('EvtGen130') #EvtGen2 #EvtGen130
     ),
     PythiaParameters = cms.PSet(
         pythia8CommonSettingsBlock,
