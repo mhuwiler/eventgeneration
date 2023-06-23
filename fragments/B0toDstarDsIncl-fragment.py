@@ -240,6 +240,39 @@ Decay MyD_s+
 Enddecay
 CDecay MyD_s-
 #
+# Remove K+ K- and pi+ pi- channels to avoid double counting in D Dalitz models
+Decay f_2R # Created by E. R. Oxford, 03/2020
+0.686876000   pi0  pi0                                     TSS;
+0.067956000   pi+  pi-  pi+  pi-                           PHSP;
+0.172317000   pi+  pi-  pi0  pi0                           PHSP;
+0.007281000   pi0  pi0  pi0  pi0                           PHSP;
+0.027911000   K_S0  K_S0                                   TSS;
+0.027911000   K_L0  K_L0                                   TSS;
+0.009708000   eta  eta                                     TSS;
+0.000040000   gamma  gamma                                 PHSP;
+Enddecay
+#
+# Remove K+ K- and pi+ pi- channels to avoid double counting in D Dalitz models
+Decay phiR # Created by E. R. Oxford, 03/2020
+0.094374000   rho+  pi-                                    PARTWAVE 0.0 0.0 1.0 0.0 0.0 0.0;
+0.094374000   rho0  pi0                                    PARTWAVE 0.0 0.0 1.0 0.0 0.0 0.0;
+0.094374000   rho-  pi+                                    PARTWAVE 0.0 0.0 1.0 0.0 0.0 0.0;
+0.017049000   pi+  pi-  pi0                                PHSP;
+0.670337000   K_L0  K_S0                                   VSS;
+0.025651000   eta  gamma                                   VSP_PWAVE;
+0.001347000   pi0  gamma                                   VSP_PWAVE;
+0.000579000   e+  e-                                       VLL;
+0.000562000   mu+  mu-                                     VLL;
+0.000221000   pi0  pi0  gamma                              PHSP;
+0.000631000   f_0  gamma                                   PHSP;
+0.000092000   omega  pi0                                   PHSP;
+0.000008000   pi+  pi-  pi+  pi-                           PHSP;
+0.000142000   pi0  eta  gamma                              PHSP;
+0.000012000   eta'  gamma                                  PHSP;
+0.000225000   eta  e+  e-                                  PHSP;
+0.000022000   pi0  e+  e-                                  PHSP;
+Enddecay
+#
 #
 End
 """
