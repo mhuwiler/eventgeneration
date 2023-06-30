@@ -280,7 +280,6 @@ Decay phiR # Created by E. R. Oxford, 03/2020
 0.000225000   eta  e+  e-                                  PHSP;
 0.000022000   pi0  e+  e-                                  PHSP;
 Enddecay
-CDecay MyD_s-
 #
 End
 """

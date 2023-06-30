@@ -257,25 +257,6 @@ Decay MyD_s+
 Enddecay
 CDecay MyD_s-
 #
-# Remove K+ pi- channel to avoid double counting in D Dalitz models
-Decay K*0R
-0.992656000   K0  pi0                                      VSS;
-0.007344000   K0  gamma                                    VSP_PWAVE;
-Enddecay
-CDecay K*BR
-#
-# Remove K+ K- and pi+ pi- channels to avoid double counting in D Dalitz models
-Decay f_2R # Created by E. R. Oxford, 03/2020
-0.686876000   pi0  pi0                                     TSS;
-0.067956000   pi+  pi-  pi+  pi-                           PHSP;
-0.172317000   pi+  pi-  pi0  pi0                           PHSP;
-0.007281000   pi0  pi0  pi0  pi0                           PHSP;
-0.027911000   K_S0  K_S0                                   TSS;
-0.027911000   K_L0  K_L0                                   TSS;
-0.009708000   eta  eta                                     TSS;
-0.000040000   gamma  gamma                                 PHSP;
-Enddecay
-#
 # Remove K+ K- and pi+ pi- channels to avoid double counting in D Dalitz models
 Decay f_2R # Created by E. R. Oxford, 03/2020
 0.686876000   pi0  pi0                                     TSS;
@@ -308,7 +289,6 @@ Decay phiR # Created by E. R. Oxford, 03/2020
 0.000225000   eta  e+  e-                                  PHSP;
 0.000022000   pi0  e+  e-                                  PHSP;
 Enddecay
-CDecay MyD_s-
 #
 End
 """
