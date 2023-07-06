@@ -54,13 +54,17 @@ Alias      MyD_s+      D_s+
 Alias      MyD_s-      D_s- 
 ChargeConj MyD_s-      MyD_s+
 #
+Alias      MyD+      D+
+Alias      MyD-      D- 
+ChargeConj MyD-      MyD+
+#
 Alias      phiR        phi
 #
 Alias f_2R        f_2
 #
 Decay MyB0
-0.000305000   MyDStar-  D+                                      SSD_CP dm 0.0 1.0 minusTwoBeta 1.0 0.0 1.0 0.0; #[w/CPV - BO 09/2017]
-0.000305000   MyDStar+  D-                                      SSD_CP dm 0.0 1.0 minusTwoBeta 1.0 0.0 1.0 0.0; #[w/CPV - BO 09/2017]
+0.000305000   MyDStar-  MyD+                                      SSD_CP dm 0.0 1.0 minusTwoBeta 1.0 0.0 1.0 0.0; #[w/CPV - BO 09/2017]
+0.000305000   MyDStar+  MyD-                                      SSD_CP dm 0.0 1.0 minusTwoBeta 1.0 0.0 1.0 0.0; #[w/CPV - BO 09/2017]
 0.000795530   MyDStar-  D*+                                     SVV_CP beta dm 1 0.56 0.0 0.96 0.0 0.47 0.0;    #[BF update - PG 09/2020]
 Enddecay
 CDecay MyAnti-B0
@@ -75,172 +79,242 @@ Decay MyD0
 Enddecay
 CDecay MyAntiD0
 #
-# Updated from Belle II dec file (Mar. 2023)
+# Updated from Belle II dec file (Jul. 2023)
 #############################################
 #                                           #
-#                     D_s+                  #
+#                      D-                   #
 #                                           #
 #############################################
-Decay MyD_s+
+Decay MyD-
 ###############################################################
 # Semi-leptonic modes
 ###############################################################
-# PDG2020: BF(X e+ nu_e) = (6.5 \pm 0.4)%
-# sum of next 6 lines: 6.14%
-0.023900000   phi  e+  nu_e                                PHOTOS ISGW2; # [PDG2019]
-0.022900000   eta  e+  nu_e                                PHOTOS ISGW2; # [PDG2019]
-0.007400000   eta'  e+  nu_e                               PHOTOS ISGW2; # [PDG2019]
-0.001500000   omega  e+  nu_e                              PHOTOS PHSP;  # [New mode added 03/2020 - PDG2020 says < 2.0e-3, ISGW2 not in EvtGen for this mode]
-0.003900000   K0  e+  nu_e                                 PHOTOS ISGW2; # [PDG2019] - moved up from bottom of decay table 03/2020
-0.001800000   K*0  e+  nu_e                                PHOTOS ISGW2; # [PDG2019] - moved up from bottom of decay table 03/2020
+# PDG2020: BF(X e- anti-nu_e) = (16.07 \pm 0.30)%
+# sum of next 11 lines: 16.250%
+0.054000000   K*0  e-  anti-nu_e                           PHOTOS ISGW2; # [PDG2019]
+0.087300000   K0   e-  anti-nu_e                           PHOTOS ISGW2; # [PDG2019]
+0.000000000   K_10  e-  anti-nu_e                          PHOTOS ISGW2; # Removed 02/2020
+0.000000000   K_2*0  e-  anti-nu_e                         PHOTOS ISGW2; # Removed 02/2020
+0.003720000   pi0  e-  anti-nu_e                           PHOTOS ISGW2; # [PDG2019]
+0.001110000   eta  e-  anti-nu_e                           PHOTOS ISGW2; # [PDG2019]
+0.000200000   eta'  e-  anti-nu_e                          PHOTOS ISGW2; # [PDG2019]
+0.002180000   rho0  e-  anti-nu_e                          PHOTOS ISGW2; # [PDG2019]
+0.001690000   omega  e-  anti-nu_e                         PHOTOS ISGW2; # [PDG2019]
+0.007000000   K+  pi-  e-  anti-nu_e                       PHOTOS PHSP; # [PDG2019]
+0.003500000   K0  pi0  e-  anti-nu_e                       PHOTOS PHSP; # half of K+ pi- e- anti-nu_e, best estimate
 
-# PDG2020: no BF given for X mu+ nu_mu inclusive
-# sum of next 6 lines: 5.832%
-0.019000000   phi  mu+  nu_mu                              PHOTOS ISGW2; # [PDG2019]
-0.024000000   eta  mu+  nu_mu                              PHOTOS ISGW2; # [PDG2019]
-0.011000000   eta'  mu+  nu_mu                             PHOTOS ISGW2; # [PDG2019]
-0.001500000   omega  mu+  nu_mu                            PHOTOS PHSP;  # [New mode added - set equal to omega e+ nu_e, best estimate]
-0.002058000   K0  mu+  nu_mu                               PHOTOS ISGW2; # Fixed wrong-sign kaon 03/2020
-0.000762000   K*0  mu+  nu_mu                              PHOTOS ISGW2; # Fixed wrong-sign kaon 03/2020
+# PDG2020: BF(X mu- anti-nu_mu) = (17.6 \pm 3.2)%
+# sum of next 11 lines: 15.385%
+0.052700000   K*0  mu-  anti-nu_mu                         PHOTOS ISGW2; # [PDG2019]
+0.087600000   K0   mu-  anti-nu_mu                         PHOTOS ISGW2; # [PDG2019]
+0.000000000   K_10  mu-  anti-nu_mu                        PHOTOS ISGW2; # Removed 02/2020
+0.000000000   K_2*0  mu-  anti-nu_mu                       PHOTOS ISGW2; # Removed 02/2020
+0.003500000   pi0  mu-  anti-nu_mu                         PHOTOS ISGW2; # [PDG2019]
+0.001110000   eta  mu-  anti-nu_mu                         PHOTOS ISGW2; # set equal to eta e- anti-nu_e, best estimate
+0.000200000   eta'  mu-  anti-nu_mu                        PHOTOS ISGW2; # set equal to eta' e+ nu_e, best estimate
+0.002400000   rho0  mu-  anti-nu_mu                        PHOTOS ISGW2; # [PDG2019]
+0.001690000   omega  mu-  anti-nu_mu                       PHOTOS ISGW2; # set equal to omega e- anti-nu_e, best estimate
+0.001900000   K+  pi-  mu-  anti-nu_mu                     PHOTOS PHSP; # [PDG2019]
+0.000950000   K0  pi0  mu-  anti-nu_mu                     PHOTOS PHSP; # half of K+ pi- mu- anti-nu_e, best estimate
 
 ###############################################################
 # Leptonic modes
 ###############################################################
-0.005500000   mu+  nu_mu                                   PHOTOS SLN; # [PDG2019]
-0.054800000   tau+  nu_tau                                 SLN; # [PDG2019]
+0.000374000   mu-  anti-nu_mu                              PHOTOS SLN; # [PDG2019]
+0.001000000   tau-  anti-nu_tau                            PHOTOS SLN; # [PDG2019, < 0.0012; theory: 2.76*BF_(D -> mu nu_mu) = 2.67*0.00374=0.001]
 
 ###############################################################
-# Hadronic modes with a KKbar pair
+# Hadronic modes with K or K Kbar K
 ###############################################################
-0.015000000   K_S0  K+                                     PHSP; # [PDG2019]
-0.015000000   K_L0  K+                                     PHSP; # [PDG2019]
+0.015620000   K_S0  pi-                                    PHSP; # [PDG2019]
+0.014600000   K_L0  pi-                                    PHSP; # [PDG2019]
 #$ forbid_pythia()
-0.000000000   anti-K0  K+                                  PHSP;
+0.000000000   K0  pi-                                      PHSP;
 
-# the Dalitz model below includes anti-K*0 K+, anti-K_0*(1430)0 K+,
-#  f_0 pi+, phi pi+, f_0(1370) pi+, and f_0(1780) pi+ (BaBar PRD 83, 052001 (2011))
-0.053900000   K+  K-  pi+                                  D_DALITZ; # [PDG2021]
-
-0.000000000   K+  K-  pi+  pi0                             PHSP;
-0.002287000   anti-K0  K+  pi0                             PHSP;
-0.000762000   anti-K0  K+  pi0  pi0                        PHSP;
-0.000000000   K+  K-  pi+  pi+  pi-                        PHSP;
-
-0.013059000   K*0R  K+                                     SVS; # K*0R is 'fake' resonance that forces K*0 -> K0 pi0 to prevent double counting of K+ K- pi+ Dalitz mode
-0.054000000   K*+  anti-K0                                 SVS;
-0.072000000   anti-K*0  K*+                                SVV_HELAMP 1.0 0.0 1.0 0.0 1.0 0.0;
-0.000915000   anti-K*0  K+  pi0                            PHSP;
-0.000915000   K*+  anti-K0  pi0                            PHSP;
-0.003049000   anti-K*0  K*+  pi0                           PHSP;
-
-0.009600000   K_S0  K+  pi+  pi-                           PHSP;
-0.009600000   K_L0  K+  pi+  pi-                           PHSP;
+0.025951000   a_1-  K_S0                                   SVS;
+0.025951000   a_1-  K_L0                                   SVS;
 #$ forbid_pythia()
-0.000000000   anti-K0  K+  pi+  pi-                        PHSP;
+0.000000000   a_1-  K0                                     SVS;
 
-0.000840000   K_S0  K_S0  pi+  pi+  pi-                    PHSP;
-0.000840000   K_L0  K_L0  pi+  pi+  pi-                    PHSP;
+0.027091000   K'_10  pi-                                   SVS;
+0.013388000   K*0  rho-                                    SVV_HELAMP  1.0 0.0 1.0 0.0 1.0 0.0;
+
+# the Dalitz mode below includes K*(892)0 pi-, K*(1430)0 pi-, and K*(1680)0 pi- resonances.
+0.093800000   K+  pi-  pi-                                 D_DALITZ; # [PDG2019]
+
+# the Dalitz mode below includes K0 rho-, and K*(892)0 pi- resonances.
+0.073600000   K_S0  pi-  pi0                               D_DALITZ; # [PDG2019]
+0.073600000   K_L0  pi-  pi0                               D_DALITZ; # copied K_S0 pi- pi0, best estimate
 #$ forbid_pythia()
-0.000000000   anti-K0  K0  pi+  pi+  pi-                   PHSP;
+0.000000000   K0  pi-  pi0                                 D_DALITZ;
+
+0.001248000   K_S0  rho0  pi-                              PHSP;
+0.001248000   K_L0  rho0  pi-                              PHSP;
+#$ forbid_pythia()
+0.000000000   K0  rho0  pi-                                PHSP;
+
+0.001925500   K_S0  omega  pi-                             PHSP;
+0.001925500   K_L0  omega  pi-                             PHSP;
+#$ forbid_pythia()
+0.000000000   anti-K0  omega  pi-                          PHSP;
+
+0.008018000   K+  rho-  pi-                                PHSP; # Not included in PDG, adjusted to balance other changes 06/2021
+0.009274000   K*+  pi-  pi-                                PHSP;
+0.047188000   K*0  pi-  pi0                                PHSP;
+
+0.001102000   K*0  rho0  pi-                               PHSP;
+0.003851000   K*0  omega  pi-                              PHSP;
+
+0.000000000   K+  pi-  pi-  pi0                            PHSP; # Zeroed out 06/2021 - all coming from resonances
+
+0.002473000   K_S0  pi+  pi-  pi-                          PHSP;
+0.002473000   K_L0  pi+  pi-  pi-                          PHSP; # copied K_S0 pi+ pi- pi-, best estimate
+#$ forbid_pythia()
+0.000000000   K0  pi+  pi-  pi-                            PHSP;
+
+0.013100000   K_S0  eta  pi-                               PHSP; # [New mode added - PDG2021]
+0.013100000   K_L0  eta  pi-                               PHSP; # [New mode added] - copied K_S0 eta' pi+, best estimate
+#$ forbid_pythia()
+0.000000000   K0  eta  pi-                                 PHSP;
+
+0.001900000   K_S0  eta'  pi-                              PHSP; # [New mode added - PDG2019]
+0.001900000   K_L0  eta'  pi-                              PHSP; # [New mode added] - copied K_S0 eta' pi-, best estimate
+#$ forbid_pythia()
+0.000000000   K0  eta'  pi-                                PHSP;
+
+# Modes not in PDG, commented out for now [EO 06/2021]
+#0.0100   K*0 eta  pi-                    PHSP;
+#0.0100   K*+ rho-  pi-                   PHSP;
+#0.0188   K0  pi-  pi0   pi0              PHSP;
+
+0.000400000   K+  pi+  pi-  pi-  pi-                       PHSP; # [PDG2019 - note error on non-resonant mode is relatively large, +/- 0.00029]
+0.001720000   K+  rho0  pi-  pi-                           PHSP; # [PDG2019]
+0.003851000   K+  pi-  pi-  pi0  pi0                       PHSP;
+0.006701000   K0  pi+  pi-  pi-  pi0                       PHSP;
+0.002696000   K0  pi-  pi0  pi0  pi0                       PHSP;
+
+0.002540000   K_S0  K_S0  K-                               PHSP; # [PDG2019]
+0.002540000   K_L0  K_L0  K-                               PHSP; # copied K_S0 K_S0 K-, best estimate
+#$ forbid_pythia()
+0.000000000   K0  K0  K-                                   PHSP;
+
+0.000240000   K_S0  K+  K-  pi-                            PHSP; # [PDG2019]
+0.000240000   K_L0  K+  K-  pi-                            PHSP; # copied K_S0 K+ K- pi-, best estimate
+#$ forbid_pythia()
+0.000000000   K0  K+  K-  pi-                              PHSP;
+
+0.009300000   K*0  a_1-                                    SVV_HELAMP  1.0 0.0 1.0 0.0 1.0 0.0; # TODO: fix 
 
 ###############################################################
 # Hadronic modes without K's
 # Note: some resonances may decay to modes containing K's
 ###############################################################
-0.000300000   pi+  pi0                                     PHSP; # [PDG2019 says < 3.5x10^-4]
-0.000100000   rho+  pi0                                    SVS;
+0.001247000   pi-  pi0                                     PHSP; # [PDG2019]
 
-# the Dalitz model below includes rho0 pi+, f_0 pi+, f_2(1270) pi+,
-#  f_0(1370) pi+, and rho(1450) pi+ (E791 PRL 86, 765 (2001))
-0.010900000   pi+  pi+  pi-                                D_DALITZ; # [PDG2019 - Dalitz model added]
-0.006500000   pi+  pi0  pi0                                PHSP;
+# the Dalitz model below includes rho pi, sigma(500) pi, f_0 pi, f_2(1270) pi,
+#  f_0(1370) pi, and rho(1450) pi resonances (PRL 86, 770 (2001))
+0.003270000   pi+  pi-  pi-                                D_DALITZ; # [PDG2019 - Dalitz model added]
+0.004700000   pi-  pi0  pi0                                PHSP; # [PDG2019]
+0.011600000   pi+  pi-  pi-  pi0                           PHSP; # [PDG2019]
+0.003851000   pi-  pi0  pi0  pi0                           PHSP;
+0.001660000   pi+  pi+  pi-  pi-  pi-                      PHSP; # [PDG2019]
 
-0.008000000   pi+  pi+  pi+  pi-  pi-                      PHSP; # [PDG2019]
-0.045440000   pi+  pi+  pi+  pi-  pi-  pi0                 PHSP; # Large error in PDG, adjusted down to account for resonances and to make everything sum to 1
+0.003770000   eta  pi-                                     PHSP; # [PDG2019]
+0.002050000   eta  pi-  pi0                                PHSP; # [PDG2021]
+0.020000000   eta  pi+  pi-  pi-                           PHSP;
+0.010000000   eta  pi-  pi0  pi0                           PHSP;
+0.020000000   eta  pi+  pi-  pi-  pi0                      PHSP;
+0.010000000   eta  pi-  pi0  pi0  pi0                      PHSP;
+0.004000000   eta  pi+  pi+  pi-  pi-  pi-                 PHSP;
+0.002000000   eta  pi+  pi-  pi-  pi0  pi0                 PHSP;
+0.002000000   eta  pi-  pi0  pi0  pi0  pi0                 PHSP;
 
-0.022037000   phiR  pi+                                    SVS; # [PDG2019 - scaled down to remove modes included in Dalitz models] - phiR is 'fake' resonance to prevent double counting of K+ K- pi+ and pi+ pi+ pi-
-0.084000000   phi  rho+                                    SVV_HELAMP 1.0 0.0 1.0 0.0 1.0 0.0; # [PDG2019]
-0.007623000   phi  pi+  pi0                                PHSP;
-0.012100000   phi  pi+  pi-  pi+                           PHSP; # [PDG2019]
-0.003811000   phi  pi+  pi0  pi0                           PHSP;
+0.004970000   eta'  pi-                                    PHSP; # [PDG2019]
+0.001600000   eta'  pi-  pi0                               PHSP; # [PDG2019]
 
-0.017000000   eta  pi+                                     PHSP; # [PDG2019]
-0.089000000   rho+  eta                                    SVS; # [PDG2019]
-0.010000000   eta  pi+  pi+  pi-                           PHSP;
-0.005000000   eta  pi+  pi0  pi0                           PHSP;
-0.010000000   eta  pi+  pi+  pi-  pi0                      PHSP;
-0.005000000   eta  pi+  pi0  pi0  pi0                      PHSP;
-0.010000000   eta  pi+  pi+  pi+  pi-  pi-                 PHSP;
-0.005000000   eta  pi+  pi+  pi-  pi0  pi0                 PHSP;
-0.002500000   eta  pi+  pi0  pi0  pi0  pi0                 PHSP;
+0.002760000   phiR  pi-                                    SVS; # phiR is 'fake' resonance to prevent double counting of K+ K- pi+ and pi+ pi+ pi-
 
-0.039400000   eta'  pi+                                    PHSP; # [PDG2019]
-0.058000000   rho+  eta'                                   SVS; # [PDG2019]
-
-0.002400000   omega  pi+                                   SVS; # [PDG2019]
-0.028000000   omega  pi+  pi0                              PHSP; # [PDG2019]
-0.016000000   omega  pi+  pi+  pi-                         PHSP; # [PDG2019]
-0.008000000   omega  pi+  pi0  pi0                         PHSP; # [New mode added]
-0.020000000   omega  eta  pi+                              PHSP; # [New mode added - PDG2019]
-
-0.000538000   f_2R  pi+                                    PHSP; # f_2R is 'fake' resonance to prevent double counting of K+ K- pi+ and pi+ pi+ pi- Dalitz modes
+0.000280000   omega  pi-                                   SVS; # [New mode added - PDG2019]
+0.003900000   omega  pi-  pi0                              PHSP; # [New mode added - PDG2021]
 
 ###############################################################
-# Hadronic modes with K or K Kbar K
+# Hadronic modes with a KKbar pair
 ###############################################################
-0.000740000   K+  pi0                                      PHSP; # [PDG2021]
-
-0.001220000   K_S0  pi+                                    PHSP; # [PDG2019]
-0.001220000   K_L0  pi+                                    PHSP; # copied K_S0 pi+, best estimate
+0.003040000   K_S0  K-                                     PHSP; # [PDG2021]
+0.003120000   K_L0  K-                                     PHSP; # [PDG2021]
 #$ forbid_pythia()
-0.000000000   K0  pi+                                      PHSP;
+0.000000000   K0  K-                                       PHSP;
 
-# Should we replace these with K_S0 rho+, K_L0 rho+? (ERO 03/10/2020)
-0.005000000   K_S0  pi+  pi0                               PHSP;
-0.005000000   K_L0  pi+  pi0                               PHSP;
+0.001273000   K*0R  K-                                     SVS; # K*0R is 'fake' resonance that forces K*0 -> K0 pi0 to avoid doubling counting of K+ K- pi+ Dalitz mode
+
+# the Dalitz model below includes anti-K*0 K-, anti-K_0*(1430)0 K-, phi pi-, a_0(1450)0 pi-,
+#  phi(1680)0 pi-, and K_2*(1430)0 K- resonances (PRD 78, e072003 (2008))
+0.009930000   K+  K-  pi-                                  D_DALITZ; # [PDG2019 - Dalitz model added]
+0.006620000   K+  K-  pi-  pi0                             PHSP; # [PDG2021] - moved up from section of Poorly measured BFs below
+
+0.005070000   K_S0  K-  pi0                                PHSP; # [New mode added - PDG2021]
+0.005240000   K_L0  K-  pi0                                PHSP; # [New mode added - PDG2021]
 #$ forbid_pythia()
-0.000000000   K0  pi+  pi0                                 PHSP;
+0.000000000   K0  K-  pi0                                  PHSP; # Removed 06/2021, split into preceding two lines
 
-0.000182000   phi  K+                                      SVS; # [PDG2019] - calculated to give correct K+ K+ K- contribution
-0.001600000   eta  K+                                      PHSP; # [PDG2021]
-0.000152000   eta  K+  pi0                                 PHSP;
-0.000152000   eta  K+  pi+  pi-                            PHSP;
-
-0.001800000   eta'  K+                                     PHSP; # [PDG2019]
-0.000152000   eta'  K+  pi0                                PHSP;
-0.000152000   eta'  K+  pi+  pi-                           PHSP;
-
-0.000953000   a_1+  K_S0                                   SVS;
-0.000953000   a_1+  K_L0                                   SVS;
+0.000000000   K_S0  K_S0  pi-                              PHSP; # Entire BF for this mode is coming from K*- K0 listed below
+0.000000000   K_L0  K_L0  pi-                              PHSP;
 #$ forbid_pythia()
-0.000000000   a_1+  K0                                     SVS;
+0.000000000   anti-K0  K0  pi-                             PHSP;
 
-0.000710000   K*0R  pi+                                    SVS; # K*0R is 'fake' resonance that forces K*0 -> K0 pi0 to prevent double counting of K+ pi+ pi- Dalitz mode
-0.003811000   K*0  rho+                                    SVV_HELAMP 1.0 0.0 1.0 0.0 1.0 0.0;
-0.003811000   K*0  pi+  pi0                                PHSP;
+0.000770000   K*-  K+  pi-                                 PHSP;
+0.000770000   K*+  K-  pi-                                 PHSP;
 
-# the Dalitz model below includes rho(770)0 K+, K*0 pi+, K*(1410)0 pi+,
-#  K_0*(1430)0 pi+, and rho(1450)0 K+ resonances (FOCUS PLB 601, 10 (2004))
-0.006600000   K+  pi+  pi-                                 D_DALITZ; # [PDG2019 - Dalitz model added]
-
-0.002900000   K_S0  pi+  pi-  pi+                          PHSP;
-0.002900000   K_L0  pi+  pi-  pi+                          PHSP;
+0.000385000   K*-  K_S0  pi0                               PHSP;
+0.000385000   K*-  K_L0  pi0                               PHSP;
 #$ forbid_pythia()
-0.000000000   K0  pi+  pi-  pi+                            PHSP;
+0.000000000   K*-  K0  pi0                                 PHSP;
 
-0.000209000   K+  K+  K-                                   PHSP; # [PDG2019] - subtract contribution from phi K+
+0.000770000   K*0  K-  pi0                                 PHSP;
+
+0.000385000   K*0  K_S0  pi-                               PHSP;
+0.000385000   K*0  K_L0  pi-                               PHSP;
+#$ forbid_pythia()
+0.000000000   K*0  anti-K0  pi-                            PHSP;
+
+0.000385000   anti-K*0  K_S0  pi-                          PHSP;
+0.000385000   anti-K*0  K_L0  pi-                          PHSP;
+#$ forbid_pythia()
+0.000000000   anti-K*0  K0  pi-                            PHSP;
+
+0.001740000   K_S0  K-  pi+  pi-                           PHSP; # [PDG2019]
+0.001740000   K_L0  K-  pi+  pi-                           PHSP; # copied K_S0 K- pi+ pi-, best estimate
+#$ forbid_pythia()
+0.000000000   K0  K-  pi+  pi-                             PHSP;
+
+0.002380000   K_S0  K+  pi-  pi-                           PHSP; # [PDG2019]
+0.002380000   K_L0  K+  pi-  pi-                           PHSP; # copied K_S0 K+ pi- pi-, best estimate
+#$ forbid_pythia()
+0.000000000   anti-K0  K+  pi-  pi-                        PHSP;
+
+0.000230000   K+  K-  pi+  pi-  pi-                        PHSP; # [PDG2019]
 
 ###############################################################
-# Baryon-antibaryon mode
+# Poorly measured branching fractions as of PDG2021
 ###############################################################
-0.001220000   p+  anti-n0                                  PHSP; # [PDG2019]
+0.000000000   phi  pi-  pi0                                PHSP; # Zeroed out 06/2021 - better measurement for K+ K- pi+ pi0 in PDG2021
+
+0.009000000   K*-  K_S0                                    SVS; # (1.7+/-0.8)% - calculated to give correct 2K_S0 pi+
+0.009000000   K*-  K_L0                                    SVS; # copied K*+ K_S0, best estimate
+#$ forbid_pythia()
+0.000000000   K*-  K0                                      SVS;
 
 ###############################################################
 # Doubly Cabibbo suppressed modes
 ###############################################################
-0.000127000   K+  K+  pi-                                  PHSP;
+0.000208000   K-  pi0                                      PHSP; # [PDG2019]
+0.000125000   K-  eta                                      PHSP; # [New mode added - PDG2019]
+0.000185000   K-  eta'                                     PHSP; # [New mode added - PDG2019]
+0.000491000   K-  pi+  pi-                                 D_DALITZ; # [PDG2021]
+0.001210000   K-  pi+  pi-  pi0                            PHSP; # [New mode added - PDG2021]
+0.000061000   K+  K-  K-                                   PHSP; # [PDG2020]
 Enddecay
-CDecay MyD_s-
+CDecay MyD+
 #
 # Remove K+ K- and pi+ pi- channels to avoid double counting in D Dalitz models
 Decay f_2R # Created by E. R. Oxford, 03/2020
@@ -274,7 +348,6 @@ Decay phiR # Created by E. R. Oxford, 03/2020
 0.000225000   eta  e+  e-                                  PHSP;
 0.000022000   pi0  e+  e-                                  PHSP;
 Enddecay
-#
 #
 End
 """
@@ -322,7 +395,7 @@ decayfilter = cms.EDFilter(
 
 D0daughterfilter = cms.EDFilter("PythiaFilterMultiAncestor", 
     ParticleID      = cms.untracked.int32(421), #413 421 # The D0bar 
-    MotherIDs       = cms.untracked.vint32([511]), 
+    MotherIDs       = cms.untracked.vint32([511, -511]), 
     DaughterIDs     = cms.untracked.vint32([-321, 211]), # K+ pi-
     MinPt           = cms.untracked.double(4.),
     MinEta          = cms.untracked.double(-2.5),
@@ -335,7 +408,7 @@ D0daughterfilter = cms.EDFilter("PythiaFilterMultiAncestor",
 
 Dstardaughterfilter = cms.EDFilter("PythiaFilterMultiAncestor", 
     ParticleID      = cms.untracked.int32(413), # Dstar 
-    MotherIDs       = cms.untracked.vint32([511]), 
+    MotherIDs       = cms.untracked.vint32([511, -511]), 
     DaughterIDs     = cms.untracked.vint32([421, 211]), # D0bar pi+  
     MinPt           = cms.untracked.double(4.5),
     MinEta          = cms.untracked.double(-2.5),
