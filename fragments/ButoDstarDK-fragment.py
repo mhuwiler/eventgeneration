@@ -63,10 +63,10 @@ Alias      phiR        phi
 Alias f_2R        f_2
 #
 Decay MyB+
-0.00063 MyDStar+ MyD- K+ PHSP;
-0.0006 MyDStar- MyD+ K+ PHSP;
-0.00069 MyDStar- D*+ K+ PHSP;
-0.00069 MyDStar+ D*- K+ PHSP;
+0.00063 MyDStar+ MyD- K+ PHSP; # Br: (6.3 +/- 1.3)e-4
+0.0006 MyDStar- MyD+ K+ PHSP; # Br: (6.0 +/- 1.1)e-4
+0.00069 MyDStar- D*+ K+ PHSP; # Br: (1.32 +/- 0.18)e-3
+0.00069 MyDStar+ D*- K+ PHSP; # Split in two here
 Enddecay
 CDecay MyB-
 #
@@ -420,5 +420,6 @@ Dstardaughterfilter = cms.EDFilter("PythiaFilterMultiAncestor",
     DaughterMaxEtas = cms.untracked.vdouble([ 2.6, 2.6]),
 )
     
+# Froced Br: "ButoDstarDK": [2.61e-3, 2.4e-4], 
 
 ProductionFilterSequence = cms.Sequence(generator*triggerfilter*D0daughterfilter*Dstardaughterfilter)
