@@ -67,6 +67,8 @@ Decay MyB+
 0.0006 MyDStar- MyD+ K+ PHSP; # Br: (6.0 +/- 1.1)e-4
 0.00069 MyDStar- D*+ K+ PHSP; # Br: (1.32 +/- 0.18)e-3
 0.00069 MyDStar+ D*- K+ PHSP; # Split in two here
+0.0092 MyDStar+ D*0 K0 PHSP; # Br: (9.2 +/- 1.2)e-3
+0.0038 MyDStar+ D0 K0 PHSP; # Br: (3.8 +/- 0.4)e-3
 Enddecay
 CDecay MyB-
 #
@@ -382,18 +384,6 @@ triggerfilter = cms.EDFilter("MCSingleParticleFilter",
     Status = cms.untracked.vint32(1, 1)
 )
 
-decayfilter = cms.EDFilter(
-    "PythiaDauVFilter",
-    verbose         = cms.untracked.int32(1),
-    NumberDaughters = cms.untracked.int32(2),
-    ParticleID      = cms.untracked.int32(511),  # TODO find a way to have both charges 
-    ChargeConjugation  = cms.untracked.bool(True),
-    DaughterIDs     = cms.untracked.vint32(-413, 411), ## D0 and pi+
-    MinPt           = cms.untracked.vdouble(4.5, 2.), ## cuts based on data
-    MinEta          = cms.untracked.vdouble(-2.8, -2.8), ## cuts based on data
-    MaxEta          = cms.untracked.vdouble(2.8, 2.8) ## cuts based on data
-)
-
 D0daughterfilter = cms.EDFilter("PythiaFilterMultiAncestor", 
     ParticleID      = cms.untracked.int32(421), #413 421 # The D0bar 
     MotherIDs       = cms.untracked.vint32([521, -521]),
@@ -420,6 +410,6 @@ Dstardaughterfilter = cms.EDFilter("PythiaFilterMultiAncestor",
     DaughterMaxEtas = cms.untracked.vdouble([ 2.6, 2.6]),
 )
     
-# Froced Br: "ButoDstarDK": [2.61e-3, 2.4e-4], 
+# Froced Br: "ButoDstarDK": [1.55e-2, 1.2e-3], #2.61e-3, 2.4e-4
 
 ProductionFilterSequence = cms.Sequence(generator*triggerfilter*D0daughterfilter*Dstardaughterfilter)
