@@ -14,7 +14,7 @@ generator = cms.EDFilter("Pythia8GeneratorFilter",
         EvtGen130 = cms.untracked.PSet(
             decay_table = cms.string('GeneratorInterface/EvtGenInterface/data/DECAY_2014_NOLONGLIFE.DEC'),
             particle_property_file = cms.FileInPath('GeneratorInterface/EvtGenInterface/data/evt_2014.pdl'),
-            list_forced_decays = cms.vstring('MyB0','MyAnti-B0'),        
+            list_forced_decays = cms.vstring('MyB+','MyB-'),        
             operates_on_particles = cms.vint32(),    
             convertPythiaCodes = cms.untracked.bool(False),
             user_decay_embedded= cms.vstring(
@@ -74,11 +74,15 @@ Alias      MyD_2*0         D_2*0
 Alias      MyAntiD_2*0     anti-D_2*0
 ChargeConj MyD_2*0         MyAntiD_2*0
 
+Alias      MyB+        B+
+Alias      MyB-        B-
+ChargeConj MyB+        MyB- 
+
 
 # ---------------
 # DECAY OF THE B+
 # ---------------
-Decay B+sig
+Decay MyB+
 0.0006   anti-D'_10  D_s+                     SVS;
 0.0012   anti-D'_10  MyD_s*+                    SVV_HELAMP 0.48 0.0 0.734 0.0 0.48 0.0;
 0.0012   anti-D_10   D_s+                     SVS;
@@ -86,7 +90,7 @@ Decay B+sig
 0.0042   anti-D_2*0  D_s+                     STS;
 0.0040   anti-D_2*0  MyD_s*+                    PHSP;
 Enddecay
-CDecay B-sig
+CDecay MyB-
 
 # ---------------
 # DECAY OF THE D*-
@@ -149,7 +153,7 @@ End
 """
             )
         ),
-        parameterSets = cms.vstring('EvtGen2') #EvtGen2 #EvtGen130
+        parameterSets = cms.vstring('EvtGen130') #EvtGen2 #EvtGen130
     ),
     PythiaParameters = cms.PSet(
         pythia8CommonSettingsBlock,
