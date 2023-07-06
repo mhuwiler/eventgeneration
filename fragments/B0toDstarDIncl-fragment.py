@@ -63,9 +63,9 @@ Alias      phiR        phi
 Alias f_2R        f_2
 #
 Decay MyB0
-0.000305000   MyDStar-  MyD+                                      SSD_CP dm 0.0 1.0 minusTwoBeta 1.0 0.0 1.0 0.0; #[w/CPV - BO 09/2017]
-0.000305000   MyDStar+  MyD-                                      SSD_CP dm 0.0 1.0 minusTwoBeta 1.0 0.0 1.0 0.0; #[w/CPV - BO 09/2017]
-0.000795530   MyDStar-  D*+                                     SVV_CP beta dm 1 0.56 0.0 0.96 0.0 0.47 0.0;    #[BF update - PG 09/2020]
+0.000305000   MyDStar-  MyD+                                      SSD_CP dm 0.0 1.0 minusTwoBeta 1.0 0.0 1.0 0.0; #[w/CPV - BO 09/2017] # BR (6.1 +/- 1.5)e-4
+0.000305000   MyDStar+  MyD-                                      SSD_CP dm 0.0 1.0 minusTwoBeta 1.0 0.0 1.0 0.0; #[w/CPV - BO 09/2017] # Split in two 
+0.000795530   MyDStar-  D*+                                     SVV_CP beta dm 1 0.56 0.0 0.96 0.0 0.47 0.0;    #[BF update - PG 09/2020] # Br (8.0 +/- 0.6)e-4
 Enddecay
 CDecay MyAnti-B0
 #
@@ -418,6 +418,8 @@ Dstardaughterfilter = cms.EDFilter("PythiaFilterMultiAncestor",
     DaughterMinEtas = cms.untracked.vdouble([-2.6, -2.6]),
     DaughterMaxEtas = cms.untracked.vdouble([ 2.6, 2.6]),
 )
-    
+
+
+# Froced Br: "B0toDstarDIncl": [14.1-4, 1.6e-4], 
 
 ProductionFilterSequence = cms.Sequence(generator*triggerfilter*D0daughterfilter*Dstardaughterfilter)
