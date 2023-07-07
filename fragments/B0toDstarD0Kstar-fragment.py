@@ -116,7 +116,8 @@ ChargeConj       myanti-K_10       myK_10
 Alias       myphi       phi
 #
 Decay MyB0
-1.000   MyDStar-  OtherD0   MyK*+     PHOTOS PHSP; 
+0.002500000   MyDStar-  OtherD0   MyK*+     PHOTOS PHSP; # Br: (2.5 +/- 0.2)e-3
+0.010600000   MyDStar-  D*0  K+       PHOTOS PHSP; #[BF update - PG 09/2020]   PHOTOS PHSP; # Br: (1.06 +/- 0.09)e-2
 Enddecay
 CDecay MyAnti-B0
 #
@@ -243,5 +244,7 @@ Dstardaughterfilter = cms.EDFilter("PythiaFilterMultiAncestor",
     DaughterMaxEtas = cms.untracked.vdouble([ 2.6, 2.6]),
 )
     
+
+# Froced Br: "ButoDstarDKstar": [1.31e-2, 0.9e-3]
 
 ProductionFilterSequence = cms.Sequence(generator*triggerfilter*decayfilter*D0daughterfilter*Dstardaughterfilter)
