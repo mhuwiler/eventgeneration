@@ -7,5 +7,5 @@ if [[ $# -ge 2 ]]; then
 fi
 . makeCFG.sh config=$CONFIG --genonly; 
 rm MINIAOD.root; 
-. production.sh config=Generation-${CONFIG}_cfg.py nevents=10000 genonly=1; 
+. production.sh config=Generation-${CONFIG}_cfg.py nevents=${MAXNUM} genonly=1; 
 root -q MINIAOD.root -e "Events->GetEntries()"
