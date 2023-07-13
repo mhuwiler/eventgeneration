@@ -435,9 +435,9 @@ End
 # gen, sim, digi-reco 
 
 ###### Filters ##########
-triggerfilter = cms.EDFilter("MCSingleParticleFilter",
+riggerfilter = cms.EDFilter("MCSingleParticleFilter",
     ParticleID = cms.untracked.vint32(13, -13),
-    MinPt = cms.untracked.vdouble(6.5, 6.5),
+    MinPt = cms.untracked.vdouble(8., 8.),
     MinEta = cms.untracked.vdouble(-1.6, -1.6), # put 1.5
     MaxEta = cms.untracked.vdouble(1.6, 1.6),  
     Status = cms.untracked.vint32(1, 1)
@@ -447,9 +447,9 @@ D0daughterfilter = cms.EDFilter("PythiaFilterMultiAncestor",
     ParticleID      = cms.untracked.int32(421), #413 421 # The D0bar 
     MotherIDs       = cms.untracked.vint32([531, -531]), 
     DaughterIDs     = cms.untracked.vint32([-321, 211]), # K+ pi-
-    MinPt           = cms.untracked.double(0.5),
-    MinEta          = cms.untracked.double(-3.),
-    MaxEta          = cms.untracked.double( 3.),
+    MinPt           = cms.untracked.double(4.),
+    MinEta          = cms.untracked.double(-2.5),
+    MaxEta          = cms.untracked.double( 2.5),
     DaughterMinPts  = cms.untracked.vdouble([0.5, 0.5]), 
     DaughterMaxPts  = cms.untracked.vdouble([ 1.e6,  1.e6]),    
     DaughterMinEtas = cms.untracked.vdouble([-2.6, -2.6]),
@@ -460,10 +460,10 @@ Dstardaughterfilter = cms.EDFilter("PythiaFilterMultiAncestor",
     ParticleID      = cms.untracked.int32(413), # Dstar 
     MotherIDs       = cms.untracked.vint32([531, -531]), 
     DaughterIDs     = cms.untracked.vint32([421, 211]), # D0bar pi+  
-    MinPt           = cms.untracked.double(0.5),
-    MinEta          = cms.untracked.double(-3.),
-    MaxEta          = cms.untracked.double( 3.),
-    DaughterMinPts  = cms.untracked.vdouble([0.5, 0.3]), 
+    MinPt           = cms.untracked.double(4.5),
+    MinEta          = cms.untracked.double(-2.5),
+    MaxEta          = cms.untracked.double( 2.5),
+    DaughterMinPts  = cms.untracked.vdouble([4., 0.3]), 
     DaughterMaxPts  = cms.untracked.vdouble([ 1.e6,  1.e6]),    
     DaughterMinEtas = cms.untracked.vdouble([-2.6, -2.6]),
     DaughterMaxEtas = cms.untracked.vdouble([ 2.6, 2.6]),
