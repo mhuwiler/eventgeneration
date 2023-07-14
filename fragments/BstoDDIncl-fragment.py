@@ -435,7 +435,7 @@ End
 # gen, sim, digi-reco 
 
 ###### Filters ##########
-riggerfilter = cms.EDFilter("MCSingleParticleFilter",
+triggerfilter = cms.EDFilter("MCSingleParticleFilter",
     ParticleID = cms.untracked.vint32(13, -13),
     MinPt = cms.untracked.vdouble(8., 8.),
     MinEta = cms.untracked.vdouble(-1.6, -1.6), # put 1.5
