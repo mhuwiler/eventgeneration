@@ -193,7 +193,9 @@ Enddecay
 CDecay MyAntiD_0*0
 #
 Decay Mytau-
-1.00      mu-  nu_tau  anti-nu_mu        PHOTOS TAULNUNU;
+0.09                                           TAUOLA 5; #0.179
+0.05                                           TAUOLA 8; #0.001
+#1.000     pi-     pi-      pi+     nu_tau                TAUHADNU -0.108 0.775 0.149 1.364 0.400 1.23 0.4;
 Enddecay
 CDecay Mytau+
 #
@@ -235,21 +237,10 @@ End
 # gen, sim, digi-reco 
 
 ###### Filters ##########
-decayfilter = cms.EDFilter(
-    "PythiaDauVFilter",
-    verbose         = cms.untracked.int32(1),
-    NumberDaughters = cms.untracked.int32(2),
-    ParticleID      = cms.untracked.int32(511),  
-    ChargeConjugation  = cms.untracked.bool(True),
-    DaughterIDs     = cms.untracked.vint32(-413, 431), ## D0 and pi+
-    MinPt           = cms.untracked.vdouble(0.5, 0.5), ## cuts based on data
-    MinEta          = cms.untracked.vdouble(-2.8, -2.8), ## cuts based on data
-    MaxEta          = cms.untracked.vdouble(2.8, 2.8) ## cuts based on data
-)
 
 triggerfilter = cms.EDFilter("MCSingleParticleFilter",
     ParticleID = cms.untracked.vint32(13, -13),
-    MinPt = cms.untracked.vdouble(6.5, 6.5),
+    MinPt = cms.untracked.vdouble(8., 8.),
     MinEta = cms.untracked.vdouble(-1.6, -1.6), # put 1.5
     MaxEta = cms.untracked.vdouble(1.6, 1.6),  
     Status = cms.untracked.vint32(1, 1)
@@ -257,11 +248,11 @@ triggerfilter = cms.EDFilter("MCSingleParticleFilter",
 
 D0daughterfilter = cms.EDFilter("PythiaFilterMultiAncestor", 
     ParticleID      = cms.untracked.int32(421), #413 421 # The D0bar 
-    MotherIDs       = cms.untracked.vint32([511]), 
+    MotherIDs       = cms.untracked.vint32([511, -511]), 
     DaughterIDs     = cms.untracked.vint32([-321, 211]), # K+ pi-
-    MinPt           = cms.untracked.double(0.5),
-    MinEta          = cms.untracked.double(-3.),
-    MaxEta          = cms.untracked.double( 3.),
+    MinPt           = cms.untracked.double(4.),
+    MinEta          = cms.untracked.double(-2.5),
+    MaxEta          = cms.untracked.double( 2.5),
     DaughterMinPts  = cms.untracked.vdouble([0.5, 0.5]), 
     DaughterMaxPts  = cms.untracked.vdouble([ 1.e6,  1.e6]),    
     DaughterMinEtas = cms.untracked.vdouble([-2.6, -2.6]),
@@ -270,16 +261,16 @@ D0daughterfilter = cms.EDFilter("PythiaFilterMultiAncestor",
 
 Dstardaughterfilter = cms.EDFilter("PythiaFilterMultiAncestor", 
     ParticleID      = cms.untracked.int32(413), # Dstar 
-    MotherIDs       = cms.untracked.vint32([511]), 
+    MotherIDs       = cms.untracked.vint32([511, -511]), 
     DaughterIDs     = cms.untracked.vint32([421, 211]), # D0bar pi+  
-    MinPt           = cms.untracked.double(0.5),
-    MinEta          = cms.untracked.double(-3.),
-    MaxEta          = cms.untracked.double( 3.),
-    DaughterMinPts  = cms.untracked.vdouble([0.5, 0.3]), 
+    MinPt           = cms.untracked.double(4.5),
+    MinEta          = cms.untracked.double(-2.5),
+    MaxEta          = cms.untracked.double( 2.5),
+    DaughterMinPts  = cms.untracked.vdouble([4., 0.3]), 
     DaughterMaxPts  = cms.untracked.vdouble([ 1.e6,  1.e6]),    
     DaughterMinEtas = cms.untracked.vdouble([-2.6, -2.6]),
     DaughterMaxEtas = cms.untracked.vdouble([ 2.6, 2.6]),
 )
     
 
-ProductionFilterSequence = cms.Sequence(generator*decayfilter*triggerfilter*D0daughterfilter*Dstardaughterfilter)
+ProductionFilterSequence = cms.Sequence(generator*triggerfilter*D0daughterfilter*Dstardaughterfilter)
