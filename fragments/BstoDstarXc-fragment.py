@@ -94,19 +94,8 @@ Alias f_2R        f_2
 #
 #
 Decay MyB_s0
-  # DsD modes
-  0.1786    MyD-    MyD_s+                  PHSP;
-  0.00039   MyD*-   MyD_s+                  SVS;
-  0.1835    MyD_s*+ MyD-                    SVS;
-  0.4390    MyD_s*+ MyD*-                   SVV_HELAMP 0.4904 0.0 0.7204 0.0 0.4904 0.0;
-
-  # DsDs modes
-  0.0044      MyD_s-          MyD_s+          PHSP;
-  0.0070    MyD_s*+         MyD_s-          SVS;
-  0.0070    MyD_s*-         MyD_s+          SVS;
-  0.0144    MyD_s*-         MyD_s*+         SVV_HELAMP  1.0 0.0 1.0 0.0 1.0 0.0; 
-
-  0.010400000   D_s-  D_s+                                   PHSP;
+# Taken from Belle DEC file 
+0.010400000   D_s-  D_s+                                   PHSP;
 0.009900000   D_s*+  D_s-                                  SVS;
 0.009900000   D_s*-  D_s+                                  SVS;
 0.019700000   D_s*-  D_s*+                                 SVV_HELAMP  1.0 0.0 1.0 0.0 1.0 0.0;
