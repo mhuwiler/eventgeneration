@@ -13,32 +13,129 @@ generator = cms.EDFilter("Pythia8GeneratorFilter",
     ExternalDecays = cms.PSet(
         EvtGen130 = cms.untracked.PSet(
             decay_table = cms.string('GeneratorInterface/EvtGenInterface/data/DECAY_2014_NOLONGLIFE.DEC'),
-            particle_property_file = cms.FileInPath('GeneratorInterface/EvtGenInterface/data/evt_2014.pdl'),
+            particle_property_file = cms.FileInPath('GeneratorInterface/EvtGenInterface/data/evt.pdl'),
             list_forced_decays = cms.vstring('MyB0','MyAnti-B0'),        
             operates_on_particles = cms.vint32(),    
             convertPythiaCodes = cms.untracked.bool(False),
             user_decay_embedded= cms.vstring(
 """
 #
-# Particles updated from PDG2018 https://journals.aps.org/prd/abstract/10.1103/PhysRevD.98.030001
-Particle   pi+         1.3957061e-01   0.0000000e+00
-Particle   pi-         1.3957061e-01   0.0000000e+00
-Particle   K_S0        4.9761100e-01   0.0000000e+00
-Particle   B-          5.2793200e+00   0.0000000e+00
-Particle   B+          5.2793200e+00   0.0000000e+00
-Particle   B0          5.2796300e+00   0.0000000e+00
-Particle   anti-B0     5.2796300e+00   0.0000000e+00
-Particle   B_s0        5.3668900e+00   0.0000000e+00
-Particle   anti-B_s0   5.3668900e+00   0.0000000e+00
-Particle   phi         1.0194610e+00   4.2490000e-03
-Particle   D+          1.8696500e+00   0.0000000e+00
-Particle   D-          1.8696500e+00   0.0000000e+00
-Particle   D0          1.8648300e+00   0.0000000e+00
-Particle   D*+         2.0102600e+00   0.0000834e-05
-Particle   D*-         2.0102600e+00   0.0000834e-05
-Particle   K+          4.9367700e-01   0.0000000e+00
-Particle   K-          4.9367700e-01   0.0000000e+00
-# D_s*+ no need to update
+Particle  B+            5279.34e-3              0
+Particle  B-            5279.34e-3              0
+Particle  B0            5279.65e-3              0
+Particle  anti-B0       5279.65e-3              0
+Particle  B_s0          5366.88e-3              0
+Particle  anti-B_s0     5366.88e-3              0
+Particle  D+            1869.65e-3              0
+Particle  D-            1869.65e-3              0
+Particle  D0            1864.83e-3              0
+Particle  anti-D0       1864.83e-3              0
+Particle  D*+           2010.26e-3        83.4e-6
+Particle  D*-           2010.26e-3        83.4e-6
+Particle  D*0           2006.85e-3  6.5821023e-06
+Particle  anti-D*0      2006.85e-3  6.5821023e-06
+Particle  D_0*+            2349e-3         221e-3
+Particle  D_0*-            2349e-3         221e-3
+Particle  D_0*0            2300e-3         274e-3
+Particle  anti-D_0*0       2300e-3         274e-3
+Particle  D_1+           2423.2e-3          25e-3
+Particle  D_1-           2423.2e-3          25e-3
+Particle  D_10           2420.8e-3        31.7e-3
+Particle  anti-D_10      2420.8e-3        31.7e-3
+Particle  D'_1+            2427e-3         384e-3
+Particle  D'_1-            2427e-3         384e-3
+Particle  D'_10            2427e-3         384e-3
+Particle  anti-D'_10       2427e-3         384e-3
+Particle  D_2*+          2465.4e-3        46.7e-3
+Particle  D_2*-          2465.4e-3        46.7e-3
+Particle  D_2*0          2460.7e-3        47.5e-3
+Particle  anti-D_2*0     2460.7e-3        47.5e-3
+Particle  D(2S)+           2564e-3         135e-3
+Particle  D(2S)-           2564e-3         135e-3
+Particle  D(2S)0           2564e-3         135e-3
+Particle  anti-D(2S)0      2564e-3         135e-3
+Particle  D*(2S)+          2623e-3         139e-3
+Particle  D*(2S)-          2623e-3         139e-3
+Particle  D*(2S)0          2623e-3         139e-3
+Particle  anti-D*(2S)0     2623e-3         139e-3
+Particle  D_s+          1968.34e-3              0
+Particle  D_s-          1968.34e-3              0
+Particle  D_s*+          2112.2e-3  6.5821023e-06
+Particle  D_s*-          2112.2e-3  6.5821023e-06
+Particle  D_s0*+         2317.8e-3  1.0000033e-03
+Particle  D_s0*-         2317.8e-3  1.0000033e-03
+Particle  D_s1+          2457e-3    1.0000033e-03
+Particle  D_s1-          2457e-3    1.0000033e-03
+Particle  D'_s1+        2535.11e-3        0.92e-3
+Particle  D'_s1-        2535.11e-3        0.92e-3
+Particle  D_s2*+         2569.1e-3        16.9e-3
+Particle  D_s2*-         2569.1e-3        16.9e-3
+Particle  K+            493.677e-3              0
+Particle  K-            493.677e-3              0
+Particle  K0            497.611e-3              0
+Particle  anti-K0       497.611e-3              0
+Particle  K_S0          497.611e-3              0
+Particle  K_L0          497.611e-3              0
+Particle  K*+            891.66e-3        50.8e-3
+Particle  K*-            891.66e-3        50.8e-3
+Particle  K*0            895.55e-3        47.3e-3
+Particle  anti-K*0       895.55e-3        47.3e-3
+Particle  pi+           9.57039e-3              0
+Particle  pi-           9.57039e-3              0
+Particle  pi0          134.9768e-3  7.7254924e-09
+Particle  eta           547.862e-3        1.31e-6
+Particle  sigma_0           475e-3         550e-3
+Particle  rho+           775.11e-3       149.1e-3
+Particle  rho-           775.11e-3       149.1e-3
+Particle  rho0           775.26e-3       147.8e-3
+Particle  omega          782.65e-3        8.49e-3
+Particle  eta'           957.78e-3       0.188e-3
+Particle  f_0               990e-3          70e-3
+Particle  a_0+              980e-3          75e-3
+Particle  a_0-              980e-3          75e-3
+Particle  a_00              980e-3          75e-3
+Particle  phi           019.461e-3       4.249e-3
+Particle  h_1              1166e-3         375e-3
+Particle  b_1+           1229.5e-3         142e-3
+Particle  b_1-           1229.5e-3         142e-3
+Particle  b_10           1229.5e-3         142e-3
+Particle  a_1+             1230e-3         425e-3
+Particle  a_1-             1230e-3         425e-3
+Particle  a_10             1230e-3         425e-3
+Particle  f_2            1275.5e-3       186.7e-3
+Particle  f_1            1281.9e-3        22.7e-3
+Particle  eta(2S)          1294e-3          55e-3
+Particle  pi(2S)+          1300e-3         400e-3
+Particle  pi(2S)-          1300e-3         400e-3
+Particle  pi(2S)0          1300e-3         400e-3
+Particle  a_2+           1318.6e-3         105e-3
+Particle  a_2-           1318.6e-3         105e-3
+Particle  a_20           1318.6e-3         105e-3
+Particle  f'_0             1350e-3         350e-3
+Particle  eta(1405)      1408.8e-3        50.1e-3
+Particle  h'_1             1414e-3          90e-3
+Particle  f'_1           1426.3e-3        54.5e-3
+Particle  omega(2S)        1410e-3         290e-3
+Particle  rho(2S)+         1465e-3         400e-3
+Particle  rho(2S)-         1465e-3         400e-3
+Particle  rho(2S)0         1465e-3         400e-3
+Particle  eta(1475)        1475e-3          90e-3
+Particle  f_0(1500)        1506e-3         112e-3
+Particle  f'_2           1517.4e-3          86e-3
+Particle  eta(2)(1645)     1617e-3         181e-3
+Particle  omega(1650)      1670e-3         315e-3
+Particle  omega(3)(1670)   1667e-3         168e-3
+Particle  phi(1680)        1680e-3         150e-3
+Particle  rho(3S)+         1720e-3         250e-3
+Particle  rho(3S)-         1720e-3         250e-3
+Particle  rho(3S)0         1720e-3         250e-3
+Particle  f(0)(1710)       1704e-3         123e-3
+Particle  phi(3)(1850)     1854e-3          87e-3
+Particle  f(2)(1950)       1936e-3         464e-3
+Particle  f(2)(2010)       2011e-3         202e-3
+Particle  f(4)(2050)       2018e-3         237e-3
+Particle  f(2)(2300)       2297e-3         149e-3
+Particle  f(2)(2340)       2345e-3         322e-3
 #
 Alias      MyB0        B0
 Alias      MyAnti-B0   anti-B0
@@ -105,7 +202,7 @@ decayfilter = cms.EDFilter(
 
 triggerfilter = cms.EDFilter("MCSingleParticleFilter",
     ParticleID = cms.untracked.vint32(13, -13),
-    MinPt = cms.untracked.vdouble(8., 8.),
+    MinPt = cms.untracked.vdouble(6.5, 6.5),
     MinEta = cms.untracked.vdouble(-1.6, -1.6), # put 1.5
     MaxEta = cms.untracked.vdouble(1.6, 1.6),  
     Status = cms.untracked.vint32(1, 1)
