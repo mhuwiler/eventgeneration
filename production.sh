@@ -77,7 +77,7 @@ if [ "$GENONLY" = true ]; then
 	echo "Doing GEN step and converting only"
 	#pip install --user numpy array #python -m pip install --user os sys glob copy math time numpy utils array
 	#python convertGENSIM.py MINIAOD.root -o CONVERTEDGEN.root &> conversion.log
-	cmsRun stepdummy.py input=MINIAOD.root output=CONVERTEDGEN.root &> conversion.log
+	#cmsRun stepdummy.py input=MINIAOD.root output=CONVERTEDGEN.root &> conversion.log
 	cmsRun -e -j FrameworkJobReport.xml -p stepverydummy.py
 	sleep 2
 
