@@ -206,7 +206,7 @@ decayfilter = cms.EDFilter(
     ParticleID      = cms.untracked.int32(511),  
     ChargeConjugation  = cms.untracked.bool(True),
     DaughterIDs     = cms.untracked.vint32(-413, 321, -313), ## D0 and pi+
-    MinPt           = cms.untracked.vdouble(0.5, 0.3, 0.3), ## cuts based on data
+    MinPt           = cms.untracked.vdouble(0.5, 0.3, 1.), ## cuts based on data
     MinEta          = cms.untracked.vdouble(-2.8, -2.8, -2.8), ## cuts based on data
     MaxEta          = cms.untracked.vdouble(2.8, 2.8, 2.8) ## cuts based on data
 )
