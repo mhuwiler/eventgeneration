@@ -251,8 +251,8 @@ def convertGENSIM(infiles,outfilename,Nmax=-1):
         daughters = [B0.daughter(i) for i in range(B0.numberOfDaughters())]
 
         line = ""
-        line = printDecayLine(line, B0)
-        print line
+        #line = printDecayLine(line, B0)
+        #print line
 
         for j, dau in enumerate(daughters): 
           pdgid = dau.pdgId()
@@ -350,9 +350,17 @@ def convertGENSIM(infiles,outfilename,Nmax=-1):
         if (verbose2): print "Stats: Dstar {}, additional {}, DstarStrict {}, tauMatched {}, matched {}".format(DstarMatched, additional, DstarMatchedStrict, tauMatched, matched)
 
         if (matched): 
-          #slowPion = Pion
+          if slowPion.pt() > Pion.pt():
+            temp = Pion
+            Pion = slowPion
+            slowPion = temp
           count += 1
           nSignalPerEvent += 1
+          sortedTauPis = sorted(tauPi, key=lambda obj: obj.pt())
+          assert(len(sortedTauPis) == 3)
+          #for item in sortedTauPis: 
+          #  print "Tau pt: {}".format(item.pt())
+          tauPi = [ sortedTauPis[0] ] #picking the first one
           if (not args.dry): 
             tree.B0_pt[0] = B0.pt()
             tree.B0_eta[0] = B0.eta()
@@ -419,15 +427,16 @@ def convertGENSIM(infiles,outfilename,Nmax=-1):
             tree.Dstar_vz[0] = Dstar.vz()
 
 
-            print "Next event in loop"
-            print "Number of muons satisfying trigger: {}".format(len(muons))
+            if (verbose): print "Next event in loop"
+            if (verbose): print "Number of muons satisfying trigger: {}".format(len(muons))
             if trigmatched: 
               if (len(muons)>1): moreThanOneMuon+=1
               for muon in muons: 
-                print "Muon parent, grandparent: {}, {}".format(muon.mother().pdgId(), muon.mother().mother().pdgId())
-                content=""
-                content = printDecayLine(content, muon.mother().mother())
-                print content
+                if (verbose): 
+                  print "Muon parent, grandparent: {}, {}".format(muon.mother().pdgId(), muon.mother().mother().pdgId())
+                  content=""
+                  content = printDecayLine(content, muon.mother().mother())
+                  print content
               tree.mu_vz[0] = muons[0].vz()
               tree.mu_vx[0] = muons[0].vx()
               tree.mu_vy[0] = muons[0].vy()
