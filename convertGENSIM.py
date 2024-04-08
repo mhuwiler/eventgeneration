@@ -361,6 +361,9 @@ def convertGENSIM(infiles,outfilename,Nmax=-1):
         if (matched): 
           count += 1
           nSignalPerEvent += 1
+          sortedTauPis = sorted(tauPi, key=lambda obj: obj.pt())
+          assert(len(sortedTauPis) == 3)
+          tauPi = [ sortedTauPis[0] ] #picking the first one
           if (not args.dry): 
             tree.B0_pt[0] = B0.pt()
             tree.B0_eta[0] = B0.eta()
@@ -427,15 +430,17 @@ def convertGENSIM(infiles,outfilename,Nmax=-1):
             tree.Dstar_vz[0] = Dstar.vz()
 
 
-            print "Next event in loop"
-            print "Number of muons satisfying trigger: {}".format(len(muons))
+            if (verbose):
+              print "Next event in loop"
+              print "Number of muons satisfying trigger: {}".format(len(muons))
             if trigmatched: 
               if (len(muons)>1): moreThanOneMuon+=1
-              for muon in muons: 
-                print "Muon parent, grandparent: {}, {}".format(muon.mother().pdgId(), muon.mother().mother().pdgId())
-                content=""
-                content = printDecayLine(content, muon.mother().mother())
-                print content
+              if (verbose):
+                for muon in muons: 
+                  print "Muon parent, grandparent: {}, {}".format(muon.mother().pdgId(), muon.mother().mother().pdgId())
+                  content=""
+                  content = printDecayLine(content, muon.mother().mother())
+                  print content
               tree.mu_vz[0] = muons[0].vz()
               tree.mu_vx[0] = muons[0].vx()
               tree.mu_vy[0] = muons[0].vy()
