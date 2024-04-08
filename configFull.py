@@ -12,7 +12,8 @@ PRODNAME = SAMPLE+'_firstprod'+'_'+st
 NUMEVENTS=1000000 #2500000
 
 NUMJOBS=10000
-STAGEGEN=True
+STAGEGEN=False
+GENONLY=True
 FRAGMENT = 'Generation-'+SAMPLE+'_cfg.py' #'BPH-RunIIFall18GS-BtoDstarTauNuSigB0bar_cfg.py'
 #config.section_('General')
 config.General.requestName = PRODNAME
@@ -28,11 +29,16 @@ config.JobType.psetName = FRAGMENT
 config.JobType.inputFiles = [FRAGMENT, 'processhltstep.sh', 'simstep.py', 'hltstep.py', 'step2.py', 'step3.py', 'step4.py']
 config.JobType.inputFiles += ['DECAY_BELLE2_ADAPTED.DEC', 'evt.pdl']
 config.JobType.outputFiles = ['gensim.log', 'MINIAOD.root']
+if (GENONLY): 
+	config.JobType.inputFiles += ["stepdummy.py", "stepverydummy.py"]
+	STAGEGEN = False
 if STAGEGEN: 
 	config.JobType.outputFiles.append('GEN.root')
 #print config.JobType.outputFiles
 config.JobType.scriptExe = 'production.sh'
 config.JobType.scriptArgs = ["config="+FRAGMENT, "nevents={}".format(NUMEVENTS)]
+if (GENONLY): 
+	config.JobType.scriptArgs.append("genonly=1")
 config.JobType.disableAutomaticOutputCollection = True
 config.JobType.maxJobRuntimeMin = 2700 # 45h 7200 5 days 
 config.JobType.eventsPerLumi = NUMEVENTS # This is the number that determines the num of events per job
